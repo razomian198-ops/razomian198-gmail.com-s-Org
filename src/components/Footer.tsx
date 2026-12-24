@@ -185,8 +185,16 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <button onClick={() => onSelectCategory('about')} className="hover:underline cursor-pointer">
-              Ethics &amp; Retractions
+              About &amp; Ethics
             </button>
+            <span aria-hidden="true">·</span>
+            <a href="/privacy" onClick={(e) => { e.preventDefault(); onSelectCategory('privacy'); }} className="hover:underline cursor-pointer">
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="/terms" onClick={(e) => { e.preventDefault(); onSelectCategory('terms'); }} className="hover:underline cursor-pointer">
+              Terms of Use
+            </a>
             <span aria-hidden="true">·</span>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('fil_open_cookie_preferences'))}

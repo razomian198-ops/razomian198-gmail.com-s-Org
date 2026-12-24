@@ -50,6 +50,8 @@ const ArticleModal = lazy(() => import('./components/ArticleModal.tsx').then((m)
 const SearchModal = lazy(() => import('./components/SearchModal.tsx').then((m) => ({ default: m.SearchModal })));
 const ProviderStatusModal = lazy(() => import('./components/ProviderStatusModal.tsx').then((m) => ({ default: m.ProviderStatusModal })));
 const ContactView = lazy(() => import('./components/ContactView.tsx').then((m) => ({ default: m.ContactView })));
+const PrivacyView = lazy(() => import('./components/LegalPages.tsx').then((m) => ({ default: m.PrivacyView })));
+const TermsView = lazy(() => import('./components/LegalPages.tsx').then((m) => ({ default: m.TermsView })));
 const EditorialPolicyView = lazy(() => import('./components/EditorialPolicyView.tsx').then((m) => ({ default: m.EditorialPolicyView })));
 const CategoryView = lazy(() => import('./components/CategoryView.tsx').then((m) => ({ default: m.CategoryView })));
 const AllTopicsModal = lazy(() => import('./components/AllTopicsModal.tsx').then((m) => ({ default: m.AllTopicsModal })));
@@ -538,6 +540,10 @@ export default function App() {
               });
             }}
           />
+        ) : activeCategory === 'privacy' ? (
+          <PrivacyView onBackToHome={() => setActiveCategory('home')} />
+        ) : activeCategory === 'terms' ? (
+          <TermsView onBackToHome={() => setActiveCategory('home')} />
         ) : activeCategory === 'contact' ? (
           <ContactView onBackToHome={() => setActiveCategory('home')} />
         ) : activeCategory === 'about' ? (
