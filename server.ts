@@ -180,13 +180,15 @@ async function startServer() {
     res.type('text/plain');
     const baseUrl = getBaseUrl(req);
     // Search engines and AI answer engines are welcome on public pages; the admin area and raw API stay closed.
+    // The public article endpoint stays crawlable: article pages load their text from it, and Google marked them "soft 404" while it was blocked.
     const bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot'];
     res.send(`User-agent: *
 Allow: /
+Allow: /api/editorial/articles
 Disallow: /admin
 Disallow: /api/
 
-${bots.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin\nDisallow: /api/\n`).join('\n')}
+${bots.map((b) => `User-agent: ${b}\nAllow: /\nAllow: /api/editorial/articles\nDisallow: /admin\nDisallow: /api/\n`).join('\n')}
 Sitemap: ${baseUrl}/sitemap.xml
 `);
   });
@@ -1780,6 +1782,7 @@ ${publishedArticles
     res.type('text/plain');
     res.send(`User-agent: *
 Allow: /
+Allow: /api/editorial/articles
 Disallow: /admin
 Disallow: /api/
 Sitemap: /sitemap.xml
