@@ -26,6 +26,8 @@ const EXTRA_ROUTES: RouteDef[] = [
   { id: 'sports-analysis', path: '/sports-analysis', title: `Sports Analysis | ${SITE}`, description: 'Tactical and statistical analysis of football, basketball and more.' },
   { id: 'opinion-editorial', path: '/opinion-editorial', title: `Opinion & Editorial | ${SITE}`, description: 'Signed opinion pieces, clearly separated from news reporting.' },
   { id: 'contact', path: '/contact', title: `Contact | ${SITE}`, description: 'How to reach FactInfoLive: send corrections, source tips, removal requests or partnership enquiries.' },
+  { id: 'privacy', path: '/privacy', title: `Privacy Policy | ${SITE}`, description: 'What information FactInfoLive handles, how local storage and consent work, and your rights.' },
+  { id: 'terms', path: '/terms', title: `Terms of Use | ${SITE}`, description: 'The terms for using FactInfoLive: general-information purpose, third-party content, acceptable use and liability.' },
   { id: 'guides-faqs', path: '/guides-faqs', title: `Guides & FAQs | ${SITE}`, description: 'Practical guides for verifying news, using AI tools and reading research.' },
 ];
 
@@ -64,6 +66,9 @@ const byPathMap = new Map<string, RouteDef>([[HOME_ROUTE.path, HOME_ROUTE], ...R
 const ALIASES: Record<string, string> = {
   '/editorial-policy': '/about-editorial-policy',
   '/corrections': '/about-editorial-policy',
+  '/about': '/about-editorial-policy',
+  '/privacy-policy': '/privacy',
+  '/terms-of-use': '/terms',
   '/reviews': '/ai-tools',
 };
 
