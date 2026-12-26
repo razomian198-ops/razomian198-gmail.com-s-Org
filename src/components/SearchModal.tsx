@@ -322,7 +322,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                                 {trail.title}
                               </span>
                               <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
-                                {trail.articlesCount} updates · {trail.publishersCount} outlets
+                                {trail.articlesCount} {trail.articlesCount === 1 ? 'update' : 'updates'} · {trail.publishersCount} {trail.publishersCount === 1 ? 'outlet' : 'outlets'}
                               </span>
                             </div>
                             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
