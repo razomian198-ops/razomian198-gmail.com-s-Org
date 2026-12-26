@@ -197,13 +197,152 @@ export const TOOLS: ToolDef[] = [
       { slug: 'troubleshooting-ai-hallucinations-guide', title: 'Troubleshooting AI hallucinations: a guide' },
     ],
   },
+  {
+    id: 'tool-domain-lookup',
+    slug: 'domain-age-lookup',
+    name: 'Domain Age & Registration Lookup (RDAP)',
+    short: 'See when a domain was registered, when it expires and which registrar holds it.',
+    title: 'Domain Age & Registration Lookup (RDAP) — Free',
+    description:
+      'Look up when a website domain was registered, last changed and when it expires, using public RDAP data. Useful for checking a new or suspicious site.',
+    sections: [
+      {
+        heading: 'What this lookup shows',
+        paragraphs: [
+          'RDAP is the public registration-data service that replaced the older WHOIS for most domain registries. For a domain such as example.com it can show the registration date, the last change, the expiry date, the registrar and the domain status codes.',
+          'A very new domain is not proof of a scam, and an old one is not proof of trust. Age is one clue. It is most useful when a site claims a long history or when a "news" or shop site appeared only days before a viral campaign.',
+        ],
+      },
+      {
+        heading: 'How this tool works and what it sends',
+        paragraphs: [
+          'When you press Look up, your browser asks the public service rdap.org, which forwards the request to the registry responsible for that domain. The domain name you type is therefore sent to rdap.org and the registry. FactInfoLive does not receive or store it.',
+          'Many registrars now hide the owner\'s name and contact details for privacy. Seeing "redacted" is normal and does not mean something is wrong. Some registries do not allow lookups from a web page; if so, the tool will say it could not get an answer and link to the ICANN lookup page.',
+        ],
+      },
+      {
+        heading: 'What it cannot tell you',
+        paragraphs: [
+          'The tool does not tell you who the owner is, whether the site is honest or whether it is safe. Combine it with other checks: read what independent sources say about the site, look at its older versions in the Wayback Machine and check for an About page, a named team and a real contact address.',
+        ],
+      },
+    ],
+    related: [
+      { slug: 'how-to-look-up-who-registered-a-domain-icann-lookup-rdap', title: 'How to look up who registered a domain: ICANN Lookup and RDAP' },
+      { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
+      { slug: 'lateral-reading-how-fact-checkers-check-a-website', title: 'Lateral reading: how fact-checkers check a website' },
+    ],
+  },
+  {
+    id: 'tool-wayback-links',
+    slug: 'wayback-machine-link-generator',
+    name: 'Wayback Machine Link Generator',
+    short: 'Find old versions of any web page, check the earliest copy or save a copy now.',
+    title: 'Wayback Machine Link Generator — Old Versions of Any Web Page',
+    description:
+      'Paste a web address to get Internet Archive links: all saved copies, the earliest copy, a copy from a chosen year and Save Page Now. Also checks the closest copy.',
+    sections: [
+      {
+        heading: 'Why archived copies matter',
+        paragraphs: [
+          'Web pages change and disappear. The Internet Archive\'s Wayback Machine keeps dated copies of many pages, so you can see what a page said at an earlier time, whether a claim was edited or deleted, and how a site looked before it changed owners.',
+        ],
+      },
+      {
+        heading: 'How to use the generator',
+        paragraphs: [
+          'Paste the full address of the page. The tool builds links to the calendar of all saved copies, the earliest copy the archive can find, a copy near a year you choose, and the Save Page Now form that stores a fresh copy of the page today.',
+          'The "check closest copy" button asks the Internet Archive\'s public availability service for the snapshot nearest to now. That request sends the address you typed to archive.org, so avoid addresses that contain private tokens or personal details.',
+        ],
+      },
+      {
+        heading: 'Limits',
+        paragraphs: [
+          'The archive does not have every page, and some site owners ask for exclusion. A missing copy does not mean a page never existed. Saving a page now only keeps the public version the archive can reach; it is not a legal proof of what a page said.',
+        ],
+      },
+    ],
+    related: [
+      { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
+      { slug: 'lateral-reading-how-fact-checkers-check-a-website', title: 'Lateral reading: how fact-checkers check a website' },
+    ],
+  },
+  {
+    id: 'tool-text-compare',
+    slug: 'text-compare',
+    name: 'Text Compare (Diff) Tool',
+    short: 'Paste two versions of a text and see exactly what was added or removed.',
+    title: 'Text Compare (Diff) Tool — See What Changed Between Two Texts',
+    description:
+      'Compare two versions of a text word by word. Added words are highlighted green and removed words red. Runs in your browser; nothing is uploaded.',
+    sections: [
+      {
+        heading: 'What it is for',
+        paragraphs: [
+          'Paste an original text on the left and a changed text on the right. The tool marks words that were added and words that were removed, so you can spot quiet edits in a press release, a policy page, a contract draft or an article that was updated after publication.',
+        ],
+      },
+      {
+        heading: 'Using it with archived pages',
+        paragraphs: [
+          'To check whether a page was changed, copy the text from an older archived copy and from the current page and compare them. Our Wayback Machine guide explains how to find the older copy.',
+        ],
+      },
+      {
+        heading: 'Good to know',
+        paragraphs: [
+          'The comparison is word by word and ignores no formatting, so spacing changes can show as edits. Very long texts, beyond roughly 4,000 words per side, are not compared in the browser to keep the page responsive. Nothing is sent to a server.',
+        ],
+      },
+    ],
+    related: [
+      { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
+    ],
+  },
+  {
+    id: 'tool-ai-text-checklist',
+    slug: 'ai-generated-text-red-flags',
+    name: 'AI-Written Text Red-Flags Checklist',
+    short: 'Not a detector. A checklist of verifiable warning signs in text that may be machine-written.',
+    title: 'AI-Written Text Red-Flags Checklist (Not a Detector)',
+    description:
+      'AI text detectors are unreliable. Use this checklist of verifiable red flags instead: made-up sources, leftover chatbot phrases, unchecked facts and missing authorship.',
+    sections: [
+      {
+        heading: 'Why this is a checklist and not a detector',
+        paragraphs: [
+          'Tools that claim to say whether text was written by AI make mistakes in both directions, and they can wrongly accuse human writers. We explain the evidence in our article on whether AI text detectors work. So this page does not give a score or a verdict about who wrote a text.',
+          'What you can check instead are things that matter whoever wrote the text: whether the sources exist, whether the facts hold up and whether anyone stands behind the piece.',
+        ],
+      },
+      {
+        heading: 'How to use it',
+        paragraphs: [
+          'Tick every statement that is true of the text you are looking at. The list shows what is still unchecked. The optional scan looks for leftover phrases that chatbots sometimes leave behind, such as a refusal line or an unfilled placeholder. Finding one is a strong sign that nobody edited the text, but not finding one proves nothing.',
+        ],
+      },
+      {
+        heading: 'What to do with the result',
+        paragraphs: [
+          'Machine-written text can be accurate and human-written text can be wrong. Judge a piece by whether its claims can be traced to real sources. If a text cites studies, search for the title and authors yourself, because chatbots are known to invent plausible-looking references.',
+        ],
+      },
+    ],
+    related: [
+      { slug: 'do-ai-text-detectors-work-what-openai-and-researchers-say', title: 'Do AI text detectors work? What OpenAI and researchers say' },
+      { slug: 'why-do-ai-chatbots-hallucinate-what-openai-research-says', title: 'Why do AI chatbots hallucinate? What OpenAI research says' },
+      { slug: 'troubleshooting-ai-hallucinations-guide', title: 'Troubleshooting AI hallucinations: a guide' },
+    ],
+  },
 ];
 
 export const TOOLS_HUB = {
   id: 'tools',
   title: 'Free Online Tools: Image Metadata, Reverse Image Search, Password Checker',
   description:
-    'Free browser-based tools from FactInfoLive: image metadata viewer, reverse image search helper, headline checklist, password strength checker and word counter. No sign-up, nothing uploaded.',
+    'Free browser-based tools from FactInfoLive: image metadata viewer, reverse image search helper, headline checklist, password checker, word counter, domain lookup, Wayback links, text compare and an AI-text red-flags checklist. No sign-up, nothing uploaded.',
 };
 
 export function toolById(id: string): ToolDef | undefined {

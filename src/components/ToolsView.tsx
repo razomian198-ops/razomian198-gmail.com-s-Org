@@ -550,6 +550,275 @@ const TextTool: React.FC = () => {
 };
 
 /* ------------------------------------------------------------------ */
+/* 6. Domain lookup (RDAP)                                              */
+/* ------------------------------------------------------------------ */
+
+function cleanDomain(input: string): string {
+  let d = input.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#]/)[0].replace(/^www\./, '');
+  d = d.replace(/:\d+$/, '');
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) ? d : '';
+}
+
+const DomainTool: React.FC = () => {
+  const [q, setQ] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [res, setRes] = useState<{ rows: [string, string][]; status: string[] } | null>(null);
+  const [err, setErr] = useState('');
+  const domain = cleanDomain(q);
+
+  const run = async () => {
+    if (!domain) return;
+    setBusy(true);
+    setErr('');
+    setRes(null);
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, { signal: ctrl.signal, headers: { Accept: 'application/rdap+json, application/json' } });
+      clearTimeout(t);
+      if (r.status === 404) throw new Error('No registration record was found. The domain may not exist or may be unregistered.');
+      if (!r.ok) throw new Error('The registry did not return an answer.');
+      const j = await r.json();
+      const ev: Record<string, string> = {};
+      for (const e of j.events || []) if (e.eventAction && e.eventDate) ev[e.eventAction] = e.eventDate;
+      const fmt = (iso?: string) => (iso ? new Date(iso).toISOString().slice(0, 10) : '');
+      const rows: [string, string][] = [['Domain', String(j.ldhName || domain).toLowerCase()]];
+      if (ev.registration) {
+        const days = Math.floor((Date.now() - new Date(ev.registration).getTime()) / 86400000);
+        const age = days >= 730 ? `${(days / 365.25).toFixed(1)} years` : days >= 60 ? `${Math.round(days / 30.4)} months` : `${days} days`;
+        rows.push(['Registered', `${fmt(ev.registration)} (${age} ago)`]);
+      }
+      if (ev['last changed']) rows.push(['Last changed', fmt(ev['last changed'])]);
+      if (ev.expiration) rows.push(['Expires', fmt(ev.expiration)]);
+      const reg = (j.entities || []).find((x: any) => (x.roles || []).includes('registrar'));
+      const regName = reg?.vcardArray?.[1]?.find((p: any) => p[0] === 'fn')?.[3];
+      if (regName) rows.push(['Registrar', String(regName)]);
+      if (rows.length === 1) throw new Error('The registry answered but gave no dates for this domain.');
+      setRes({ rows, status: (j.status || []).map(String) });
+    } catch (e: any) {
+      setErr(e?.name === 'AbortError' ? 'The lookup timed out.' : e?.message && !/fetch|network|load failed/i.test(e.message) ? e.message : 'The lookup could not be completed from the browser (some registries block it).');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className={card}>
+        <label htmlFor="dom" className="block text-sm font-semibold mb-2 text-slate-900 dark:text-white">Domain or website address</label>
+        <div className="flex gap-2">
+          <input id="dom" className={input} placeholder="example.com" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && run()} />
+          <button className={btn} disabled={!domain || busy} onClick={run}>{busy ? 'Looking up…' : 'Look up'}</button>
+        </div>
+        {q.trim() && !domain && <p className="text-xs text-red-600 mt-2">Enter a domain such as example.com</p>}
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">The domain is sent to rdap.org and the domain's registry to get the answer. Not to FactInfoLive.</p>
+      </div>
+      {err && (
+        <div className={card}>
+          <p className="text-sm text-red-600">{err}</p>
+          <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">
+            You can try the official <a className="text-blue-600 dark:text-blue-400 underline" target="_blank" rel="noopener noreferrer" href={`https://lookup.icann.org/en/lookup?name=${encodeURIComponent(domain)}`}>ICANN lookup</a> instead.
+          </p>
+        </div>
+      )}
+      {res && (
+        <dl className={`${card} text-sm space-y-1 text-slate-800 dark:text-slate-200`}>
+          {res.rows.map(([k, v]) => (
+            <div key={k}><dt className="inline font-semibold">{k}: </dt><dd className="inline">{v}</dd></div>
+          ))}
+          {res.status.length > 0 && <div><dt className="inline font-semibold">Status codes: </dt><dd className="inline">{res.status.join(', ')}</dd></div>}
+          <p className="text-xs text-slate-500 dark:text-slate-400 pt-2">Owner details are often redacted for privacy. Age is a clue, not proof of trust.</p>
+        </dl>
+      )}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 7. Wayback link generator                                            */
+/* ------------------------------------------------------------------ */
+
+const WaybackTool: React.FC = () => {
+  const [url, setUrl] = useState('');
+  const [year, setYear] = useState('2020');
+  const [closest, setClosest] = useState<string>('');
+  const [busy, setBusy] = useState(false);
+  const full = /^https?:\/\/\S+$/i.test(url.trim()) ? url.trim() : '';
+  const yr = /^(199\d|20\d\d)$/.test(year) ? year : '';
+  const links: [string, string][] = full
+    ? [
+        ['All saved copies (calendar)', `https://web.archive.org/web/*/${full}`],
+        ['Earliest copy', `https://web.archive.org/web/1/${full}`],
+        ...(yr ? ([[`Copy closest to ${yr}`, `https://web.archive.org/web/${yr}0101000000/${full}`]] as [string, string][]) : []),
+        ['Save a copy now (Save Page Now)', `https://web.archive.org/save/${full}`],
+      ]
+    : [];
+  const check = async () => {
+    setBusy(true);
+    setClosest('');
+    try {
+      const r = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(full)}`);
+      const j = await r.json();
+      const c = j?.archived_snapshots?.closest;
+      if (c?.url) setClosest(`${String(c.url).replace(/^http:/, 'https:')}|${c.timestamp}`);
+      else setClosest('none');
+    } catch {
+      setClosest('error');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const [cu, ts] = closest.includes('|') ? closest.split('|') : ['', ''];
+  return (
+    <div className="space-y-4">
+      <div className={card}>
+        <label htmlFor="wb" className="block text-sm font-semibold mb-2 text-slate-900 dark:text-white">Web address</label>
+        <input id="wb" className={input} placeholder="https://example.com/page" value={url} onChange={(e) => setUrl(e.target.value)} />
+        <label htmlFor="wby" className="block text-sm font-semibold mt-3 mb-2 text-slate-900 dark:text-white">Year to look near</label>
+        <input id="wby" className={`${input} max-w-[8rem]`} value={year} onChange={(e) => setYear(e.target.value)} inputMode="numeric" />
+        {!full && url.trim() !== '' && <p className="text-xs text-red-600 mt-2">Enter a full address starting with http:// or https://</p>}
+      </div>
+      {links.length > 0 && (
+        <div className={card}>
+          <div className="flex flex-wrap gap-2">
+            {links.map(([label, href]) => (
+              <a key={label} className={btn} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+            ))}
+          </div>
+          <div className="mt-4">
+            <button className={btn2} disabled={busy} onClick={check}>{busy ? 'Checking…' : 'Check closest copy now'}</button>
+            {cu && <p className="text-sm mt-2 text-slate-700 dark:text-slate-300">Closest saved copy: <a className="text-blue-600 dark:text-blue-400 underline" href={cu} target="_blank" rel="noopener noreferrer">{`${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`}</a></p>}
+            {closest === 'none' && <p className="text-sm mt-2 text-slate-700 dark:text-slate-300">No saved copy was found for this address.</p>}
+            {closest === 'error' && <p className="text-sm mt-2 text-red-600">The archive did not answer. Try the links above.</p>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 8. Text compare                                                      */
+/* ------------------------------------------------------------------ */
+
+type Op = { t: 'same' | 'add' | 'del'; w: string };
+
+export function diffWords(a: string, b: string): Op[] {
+  const A = a.split(/(\s+)/).filter((x) => x !== '');
+  const B = b.split(/(\s+)/).filter((x) => x !== '');
+  const n = A.length;
+  const m = B.length;
+  const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out: Op[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { out.push({ t: 'same', w: A[i] }); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) out.push({ t: 'del', w: A[i++] });
+    else out.push({ t: 'add', w: B[j++] });
+  }
+  while (i < n) out.push({ t: 'del', w: A[i++] });
+  while (j < m) out.push({ t: 'add', w: B[j++] });
+  return out;
+}
+
+const CompareTool: React.FC = () => {
+  const [a, setA] = useState('');
+  const [b, setB] = useState('');
+  const tooBig = a.split(/\s+/).length > 4000 || b.split(/\s+/).length > 4000;
+  const ops = useMemo(() => (tooBig || (!a && !b) ? [] : diffWords(a, b)), [a, b, tooBig]);
+  const added = ops.filter((o) => o.t === 'add' && o.w.trim()).length;
+  const removed = ops.filter((o) => o.t === 'del' && o.w.trim()).length;
+  return (
+    <div className="space-y-4">
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div className={card}>
+          <label htmlFor="ca" className="block text-sm font-semibold mb-2 text-slate-900 dark:text-white">Original text</label>
+          <textarea id="ca" className={`${input} h-40`} value={a} onChange={(e) => setA(e.target.value)} />
+        </div>
+        <div className={card}>
+          <label htmlFor="cb" className="block text-sm font-semibold mb-2 text-slate-900 dark:text-white">Changed text</label>
+          <textarea id="cb" className={`${input} h-40`} value={b} onChange={(e) => setB(e.target.value)} />
+        </div>
+      </div>
+      {tooBig && <p className="text-sm text-red-600">One of the texts is longer than about 4,000 words. Please compare a shorter section.</p>}
+      {ops.length > 0 && (
+        <div className={card} aria-live="polite">
+          <p className="text-sm font-semibold mb-2 text-slate-900 dark:text-white">{added} words added · {removed} words removed</p>
+          <p className="text-sm leading-relaxed whitespace-pre-wrap break-words text-slate-800 dark:text-slate-200">
+            {ops.map((o, i) =>
+              o.t === 'same' ? <span key={i}>{o.w}</span> : o.t === 'add' ? <ins key={i} className="bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 no-underline">{o.w}</ins> : <del key={i} className="bg-red-200 dark:bg-red-900 text-red-900 dark:text-red-100">{o.w}</del>
+            )}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* 9. AI-text red flags checklist                                       */
+/* ------------------------------------------------------------------ */
+
+const AI_FLAGS = [
+  'I searched for at least two of the cited studies, books or quotes and they exist as described.',
+  'The text names its sources clearly enough that I can find them (author, title, date or link).',
+  'A named person or organisation stands behind the piece and can be contacted.',
+  'The specific facts I spot-checked (names, dates, numbers) match reliable sources.',
+  'The text is specific about people, places and events and not only general statements.',
+  'It does not contradict itself, for example with different numbers for the same thing.',
+  'It contains no leftover chatbot wording or unfilled placeholders (use the scan below).',
+  'Quotes can be traced to a real recording, document or earlier publication.',
+];
+
+const LEFTOVERS: [RegExp, string][] = [
+  [/as an ai (language )?model/i, '"As an AI language model"'],
+  [/i (do not|don'?t|cannot|can'?t) (have )?(access|browse)[^.]{0,40}(real-time|internet|current)/i, 'A statement about lacking real-time or internet access'],
+  [/(my |the )?knowledge cut-?off/i, 'A mention of a knowledge cutoff'],
+  [/regenerate (response|answer)/i, '"Regenerate response"'],
+  [/\[(insert|your name|company name|date|link|source)[^\]]*\]/i, 'An unfilled placeholder in square brackets'],
+  [/i('m| am) sorry,? but i (can'?t|cannot)/i, 'A chatbot refusal line'],
+];
+
+const AiFlagsTool: React.FC = () => {
+  const [checked, setChecked] = useState<boolean[]>(() => AI_FLAGS.map(() => false));
+  const [text, setText] = useState('');
+  const hits = useMemo(() => LEFTOVERS.filter(([re]) => re.test(text)).map(([, l]) => l), [text]);
+  const done = checked.filter(Boolean).length;
+  return (
+    <div className="space-y-4">
+      <ul className={`${card} space-y-3`}>
+        {AI_FLAGS.map((q, i) => (
+          <li key={i}>
+            <label className="flex gap-2 text-sm text-slate-800 dark:text-slate-200 cursor-pointer">
+              <input type="checkbox" checked={checked[i]} onChange={() => setChecked((c) => c.map((x, j) => (j === i ? !x : x)))} className="mt-1" />
+              <span>{q}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div className={card} aria-live="polite">
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">{done} of {AI_FLAGS.length} checks confirmed</p>
+        <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">
+          {done === AI_FLAGS.length ? 'Everything you checked holds up. That is what matters, whoever wrote the text.' : `Still open: ${AI_FLAGS.length - done}. Do not rely on the text for important decisions until these are checked.`}
+        </p>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">This does not say whether a text was written by AI. It shows how much of it you have verified.</p>
+      </div>
+      <div className={card}>
+        <label htmlFor="ait" className="block text-sm font-semibold mb-2 text-slate-900 dark:text-white">Optional: scan for leftover chatbot phrases</label>
+        <textarea id="ait" className={`${input} h-28`} value={text} onChange={(e) => setText(e.target.value)} />
+        {text.trim() !== '' && (
+          <p className="text-sm text-slate-700 dark:text-slate-300 mt-2">
+            {hits.length ? `Found: ${hits.join('; ')}. This suggests the text was pasted without editing.` : 'No leftover phrases found. That proves nothing about who wrote the text.'}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 /* Page shell                                                           */
 /* ------------------------------------------------------------------ */
 
@@ -559,6 +828,10 @@ const TOOL_COMPONENTS: Record<string, React.FC> = {
   'tool-headline-checklist': HeadlineTool,
   'tool-password-checker': PasswordTool,
   'tool-text-counter': TextTool,
+  'tool-domain-lookup': DomainTool,
+  'tool-wayback-links': WaybackTool,
+  'tool-text-compare': CompareTool,
+  'tool-ai-text-checklist': AiFlagsTool,
 };
 
 export const ToolsView: React.FC<Props> = ({ toolId, onNavigate, onBackToHome }) => {
@@ -598,7 +871,7 @@ export const ToolsView: React.FC<Props> = ({ toolId, onNavigate, onBackToHome })
         <h1 className="text-3xl sm:text-4xl font-bold font-editorial text-slate-950 dark:text-white">{tool ? tool.name : 'Free Tools'}</h1>
         <p className="text-slate-600 dark:text-slate-300">{tool ? tool.description : TOOLS_HUB.description}</p>
         <p className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400">
-          <ShieldCheck className="w-4 h-4" /> Runs in your browser. Nothing you enter or choose is uploaded to our servers.
+          <ShieldCheck className="w-4 h-4" /> {tool && (tool.id === 'tool-domain-lookup' || tool.id === 'tool-wayback-links') ? 'Runs in your browser. Nothing is sent to FactInfoLive; the address you look up goes to the public service named on this page.' : 'Runs in your browser. Nothing you enter or choose is uploaded to our servers.'}
         </p>
       </header>
 
