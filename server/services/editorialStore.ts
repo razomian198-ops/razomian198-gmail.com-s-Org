@@ -441,6 +441,7 @@ import { BATCH_2_ARTICLES } from './seedArticlesBatch2.ts';
 import { BATCH_3_ARTICLES } from './seedArticlesBatch3.ts';
 import { BATCH_4_ARTICLES } from './seedArticlesBatch4.ts';
 import { BATCH_5_ARTICLES } from './seedArticlesBatch5.ts';
+import { BATCH_6_ARTICLES } from './seedArticlesBatch6.ts';
 
 // Seeds in this list are authoritative: edits here also update copies already saved on disk.
 const ARTICLE_CATEGORY_FIXES: Record<string, string> = {
@@ -462,6 +463,7 @@ const SEED_ARTICLES: EditorialArticle[] = [
   ...BATCH_3_ARTICLES,
   ...BATCH_4_ARTICLES,
   ...BATCH_5_ARTICLES,
+  ...BATCH_6_ARTICLES,
   // 1. Deep Explainer: Ocean Heat Content
   {
     id: 'art-explainer-1',
