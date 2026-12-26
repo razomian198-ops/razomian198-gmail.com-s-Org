@@ -31,6 +31,10 @@ interface BlogDetailViewProps {
 
 /** Plain-text article body: "### " lines become headings and web addresses become links. */
 function renderArticleText(text: string): React.ReactNode {
+  const bold = (s: string, key: string): React.ReactNode[] =>
+    s.split(/(\*\*[^*]+\*\*)/g).map((p, j) =>
+      /^\*\*[^*]+\*\*$/.test(p) ? <strong key={`${key}-b${j}`}>{p.slice(2, -2)}</strong> : p
+    );
   const linkify = (line: string, key: string): React.ReactNode[] =>
     line.split(/(https?:\/\/[^\s)]+)/g).map((part, i) =>
       /^https?:\/\//.test(part) ? (
@@ -44,7 +48,7 @@ function renderArticleText(text: string): React.ReactNode {
           {part}
         </a>
       ) : (
-        part
+        <React.Fragment key={`${key}-t${i}`}>{bold(part, `${key}-${i}`)}</React.Fragment>
       )
     );
   return text.split('\n').map((line, i) =>

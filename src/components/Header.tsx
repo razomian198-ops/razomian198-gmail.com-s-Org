@@ -99,8 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'facttrail', label: 'FactTrail — Storylines' },
     { id: 'latest-news', label: t.latestNews },
     { id: 'ai-tools', label: 'AI Tools Directory' },
-    { id: 'blogs', label: t.blogs },
-    { id: 'quick-summaries', label: t.quickSummaries },
+    { id: 'tools', label: 'Free Tools' },
     { id: 'deep-explainers', label: t.deepExplainers },
     { id: 'research-studies', label: t.researchStudies },
     { id: 'sports-analysis', label: t.sportsAnalysis },
@@ -114,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
   const moreSections = [
     { id: 'ai-tools', label: 'AI Tools Directory' },
     { id: 'deep-explainers', label: t.deepExplainers },
-    { id: 'quick-summaries', label: t.quickSummaries },
+    { id: 'tools', label: 'Free Tools' },
     { id: 'fact-checks', label: t.factChecksNav },
     { id: 'research-studies', label: t.researchStudies },
     { id: 'sports-analysis', label: t.sportsAnalysis },
@@ -238,12 +237,12 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Blogs & Essays */}
           <button
-            onClick={() => onSelectCategory('blogs')}
+            onClick={() => onSelectCategory('tools')}
             className={`transition-colors whitespace-nowrap shrink-0 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer ${
-              activeCategory === 'blogs' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
+              (activeCategory === 'tools' || activeCategory.startsWith('tool-')) ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
             }`}
           >
-            {t.blogs}
+            Free Tools
           </button>
 
           {/* Working More Dropdown (Exposes Deep Explainers, Quick Summaries, Fact Checks, etc.) */}
@@ -328,7 +327,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Language Selector Dropdown */}
-          <div ref={langMenuRef} className="relative shrink-0">
+          <div ref={langMenuRef} className="relative shrink-0 hidden">
             <button
               type="button"
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
@@ -497,16 +496,16 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onSelectCategory('blogs');
+                  onSelectCategory('tools');
                   setIsMobileMenuOpen(false);
                 }}
                 className={`text-left p-2 rounded-md transition-colors cursor-pointer ${
-                  activeCategory === 'blogs'
+                  activeCategory === 'tools'
                     ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-900'
                 }`}
               >
-                {t.blogs}
+                Free Tools
               </button>
               <button
                 type="button"

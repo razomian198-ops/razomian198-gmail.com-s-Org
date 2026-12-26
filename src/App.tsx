@@ -8,7 +8,6 @@ import { AdBanner } from './components/AdBanner.tsx';
 import { Footer } from './components/Footer.tsx';
 import { NeonlytechBar } from './components/NeonlytechPromo.tsx';
 import { FactTrailSection } from './components/FactTrailSection.tsx';
-import { ImpactBriefSection } from './components/ImpactBriefSection.tsx';
 import { ConsentBanner } from './components/ConsentBanner.tsx';
 import { LazyVisible } from './components/LazyVisible.tsx';
 import { TopicTiles } from './components/TopicTiles.tsx';
@@ -604,15 +603,6 @@ export default function App() {
             />
 
             {/* Deeper features load only when scrolled near */}
-            <LazyVisible minHeight={320}>
-            <ImpactBriefSection
-              currentLanguage={currentLanguage}
-              onOpenFactTrail={handleOpenTrail}
-              onCompareCoverage={(story) => setSelectedCompareStory(story)}
-              onOpenArticle={(item) => setSelectedArticle(item)}
-            />
-            </LazyVisible>
-
             <LazyVisible minHeight={420}>
             <LiveSportsCenter
               currentLanguage={currentLanguage}
@@ -662,8 +652,6 @@ export default function App() {
           setIsAdminRoute(true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
-        onOpenSupporterModal={() => setIsSupporterModalOpen(true)}
-        onOpenSponsorshipModal={() => setIsSponsorshipModalOpen(true)}
       />
 
       {/* Modals */}

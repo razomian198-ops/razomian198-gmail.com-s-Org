@@ -121,7 +121,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDict> = {
     opinion: 'Commentary / Opinion',
     providerStatus: 'Sources & Transparency',
     editorialPolicy: 'Editorial Policy',
-    allCategories: 'All 42 Topics',
+    allCategories: 'All Topics',
     filterBy: 'Filter by',
     selectSport: 'Select Sport',
     noData: 'No matches found',

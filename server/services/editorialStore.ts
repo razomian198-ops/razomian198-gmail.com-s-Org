@@ -451,6 +451,13 @@ const ARTICLE_CATEGORY_FIXES: Record<string, string> = {
   'troubleshooting-ai-hallucinations-guide': 'technology',
 };
 
+// Articles that review research belong in Research & Studies
+const ARTICLE_TYPE_FIXES: Record<string, string> = {
+  'do-ai-text-detectors-work-what-openai-and-researchers-say': 'research',
+  'why-do-ai-chatbots-hallucinate-what-openai-research-says': 'research',
+  'how-to-read-clinical-preprints-without-being-misled': 'research',
+};
+
 const SEED_SYNC_IDS = new Set<string>([
   'art-explainer-1', 'art-blog-1', 'art-summary-1', 'art-sports-1', 'art-research-1', 'art-factcheck-1',
   'art-guide-llm-comparison', 'art-opinion-1', 'art-guide-1', 'art-guide-osint',
@@ -1086,6 +1093,8 @@ export class EditorialStore {
         for (const art of this.articles) {
           const fixed = ARTICLE_CATEGORY_FIXES[art.slug];
           if (fixed && art.category !== fixed) art.category = fixed;
+          const fixedType = ARTICLE_TYPE_FIXES[art.slug];
+          if (fixedType && art.type !== (fixedType as any)) art.type = fixedType as any;
           // Use the article's own branded card instead of a generic stock photo
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
             art.imageUrl = `/images/og/${art.slug}.png`;

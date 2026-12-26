@@ -105,7 +105,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
         </p>
         <div className="text-xs text-slate-500 pt-2 flex items-center gap-2">
           <span>Feedback or corrections inquiries:</span>
-          <span className="font-mono text-slate-700 dark:text-slate-300">editorial@factinfolive.org</span>
+          <a href="/contact" className="font-semibold text-blue-600 dark:text-blue-400 underline">Contact page</a>
         </div>
       </div>
     </div>

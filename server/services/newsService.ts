@@ -198,7 +198,7 @@ export const CONFIGURED_FEEDS: FeedConfig[] = [
 export function cleanHtml(html?: string): string {
   if (!html) return '';
   return html
-    .replace(/<[^>]*>?/gm, '')
+    .replace(/<[^>]*>?/gm, ' ')
     .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/&amp;/g, '&')
@@ -210,6 +210,8 @@ export function cleanHtml(html?: string): string {
     .replace(/&ndash;/g, '–')
     .replace(/&mdash;/g, '—')
     .replace(/&hellip;/g, '…')
+    .replace(/Archive Submissions Search APOD[\s\S]*?(Glossary|Education|Sitemap)[^.]*?(?=[A-Z][a-z]|$)/i, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -936,13 +938,13 @@ export class NewsService {
         name: `${publisher} RSS Syndication`,
         category,
         type: 'rss',
-        status: anyActive ? 'active' : 'degraded',
+        status: anyActive && feeds.every((f) => f.status === 'active') ? 'active' : 'degraded',
         lastPing,
         lastSuccess,
         lastError,
         latencyMs: avgLatency,
         cachedRecordsCount: totalItems,
-        details: `Live verified feeds (${feeds.length} endpoints: ${feedNames}). Operating under authorized public RSS terms with zero API keys.`,
+        details: `Live verified feeds (${feeds.length} ${feeds.length === 1 ? "endpoint" : "endpoints"}: ${feedNames}). Operating under authorized public RSS terms with zero API keys.`,
         freeTier: true,
         requiresKey: false,
         hasKeyConfigured: true,

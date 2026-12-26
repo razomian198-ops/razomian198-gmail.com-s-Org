@@ -133,22 +133,12 @@ export const ProviderStatusModal: React.FC<ProviderStatusModalProps> = ({
                       </span>
                     )}
                     <div className="text-[11px] text-slate-400 font-tabular mt-0.5">
-                      {p.latencyMs > 0 ? `${p.latencyMs}ms latency` : 'Zero latency'}
+                      {p.latencyMs > 0 ? `${p.latencyMs}ms latency` : 'no timing data'}
                     </div>
                   </div>
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* Secret configuration guide */}
-          <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
-            <span className="font-semibold text-slate-800 dark:text-slate-200 block mb-1">
-              Adding Custom Credentials:
-            </span>
-            <p className="text-[11px] leading-relaxed">
-              To connect your own keys, simply open <strong>Google AI Studio → Settings → Secrets</strong> and add <code>GEMINI_API_KEY</code> or <code>GUARDIAN_API_KEY</code>. No private keys are ever stored on client browsers or publicly exposed.
-            </p>
           </div>
         </div>
 

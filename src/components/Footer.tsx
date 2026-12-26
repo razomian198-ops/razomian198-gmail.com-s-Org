@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-500">
-              A high-integrity international intelligence platform delivering verified breaking news, confirmed sports telemetry, and peer-reviewed scientific discoveries with total source transparency.
+              An independent site with sourced guides, free tools and a news feed from named publishers. Every wire story links to the original publisher; our own articles list their sources.
             </p>
             <div className="pt-2 flex flex-col gap-2">
               <button
@@ -65,16 +65,6 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button onClick={() => onSelectCategory('latest-news')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Latest News Wire
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('blogs')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
-                  Blogs &amp; Monographs
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('quick-summaries')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
-                  30s Quick Summaries
                 </button>
               </li>
               <li>
@@ -173,11 +163,6 @@ export const Footer: React.FC<FooterProps> = ({
                   </button>
                 </li>
               )}
-              <li>
-                <span className="text-slate-500 block text-[11px] leading-relaxed pt-1">
-                  GDPR-compliant, first-party telemetry, scrypt password hashing.
-                </span>
-              </li>
             </ul>
           </div>
         </div>
@@ -209,11 +194,7 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
             <span aria-hidden="true">·</span>
             <button onClick={() => onSelectCategory('all-topics')} className="hover:underline cursor-pointer">
-              All 42 Topics
-            </button>
-            <span aria-hidden="true">·</span>
-            <button onClick={onOpenStatusModal} className="hover:underline cursor-pointer">
-              Provider Telemetry
+              All Topics
             </button>
           </div>
         </div>

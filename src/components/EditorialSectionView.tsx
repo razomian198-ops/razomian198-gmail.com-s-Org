@@ -55,7 +55,7 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
   // Map route slug to EditorialPostType
   const typeMapping: Record<
     string,
-    { type?: EditorialPostType; title: string; desc: string; icon: any; isWire?: boolean }
+    { type?: EditorialPostType; category?: string; title: string; desc: string; icon: any; isWire?: boolean }
   > = {
     'latest-news': {
       title: t.latestNews,
@@ -100,7 +100,7 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
       icon: Scale,
     },
     'fact-checks': {
-      type: 'fact-check',
+      category: 'fact-checks',
       title: t.factChecksNav,
       desc: 'Rigorous empirical rebuttals of viral claims using satellite telemetry, institutional datasets, and primary public filings.',
       icon: CheckCircle2,
@@ -164,7 +164,8 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
       // Fetch editorial articles
       const params = new URLSearchParams();
       if (currentSection.type) params.append('type', currentSection.type);
-      if (selectedCategory !== 'all') params.append('category', selectedCategory);
+      if (currentSection.category) params.append('category', currentSection.category);
+      else if (selectedCategory !== 'all') params.append('category', selectedCategory);
       if (search.trim()) params.append('search', search.trim());
       params.append('page', String(page));
       params.append('limit', '9');
