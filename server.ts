@@ -251,12 +251,46 @@ Sitemap: ${baseUrl}/sitemap.xml
     res.type('application/rss+xml').send(buildRssFeed(getBaseUrl(req), items));
   });
 
+  // A page is only listed in the sitemap (and indexable) when it actually has content.
+  const SECTION_TYPES: Record<string, string> = {
+    blogs: 'blog', 'quick-summaries': 'summary', 'deep-explainers': 'explainer', 'research-studies': 'research',
+    'sports-analysis': 'sports-analysis', 'opinion-editorial': 'opinion', 'guides-faqs': 'guide',
+  };
+  const GUIDE_CATEGORY: Record<string, string> = { 'fact-checks': 'fact-checks', tech: 'technology', science: 'science', health: 'health', society: 'society', sports: 'sports' };
+  const ALWAYS_INDEXABLE = new Set(['facttrail', 'ai-tools', 'latest-news', 'contact', 'privacy', 'terms', 'about', 'tools', 'all-topics']);
+  const contentCache = new Map<string, { at: number; ok: boolean }>();
+  const routeHasContent = async (route: { id: string }): Promise<boolean> => {
+    if (ALWAYS_INDEXABLE.has(route.id) || route.id.startsWith('tool-')) return true;
+    const hit = contentCache.get(route.id);
+    if (hit && Date.now() - hit.at < 5 * 60 * 1000) return hit.ok;
+    let ok = false;
+    try {
+      if (SECTION_TYPES[route.id]) {
+        ok = editorialStore.getArticles({ type: SECTION_TYPES[route.id] as any, status: 'published', limit: 1 }).total >= 2;
+      } else {
+        const allNews = await newsService.getAllNews().catch(() => []);
+        // If the whole news feed is momentarily unavailable we cannot judge, so do not hide pages
+        if (allNews.length === 0) return true;
+        const wire = (await newsService.getNewsByCategory(route.id).catch(() => [])).length;
+        const guides = GUIDE_CATEGORY[route.id]
+          ? editorialStore.getArticles({ category: GUIDE_CATEGORY[route.id], status: 'published', limit: 1 }).total
+          : 0;
+        ok = wire + guides >= 3;
+      }
+    } catch {
+      ok = true;
+    }
+    contentCache.set(route.id, { at: Date.now(), ok });
+    return ok;
+  };
+
   // SEO: sitemap.xml
   app.get('/sitemap.xml', async (req: Request, res: Response) => {
     res.type('application/xml');
     const baseUrl = getBaseUrl(req);
     // Every public section comes from the shared route table, so the sitemap only lists URLs that really exist
-    const categories = ['', ...ROUTES.map((r) => r.path.slice(1))];
+    const checks = await Promise.all(ROUTES.map(async (r) => ((await routeHasContent(r)) ? r.path.slice(1) : null)));
+    const categories = ['', ...checks.filter((c): c is string => c !== null)];
 
     const { items: publishedArticles } = editorialStore.getArticles({ status: 'published', limit: 200 });
 
@@ -1933,6 +1967,7 @@ Sitemap: /sitemap.xml
         description = route.description;
         canonicalPath = route.path;
         h1 = route.title.split('|')[0].trim();
+        if (!(await routeHasContent(route))) noindex = true;
       } else if (pathname !== '/') {
         status = 404;
         title = 'Page not found | FactInfoLive';
