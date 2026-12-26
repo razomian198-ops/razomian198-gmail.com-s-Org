@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
-import { TOOLS, TOOLS_HUB, toolById, toolPath, type ToolDef } from '../data/toolsContent.ts';
+import { TOOLS, TOOLS_HUB, TOOL_FAQS, toolById, toolPath, type ToolDef } from '../data/toolsContent.ts';
 
 interface Props {
   toolId: string; // 'tools' for the hub, otherwise a tool route id
@@ -886,6 +886,17 @@ export const ToolsView: React.FC<Props> = ({ toolId, onNavigate, onBackToHome })
               ))}
             </section>
           ))}
+          {(TOOL_FAQS[tool.id] || []).length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
+              {TOOL_FAQS[tool.id].map((f) => (
+                <div key={f.q}>
+                  <h3 className="font-semibold text-slate-900 dark:text-white">{f.q}</h3>
+                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{f.a}</p>
+                </div>
+              ))}
+            </section>
+          )}
           <section className="space-y-2">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Related guides</h2>
             <ul className="list-disc pl-5 space-y-1">
