@@ -24,9 +24,9 @@ export const TOOLS: ToolDef[] = [
     slug: 'image-metadata-viewer',
     name: 'Image Metadata (EXIF) Viewer',
     short: 'See the camera, date and GPS data stored inside a photo. Runs in your browser.',
-    title: 'Image Metadata (EXIF) Viewer — Free, Private, In Your Browser',
+    title: 'EXIF Viewer: Check Photo Metadata, Date and GPS Online (Free)',
     description:
-      'Check the EXIF data inside a JPEG photo: camera, date taken, GPS position and software. Nothing is uploaded; the file is read in your browser.',
+      'Free online EXIF viewer: see the camera, date taken, GPS location and editing software stored in a JPEG photo. Private: the file is read in your browser, not uploaded.',
     sections: [
       {
         heading: 'What this tool shows',
@@ -61,7 +61,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'reverse-image-search',
     name: 'Reverse Image Search Helper',
     short: 'Open Google Lens, TinEye, Bing and Yandex for one image in a click.',
-    title: 'Reverse Image Search Helper — Google Lens, TinEye, Bing, Yandex',
+    title: 'Reverse Image Search: Google Lens, TinEye, Bing and Yandex in One Click',
     description:
       'Paste an image link and open Google Lens, TinEye, Bing Visual Search and Yandex Images for it in one click, with a short guide to reading the results.',
     sections: [
@@ -97,7 +97,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'headline-checklist',
     name: 'News & Headline Checklist',
     short: 'Answer 10 questions about a story or post and get a plain-language review of what is still unchecked.',
-    title: 'News & Headline Checklist — Is This Story Worth Sharing?',
+    title: 'Is This News Story Real? 10-Question Fact-Check Checklist',
     description:
       'A 10-question checklist for any news story, headline or viral post. Answer yes, no or unsure and see which checks are still open before you share it.',
     sections: [
@@ -132,7 +132,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'password-strength-checker',
     name: 'Password Strength Checker & Generator',
     short: 'Estimate how guessable a password is and generate a strong passphrase. Private, nothing is sent.',
-    title: 'Password Strength Checker & Generator — Private, In Your Browser',
+    title: 'Password Strength Checker and Generator (Private, Free)',
     description:
       'Check how guessable a password is, see what weakens it and generate a random password or passphrase. Everything runs in your browser; nothing is sent anywhere.',
     sections: [
@@ -169,7 +169,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'word-counter',
     name: 'Word Counter & Reading Time',
     short: 'Count words, characters, sentences and paragraphs, and estimate reading time.',
-    title: 'Word Counter, Character Counter & Reading Time Calculator',
+    title: 'Word Counter, Character Counter and Reading Time Calculator',
     description:
       'Free word and character counter with sentence and paragraph counts, reading and speaking time, top words and quick case converters. Works in your browser.',
     sections: [
@@ -202,7 +202,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'domain-age-lookup',
     name: 'Domain Age & Registration Lookup (RDAP)',
     short: 'See when a domain was registered, when it expires and which registrar holds it.',
-    title: 'Domain Age & Registration Lookup (RDAP) — Free',
+    title: 'Domain Age Checker: When Was a Website Registered? (RDAP Lookup)',
     description:
       'Look up when a website domain was registered, last changed and when it expires, using public RDAP data. Useful for checking a new or suspicious site.',
     sections: [
@@ -238,7 +238,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'wayback-machine-link-generator',
     name: 'Wayback Machine Link Generator',
     short: 'Find old versions of any web page, check the earliest copy or save a copy now.',
-    title: 'Wayback Machine Link Generator — Old Versions of Any Web Page',
+    title: 'Wayback Machine Link Generator: See Old Versions of Any Web Page',
     description:
       'Paste a web address to get Internet Archive links: all saved copies, the earliest copy, a copy from a chosen year and Save Page Now. Also checks the closest copy.',
     sections: [
@@ -273,7 +273,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'text-compare',
     name: 'Text Compare (Diff) Tool',
     short: 'Paste two versions of a text and see exactly what was added or removed.',
-    title: 'Text Compare (Diff) Tool — See What Changed Between Two Texts',
+    title: 'Text Compare Tool: Find the Difference Between Two Texts Online',
     description:
       'Compare two versions of a text word by word. Added words are highlighted green and removed words red. Runs in your browser; nothing is uploaded.',
     sections: [
@@ -306,7 +306,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'ai-generated-text-red-flags',
     name: 'AI-Written Text Red-Flags Checklist',
     short: 'Not a detector. A checklist of verifiable warning signs in text that may be machine-written.',
-    title: 'AI-Written Text Red-Flags Checklist (Not a Detector)',
+    title: 'AI-Generated Text Red Flags: A Checklist (Not an AI Detector)',
     description:
       'AI text detectors are unreliable. Use this checklist of verifiable red flags instead: made-up sources, leftover chatbot phrases, unchecked facts and missing authorship.',
     sections: [
@@ -338,6 +338,56 @@ export const TOOLS: ToolDef[] = [
   },
 ];
 
+
+/** Short question-and-answer blocks (shown on the page, in crawler HTML and as FAQPage data). */
+export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
+  'tool-image-metadata': [
+    { q: 'How do I check the EXIF data of a photo?', a: 'Choose the JPEG file in the viewer above. It reads the metadata in your browser and lists the camera, date taken, software and GPS position if they are stored in the file.' },
+    { q: 'Why does my photo show no metadata?', a: 'Screenshots, PNG and WebP files, and pictures sent through messaging apps or social networks usually have their metadata removed. An empty result does not show that a photo is fake.' },
+    { q: 'Does this tool upload my photo?', a: 'No. The file is read locally in your browser and is not sent to FactInfoLive or any other server.' },
+  ],
+  'tool-reverse-image-search': [
+    { q: 'How do I reverse image search a photo?', a: 'Paste the direct image link into the helper and open Google Lens, TinEye, Bing or Yandex. For a file on your device, open an engine\'s upload page and drop the file there.' },
+    { q: 'Which reverse image search is best?', a: 'No single engine finds everything. Different engines index different parts of the web, so checking two or three gives the best chance of finding the earliest copy.' },
+    { q: 'What if a reverse image search finds nothing?', a: 'It does not prove the picture is new or genuine. Many images are simply not indexed. Combine the result with other checks such as metadata and the source of the post.' },
+  ],
+  'tool-headline-checklist': [
+    { q: 'How can I tell if a news story is reliable?', a: 'Check who published it, whether an author or organisation is named, the date, whether it links to a primary source, and whether independent outlets report the same facts.' },
+    { q: 'Does the checklist say if a story is true?', a: 'No. It shows how many basic verification steps you have completed and which are still open. It cannot judge the truth of a claim.' },
+    { q: 'What should I do before sharing a viral post?', a: 'Search the main claim in a fact-check database, trace any photo or video to its origin, and read what other sources say about the publisher.' },
+  ],
+  'tool-password-checker': [
+    { q: 'How long should a strong password be?', a: 'Length matters most. A random passphrase of four or more unrelated words, or a random password of 14 or more characters, is hard to guess. Use a different one for every account.' },
+    { q: 'Is it safe to type my password into a strength checker?', a: 'This checker runs in your browser and sends nothing. As a habit, test a similar password rather than one you currently use.' },
+    { q: 'Is a strong password enough?', a: 'No. Add multifactor authentication where available and consider passkeys, so a leaked password alone does not open your account.' },
+  ],
+  'tool-text-counter': [
+    { q: 'How is reading time calculated?', a: 'This tool assumes about 200 words per minute for silent reading and about 130 words per minute for speaking. Real speeds vary by person and text.' },
+    { q: 'What counts as a word?', a: 'A word is a run of characters separated by spaces, which matches most word processors.' },
+    { q: 'Is my text stored?', a: 'No. The text stays in your browser and is never uploaded.' },
+  ],
+  'tool-domain-lookup': [
+    { q: 'How can I find out how old a website is?', a: 'Enter the domain in the lookup. It shows the registration date from public RDAP data, plus the last change, expiry date and registrar when the registry provides them.' },
+    { q: 'Does a new domain mean a site is a scam?', a: 'No. Age is only one clue. Check who the publisher is, what independent sources say about the site, and how it looked in the past.' },
+    { q: 'Why is the owner name hidden?', a: 'Many registrars redact owner details for privacy. This is normal and does not by itself mean something is wrong.' },
+  ],
+  'tool-wayback-links': [
+    { q: 'How do I see an old version of a web page?', a: 'Paste the address into the generator and open the calendar of saved copies in the Internet Archive\'s Wayback Machine, or the earliest copy.' },
+    { q: 'How do I save a page to the Wayback Machine?', a: 'Use the Save Page Now link the generator builds. It stores a fresh public copy of the page today.' },
+    { q: 'Why is a page missing from the archive?', a: 'The archive does not hold every page, and some owners ask for exclusion. A missing copy does not mean a page never existed.' },
+  ],
+  'tool-text-compare': [
+    { q: 'How do I compare two versions of a text?', a: 'Paste the original on the left and the changed version on the right. Added words are highlighted green and removed words red.' },
+    { q: 'Can I check if a web page was edited after publishing?', a: 'Yes. Copy the text from an older archived copy and from the live page, then compare them here.' },
+    { q: 'Is my text sent anywhere?', a: 'No. The comparison runs in your browser.' },
+  ],
+  'tool-ai-text-checklist': [
+    { q: 'Can you tell if text was written by AI?', a: 'Not reliably. AI text detectors make mistakes in both directions, so this page gives no verdict. It lists checks on sources and facts that matter whoever wrote the text.' },
+    { q: 'What are signs of unedited chatbot text?', a: 'Leftover phrases such as a refusal line, a statement about lacking internet access, or unfilled placeholders in square brackets. Their absence proves nothing.' },
+    { q: 'How do I check citations in a text?', a: 'Search for the title and authors of each cited study or book. Chatbots are known to invent plausible-looking references.' },
+  ],
+};
+
 export const TOOLS_HUB = {
   id: 'tools',
   title: 'Free Online Tools: Image Metadata, Reverse Image Search, Password Checker',
@@ -361,7 +411,8 @@ export function toolCrawlerHtml(t: ToolDef, esc: (v: unknown) => string, baseUrl
   const rel = `<section><h2>Related guides</h2><ul>${t.related
     .map((r) => `<li><a href="${esc(baseUrl)}/article/${esc(r.slug)}">${esc(r.title)}</a></li>`)
     .join('')}</ul></section>`;
-  return body + rel;
+  const faqs = (TOOL_FAQS[t.id] || []).map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
+  return body + (faqs ? `<section><h2>Frequently asked questions</h2>${faqs}</section>` : '') + rel;
 }
 
 export function hubCrawlerHtml(esc: (v: unknown) => string, baseUrl: string): string {

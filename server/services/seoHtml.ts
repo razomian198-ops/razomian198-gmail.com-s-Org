@@ -1,5 +1,6 @@
 import type { EditorialArticle, NewsItem } from './types.ts';
 import type { RouteDef } from '../../src/data/routes.ts';
+import { TOOL_FAQS, TOOLS, toolPath } from '../../src/data/toolsContent.ts';
 
 /** Helpers that put real, crawlable content and structured data into the first HTML response. */
 
@@ -73,6 +74,14 @@ export function buildStructuredData(opts: {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'FactInfoLive', url: baseUrl },
+    });
+  }
+
+  if (route && TOOL_FAQS[route.id]) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: TOOL_FAQS[route.id].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   }
 
@@ -182,6 +191,13 @@ ${routes
   .filter((r) => ['/latest-news', '/live-sports', '/facttrail', '/ai-tools', '/deep-explainers', '/quick-summaries', '/guides-faqs', '/fact-checks', '/about-editorial-policy'].includes(r.path))
   .map((r) => `- [${r.title.split('|')[0].trim()}](${baseUrl}${r.path}): ${r.description}`)
   .join('\n')}
+
+## Free tools (run in the browser, nothing uploaded)
+${TOOLS.map((t) => `- [${t.name}](${baseUrl}${toolPath(t)}): ${t.description}`).join('\n')}
+
+## Editorial standards
+- Our own articles list their sources and include a "what we could not verify" section; news items are summaries or links from named publishers, not our reporting.
+- Corrections: ${baseUrl}/about-editorial-policy
 
 ## Original articles and guides
 ${articles.map((a) => `- [${a.title}](${baseUrl}/article/${a.slug})`).join('\n')}
