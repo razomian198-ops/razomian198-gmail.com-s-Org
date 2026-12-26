@@ -1943,7 +1943,12 @@ Sitemap: /sitemap.xml
       const d = escapeAttr(description);
       const canonicalUrl = `${baseUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
       // og:image needs an absolute URL; /og-preview.png was never shipped, so use a real image
-      const ogImage = `${baseUrl}/images/hero_editorial_world_1792529244145.jpg`;
+      // Articles get their own branded card (generated per slug); everything else keeps the default image
+      const defaultOg = `${baseUrl}/images/hero_editorial_world_1792529244145.jpg`;
+      const cardFile = pageArticle ? path.resolve(__dirname, 'dist', 'images', 'og', `${pageArticle.slug}.png`) : '';
+      const ogImage = cardFile && /^[a-z0-9-]+$/.test(pageArticle!.slug) && fs.existsSync(cardFile)
+        ? `${baseUrl}/images/og/${pageArticle!.slug}.png`
+        : defaultOg;
 
       // Real content and structured data for crawlers (skipped for 404/admin pages)
       let structured = '';

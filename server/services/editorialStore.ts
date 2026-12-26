@@ -1084,6 +1084,10 @@ export class EditorialStore {
         for (const art of this.articles) {
           const fixed = ARTICLE_CATEGORY_FIXES[art.slug];
           if (fixed && art.category !== fixed) art.category = fixed;
+          // Use the article's own branded card instead of a generic stock photo
+          if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
+            art.imageUrl = `/images/og/${art.slug}.png`;
+          }
         }
 
         // Auto-merge newly added seed articles if missing
