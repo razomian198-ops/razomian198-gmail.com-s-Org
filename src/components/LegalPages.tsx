@@ -79,13 +79,23 @@ export const PrivacyView: React.FC<Props> = ({ onBackToHome }) => {
       </ul>
 
       <H>Information stored in your browser</H>
-      <p>The site uses your browser's local storage, not tracking cookies, for these purposes:</p>
+      <p>The site uses your browser's local storage for these purposes:</p>
       <ul className="list-disc pl-5 space-y-1.5">
         <li>remembering your cookie and privacy choice;</li>
         <li>remembering reading preferences such as language and theme;</li>
         <li>remembering stories you follow in FactTrail on your own device.</li>
       </ul>
       <p>You can clear this data at any time in your browser settings, and you can change your choice using "Privacy &amp; Cookie Preferences" in the footer.</p>
+
+      <H>Analytics (only with your consent)</H>
+      <p>
+        We use Google Analytics 4 to understand which pages are read and how visitors find the site. It is switched off by default:
+        Google Analytics does not store cookies or identifiers in your browser unless you choose "Accept all" in the consent banner.
+        If you accept, Google sets cookies (named _ga and _ga_ followed by an ID) and receives usage data such as pages viewed and an
+        approximate location, under Google's own privacy policy. If you choose "Essential only", analytics storage stays denied. You can
+        change your choice at any time with "Privacy &amp; Cookie Preferences" in the footer, and you can delete the cookies in your
+        browser settings.
+      </p>
 
       <H>Server logs and hosting</H>
       <p>

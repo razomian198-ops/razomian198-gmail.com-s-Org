@@ -106,7 +106,6 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'opinion-editorial', label: t.opinionEditorial },
     { id: 'fact-checks', label: t.factChecksNav },
     { id: 'guides-faqs', label: t.guidesFaqs },
-    { id: 'reviews', label: 'Reviews & Benchmarks' },
   ];
 
   // Secondary destinations exposed via the desktop "More" menu
@@ -119,7 +118,6 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'sports-analysis', label: t.sportsAnalysis },
     { id: 'opinion-editorial', label: t.opinionEditorial },
     { id: 'guides-faqs', label: t.guidesFaqs },
-    { id: 'reviews', label: 'Reviews & Benchmarks' },
   ];
 
   const [tickerIndex, setTickerIndex] = useState(0);

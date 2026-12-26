@@ -1108,6 +1108,17 @@ export class EditorialStore {
           }
         }
 
+        // Newly merged seeds get the same corrections as stored articles
+        for (const art of this.articles) {
+          const fixedCat = ARTICLE_CATEGORY_FIXES[art.slug];
+          if (fixedCat && art.category !== fixedCat) art.category = fixedCat;
+          const fixedType = ARTICLE_TYPE_FIXES[art.slug];
+          if (fixedType && art.type !== (fixedType as any)) art.type = fixedType as any;
+          if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
+            art.imageUrl = `/images/og/${art.slug}.png`;
+          }
+        }
+
         this.subscribers = data.subscribers || [];
         this.users = data.users || INITIAL_USERS;
         this.monetization = data.monetization ? { ...DEFAULT_MONETIZATION, ...data.monetization } : DEFAULT_MONETIZATION;
