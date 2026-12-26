@@ -443,6 +443,13 @@ import { BATCH_4_ARTICLES } from './seedArticlesBatch4.ts';
 import { BATCH_5_ARTICLES } from './seedArticlesBatch5.ts';
 
 // Seeds in this list are authoritative: edits here also update copies already saved on disk.
+const ARTICLE_CATEGORY_FIXES: Record<string, string> = {
+  'lateral-reading-how-fact-checkers-check-a-website': 'fact-checks',
+  'how-to-use-google-fact-check-explorer-to-check-a-claim': 'fact-checks',
+  'how-to-check-if-an-image-is-ai-generated-synthid-content-credentials': 'fact-checks',
+  'troubleshooting-ai-hallucinations-guide': 'technology',
+};
+
 const SEED_SYNC_IDS = new Set<string>([
   'art-explainer-1', 'art-blog-1', 'art-summary-1', 'art-sports-1', 'art-research-1', 'art-factcheck-1',
   'art-guide-llm-comparison', 'art-opinion-1', 'art-guide-1', 'art-guide-osint',
@@ -1071,6 +1078,12 @@ export class EditorialStore {
           if (!SEED_SYNC_IDS.has(seed.id)) continue;
           const idx = this.articles.findIndex((a) => a.id === seed.id);
           if (idx >= 0) this.articles[idx] = seed;
+        }
+
+        // Re-file articles that were put in the wrong department
+        for (const art of this.articles) {
+          const fixed = ARTICLE_CATEGORY_FIXES[art.slug];
+          if (fixed && art.category !== fixed) art.category = fixed;
         }
 
         // Auto-merge newly added seed articles if missing
