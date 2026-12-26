@@ -1,4 +1,5 @@
 import { CATEGORIES } from './categories.ts';
+import { TOOLS, TOOLS_HUB } from './toolsContent.ts';
 
 /**
  * Single source of truth for public URLs.
@@ -31,6 +32,11 @@ const EXTRA_ROUTES: RouteDef[] = [
   { id: 'guides-faqs', path: '/guides-faqs', title: `Guides & FAQs | ${SITE}`, description: 'Practical guides for verifying news, using AI tools and reading research.' },
 ];
 
+const TOOL_ROUTES: RouteDef[] = [
+  { id: TOOLS_HUB.id, path: '/tools', title: `${TOOLS_HUB.title} | ${SITE}`, description: TOOLS_HUB.description },
+  ...TOOLS.map((t) => ({ id: t.id, path: `/tools/${t.slug}`, title: `${t.title} | ${SITE}`, description: t.description })),
+];
+
 function buildRoutes(): RouteDef[] {
   const fromCategories: RouteDef[] = CATEGORIES.filter((c) => c.id !== 'home').map((c) => ({
     id: c.id,
@@ -42,7 +48,7 @@ function buildRoutes(): RouteDef[] {
   const byPath = new Map<string, RouteDef>();
   // Extra routes win when a path exists in both lists (e.g. fact-checks)
   for (const r of fromCategories) byPath.set(r.path, r);
-  for (const r of EXTRA_ROUTES) {
+  for (const r of [...EXTRA_ROUTES, ...TOOL_ROUTES]) {
     const existing = byPath.get(r.path);
     byPath.set(r.path, existing && r.id === 'fact-checks' ? existing : r);
   }

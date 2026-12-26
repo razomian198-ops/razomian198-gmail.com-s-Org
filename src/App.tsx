@@ -64,6 +64,7 @@ const SupporterModal = lazy(() => import('./components/SupporterModal.tsx').then
 const SponsorshipModal = lazy(() => import('./components/SponsorshipModal.tsx').then((m) => ({ default: m.SponsorshipModal })));
 const FactTrailView = lazy(() => import('./components/FactTrailView.tsx').then((m) => ({ default: m.FactTrailView })));
 const FactTrailDetailView = lazy(() => import('./components/FactTrailDetailView.tsx').then((m) => ({ default: m.FactTrailDetailView })));
+const ToolsView = lazy(() => import('./components/ToolsView.tsx').then((m) => ({ default: m.ToolsView })));
 const AiToolsDirectory = lazy(() => import('./components/AiToolsDirectory.tsx').then((m) => ({ default: m.AiToolsDirectory })));
 
 /** Mounts children the first time `when` is true and keeps them mounted afterwards (so exit animations still work). */
@@ -539,6 +540,12 @@ export default function App() {
                 sourceType: 'academic',
               });
             }}
+          />
+        ) : activeCategory === 'tools' || activeCategory.startsWith('tool-') ? (
+          <ToolsView
+            toolId={activeCategory}
+            onNavigate={(id) => setActiveCategory(id)}
+            onBackToHome={() => setActiveCategory('home')}
           />
         ) : activeCategory === 'privacy' ? (
           <PrivacyView onBackToHome={() => setActiveCategory('home')} />

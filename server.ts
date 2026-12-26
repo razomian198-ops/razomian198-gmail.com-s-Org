@@ -12,7 +12,8 @@ import { aiService } from './server/services/aiService.ts';
 import { statusService } from './server/services/statusService.ts';
 import { SportType } from './server/services/types.ts';
 import { editorialStore } from './server/services/editorialStore.ts';
-import { buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildRssFeed } from './server/services/seoHtml.ts';
+import { toolById, toolCrawlerHtml, hubCrawlerHtml } from './src/data/toolsContent.ts';
+import { esc as escHtml, buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildRssFeed } from './server/services/seoHtml.ts';
 import { editorialAiService } from './server/services/editorialAiService.ts';
 import { factTrailService } from './server/services/factTrailService.ts';
 import { compareCoverageService } from './server/services/compareCoverageService.ts';
@@ -1978,6 +1979,7 @@ Sitemap: /sitemap.xml
           headlines,
           navRoutes: ROUTES,
           latestArticles: editorialStore.getArticles({ status: 'published', limit: 12 }).items,
+          extraHtml: route?.id === 'tools' ? hubCrawlerHtml(escHtml, baseUrl) : route && toolById(route.id) ? toolCrawlerHtml(toolById(route.id)!, escHtml, baseUrl) : '',
         });
       }
 
