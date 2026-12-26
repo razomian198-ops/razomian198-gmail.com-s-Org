@@ -61,6 +61,21 @@ export function buildStructuredData(opts: {
     });
   }
 
+  if (route && route.id.startsWith('tool-')) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: route.title.split('|')[0].trim(),
+      url: canonicalUrl,
+      description,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (web browser)',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'FactInfoLive', url: baseUrl },
+    });
+  }
+
   if (article) {
     const words = article.content.split(/\s+/).filter(Boolean).length;
     blocks.push({
@@ -107,10 +122,12 @@ export function buildCrawlerHtml(opts: {
   headlines?: NewsItem[];
   navRoutes: RouteDef[];
   latestArticles: EditorialArticle[];
+  extraHtml?: string;
 }): string {
-  const { baseUrl, h1, description, article, headlines = [], navRoutes, latestArticles } = opts;
+  const { baseUrl, h1, description, article, headlines = [], navRoutes, latestArticles, extraHtml = '' } = opts;
   const parts: string[] = [];
   parts.push(`<main><h1>${esc(h1)}</h1><p>${esc(description)}</p>`);
+  if (extraHtml) parts.push(extraHtml);
 
   if (article) {
     const s = article.structuredSummary;

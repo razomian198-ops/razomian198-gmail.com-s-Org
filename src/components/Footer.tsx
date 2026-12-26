@@ -102,6 +102,11 @@ export const Footer: React.FC<FooterProps> = ({
                   Guides &amp; FAQs
                 </button>
               </li>
+              <li>
+                <button onClick={() => onSelectCategory('tools')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                  Free Tools
+                </button>
+              </li>
             </ul>
           </div>
 
