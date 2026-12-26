@@ -24,6 +24,7 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
   const t = TRANSLATIONS[currentLanguage];
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [guides, setGuides] = useState<{ slug: string; title: string; subtitle?: string }[]>([]);
 
   const categoryDef: CategoryDef =
     CATEGORIES.find((c) => c.id === categoryId) || {
@@ -52,6 +53,31 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
 
     return () => {
       isMounted = false;
+    };
+  }, [categoryId]);
+
+  // Our own sourced articles that belong to this department
+  useEffect(() => {
+    const editorialCategory: Record<string, string> = {
+      'fact-checks': 'fact-checks',
+      tech: 'technology',
+      science: 'science',
+      health: 'health',
+      society: 'society',
+      sports: 'sports',
+    };
+    const wanted = editorialCategory[categoryId];
+    setGuides([]);
+    if (!wanted) return;
+    let alive = true;
+    fetch(`/api/editorial/articles?category=${encodeURIComponent(wanted)}&limit=12`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.items) setGuides(d.items.map((a: any) => ({ slug: a.slug, title: a.title, subtitle: a.subtitle })));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
     };
   }, [categoryId]);
 
@@ -178,6 +204,26 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
         </div>
       )}
 
+      {guides.length > 0 && (
+        <div>
+          <h2 className="text-xl font-bold font-editorial text-slate-950 dark:text-white mb-4">
+            FactInfoLive Sourced Guides
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {guides.map((g) => (
+              <a
+                key={g.slug}
+                href={`/article/${g.slug}`}
+                className="block bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 rounded-xl p-5 hover:border-blue-400 transition-colors"
+              >
+                <h3 className="text-base font-bold font-editorial text-slate-950 dark:text-white leading-snug mb-1.5">{g.title}</h3>
+                {g.subtitle && <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">{g.subtitle}</p>}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Dispatches Feed */}
       <div>
         <h2 className="text-xl font-bold font-editorial text-slate-950 dark:text-white mb-4">
@@ -244,10 +290,10 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
           <div className="p-8 rounded-xl bg-stone-50 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 text-center space-y-3">
             <AlertCircle className="w-8 h-8 text-slate-400 mx-auto opacity-60" />
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              No Direct Real-Time Dispatches for this Department Currently
+              No wire stories on this topic right now
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
-              In accordance with our anti-fabrication editorial policy, FactInfoLive does not generate synthetic reports when primary feeds are unavailable. Please check the global wire feed or use our Compare Coverage section to examine multi-source reporting.
+              Our feeds have no story that is really about this topic at the moment, and we do not fill the page with unrelated news. Check back soon, or browse the World wire.
             </p>
             <div className="pt-2">
               <button

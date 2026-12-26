@@ -325,6 +325,121 @@ export function extractImageUrl(item: any): string | undefined {
   return undefined;
 }
 
+
+// ---------------------------------------------------------------------------
+// Topic detection: a story belongs to the site categories it is really about.
+// Wire feeds only give one coarse section ("world", "sports"), which used to put
+// every unknown category on the same list of 78 world stories.
+// ---------------------------------------------------------------------------
+const TOPIC_RULES: Array<[string, RegExp]> = [
+  ['football', /(\/football\/|\b(football|soccer|premier league|champions league|europa league|la liga|serie a|bundesliga|ligue 1|fa cup|uefa|fifa|striker|goalkeeper|midfielder|transfer window|arsenal|liverpool|chelsea|tottenham|man city|man utd|manchester united|manchester city|real madrid|barcelona)\b)/i],
+  ['cricket', /(\/cricket\/|\b(cricket|test match|the ashes|ipl|t20|odi|wicket|batter|bowler|icc)\b)/i],
+  ['basketball', /(\/basketball\/|\b(nba|wnba|basketball|euroleague)\b)/i],
+  ['tennis', /(\/tennis\/|\b(tennis|wimbledon|atp|wta|grand slam|us open|australian open|roland garros)\b)/i],
+  ['f1', /(\/formula1\/|\b(formula 1|formula one|f1|grand prix|motogp|verstappen|hamilton|norris|leclerc)\b)/i],
+  ['rugby', /(\/rugby-union\/|\/rugby-league\/|\b(rugby|six nations|premiership rugby)\b)/i],
+  ['baseball', /\b(mlb|baseball|world series)\b/i],
+  ['american-football', /\b(nfl|super bowl|quarterback|touchdown)\b/i],
+  ['ice-hockey', /\b(nhl|ice hockey|stanley cup)\b/i],
+  ['golf', /(\/golf\/|\b(golf|pga tour|masters|ryder cup|dp world tour)\b)/i],
+  ['athletics-olympics', /(\/athletics\/|\b(olympic|olympics|paralympic|athletics|marathon|sprinter|world athletics)\b)/i],
+  ['boxing-mma', /(\/boxing\/|\/mma\/|\b(boxing(?! day)|boxer|ufc|mma|heavyweight title)\b)/i],
+  ['cycling', /(\/cycling\/|\b(tour de france|giro d'italia|vuelta|cyclist|cycling)\b)/i],
+  ['swimming', /\b(swimming|swimmer|world aquatics)\b/i],
+  ['esports', /\b(esports|e-sports|league of legends|dota 2|valorant|counter-strike)\b/i],
+  ['elections', /\b(election|elections|vote|voters|voting|ballot|referendum|poll|polls|candidate|campaign trail|primary|runoff|electoral)\b/i],
+  ['politics', /\b(government|minister|parliament|congress|senate|president|prime minister|legislation|lawmakers|mps|downing street|white house|cabinet)\b/i],
+  ['finance', /\b(stock market|stocks|ftse|nasdaq|dow jones|wall street|share price|shares (?:fall|rise|jump|slump|drop|plunge|surge)|bonds|interest rate|interest rates|inflation|central bank|currency|bitcoin|crypto|oil price|gold price|bank of england|federal reserve|ecb|investors)\b/i],
+  ['business', /\b(economy|economic|company|companies|business|profit|jobs|unemployment|trade|tariff|tariffs|retail|ceo|startup|merger|takeover|gdp|supply chain)\b/i],
+  ['tech', /\b(ai|artificial intelligence|chatgpt|openai|chatbot|software|cyber|cyberattack|hackers?|ransomware|semiconductor|chips?|smartphone|app|apps|algorithm|data breach|tech|robot|robots|quantum computer)\b/i],
+  ['science', /\b(nasa|astronomers?|space|planet|exoplanet|telescope|galaxy|physics|fossil|species|dna|researchers|scientists|mars|moon|rocket|satellite|asteroid|comet|particle)\b/i],
+  ['health', /\b(health|hospital|nhs|disease|vaccine|vaccines|cancer|virus|outbreak|epidemic|pandemic|world health organization|clinical|patients|doctors|medical|drug|mental health|obesity|diabetes|dementia|cholera|measles|flu)\b/i],
+  ['climate', /\b(climate|global heating|global warming|emissions|carbon|net zero|renewable|renewables|solar|wind farm|biodiversity|conservation|pollution|deforestation|cop\d+|fossil fuels|coral)\b/i],
+  ['weather', /\b(storm|storms|flood|floods|flooding|hurricane|typhoon|cyclone|tornado|earthquake|tsunami|volcano|eruption|heatwave|snow|blizzard|wildfire|wildfires|drought|landslide|weather)\b/i],
+  ['crime', /\b(police|arrest|arrested|murder|stabbing|shooting|killed|jailed|sentenced|prison|court|trial|convicted|charged|suspect|robbery|kidnap|terror|terrorist|detectives|fraud)\b/i],
+  ['education', /\b(school|schools|pupils|students|teachers|university|universities|education|exam|exams|college|tuition|curriculum|a-level|gcse)\b/i],
+  ['society', /\b(protest|protesters|migrants|immigration|asylum|refugees?|homeless|poverty|inequality|human rights|welfare|gender|rights|strike|union|housing|benefits)\b/i],
+  ['international-relations', /\b(summit|treaty|united nations|security council|nato|sanctions|ceasefire|diplomat|diplomatic|foreign minister|peace talks|peace deal|g7|g20|brics|eu leaders|war|invasion)\b/i],
+  ['culture', /\b(film|films|movie|cinema|actor|actress|oscars|grammy|bafta|album|singer|concert|music|theatre|novel|author|book|artist|museum|exhibition|festival|netflix|series|tv show|celebrity|christmas number one)\b/i],
+  ['travel', /\b(travel|tourism|tourists?|airline|airlines|flights?|airport|holiday|holidays|hotel|passport|cruise|train services|railway)\b/i],
+];
+
+// Topics a feed's coarse section already implies
+const SECTION_TOPICS: Record<string, string[]> = {
+  business: ['business'],
+  technology: ['tech'],
+  science: ['science'],
+  health: ['health'],
+  environment: ['climate'],
+  sports: [],
+  politics: ['politics'],
+  culture: ['culture'],
+};
+
+export function deriveTopics(item: { title: string; summary?: string; url?: string; category: string; subcategory?: string }): string[] {
+  const isSport = item.category === 'sports';
+  // Headlines are precise; summaries and URLs only help for sport (URL paths such as /sport/cricket/).
+  const text = isSport ? `${item.title} ${item.summary || ''} ${item.url || ''}` : item.title;
+  const topics = new Set<string>();
+  for (const [id, re] of TOPIC_RULES) {
+    if (!re.test(text)) continue;
+    const sportIds = ['football', 'cricket', 'basketball', 'tennis', 'f1', 'rugby', 'baseball', 'american-football', 'ice-hockey', 'golf', 'athletics-olympics', 'boxing-mma', 'cycling', 'swimming', 'esports'];
+    // Sport topics only apply to sports stories; general topics do not apply to sports pages
+    if (sportIds.includes(id) !== isSport) continue;
+    topics.add(id);
+  }
+  for (const t of SECTION_TOPICS[item.category] || []) topics.add(t);
+  if (isSport && topics.size === 0) topics.add('other-sports');
+  return Array.from(topics);
+}
+
+// Pull a preview image from the article page itself when the feed carries none
+// (Al Jazeera, DW and WHO feeds contain no image tags).
+const pageImageCache = new Map<string, string | null>();
+
+async function fetchPageImage(url: string): Promise<string | null> {
+  if (pageImageCache.has(url)) return pageImageCache.get(url) ?? null;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; FactInfoLiveBot/1.0; +https://factinfolive.com)', Accept: 'text/html' },
+    });
+    clearTimeout(timeoutId);
+    if (!res.ok) {
+      pageImageCache.set(url, null);
+      return null;
+    }
+    const html = (await res.text()).slice(0, 200000);
+    const m =
+      html.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
+      html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
+    let img = m?.[1]?.replace(/&amp;/g, '&') || null;
+    if (img && img.startsWith('//')) img = 'https:' + img;
+    if (img && !/^https?:\/\//i.test(img)) img = null;
+    pageImageCache.set(url, img);
+    return img;
+  } catch {
+    pageImageCache.set(url, null);
+    return null;
+  }
+}
+
+export async function fillMissingImages(items: NewsItem[], maxLookups = 40): Promise<void> {
+  const missing = items.filter((i) => !i.imageUrl && i.url && /^https?:\/\//.test(i.url)).slice(0, maxLookups);
+  const queue = [...missing];
+  const workers = Array.from({ length: 5 }, async () => {
+    while (queue.length) {
+      const it = queue.shift()!;
+      const img = await fetchPageImage(it.url);
+      if (img) it.imageUrl = img;
+    }
+  });
+  await Promise.all(workers);
+}
+
 // Clean URL removing analytics/traffic parameters to facilitate deduplication
 export function normalizeUrl(rawUrl: string): string {
   try {
@@ -681,22 +796,50 @@ export class NewsService {
       }
     }
 
+    // Feeds without image tags: read the preview image from the article page
+    await fillMissingImages(balanced);
+
     // Cache the balanced multi-source feed for 5 minutes
     this.lastFetchTime = Date.now();
     memoryCache.set(this.CACHE_KEY, balanced, this.CACHE_TTL);
     return balanced;
   }
 
-  // Get news filtered by topic category with pagination support
+  // Get news filtered by topic category with pagination support.
+  // A page only lists stories that are really about its topic (no filler from other sections).
   async getNewsByCategory(category: string): Promise<NewsItem[]> {
     const all = await this.getAllNews();
     if (!category || category === 'all' || category === 'home') {
       return all;
     }
-    const target = normalizeCategory(category);
-    return all.filter(
-      (item) => item.category === target || item.subcategory?.toLowerCase().includes(category.toLowerCase())
-    );
+    if (category === 'world') {
+      return all.filter((item) => item.category === 'world' || item.subcategory === 'world');
+    }
+    if (category === 'breaking') {
+      const cutoff = Date.now() - 12 * 60 * 60 * 1000;
+      return all
+        .filter((item) => new Date(item.publishedAt).getTime() > cutoff)
+        .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+        .slice(0, 30);
+    }
+    if (category === 'trending') {
+      // Stories reported by more than one publisher come first, then the newest
+      const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter((w) => w.length > 4).slice(0, 4).join(' ');
+      const counts = new Map<string, Set<string>>();
+      for (const it of all) {
+        const k = key(it.title);
+        if (!k) continue;
+        if (!counts.has(k)) counts.set(k, new Set());
+        counts.get(k)!.add(it.publisher);
+      }
+      return [...all]
+        .sort((a, b) => (counts.get(key(b.title))?.size || 0) - (counts.get(key(a.title))?.size || 0) || new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+        .slice(0, 30);
+    }
+    if (category === 'sports') {
+      return all.filter((item) => item.category === 'sports');
+    }
+    return all.filter((item) => deriveTopics(item).includes(category));
   }
 
   // Multi-source breaking news items for the ticker (each from a distinct publisher)
