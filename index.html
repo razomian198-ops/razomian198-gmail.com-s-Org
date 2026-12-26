@@ -63,6 +63,20 @@
       "actionableFeedbackPolicy": "https://factinfolive.org/about-editorial-policy"
     }
     </script>
+    <!-- Google Analytics 4 (FactInfoLive property) with Consent Mode: storage denied until the visitor accepts -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+      try {
+        var c = JSON.parse(localStorage.getItem('fil_consent_choice') || 'null');
+        if (c) gtag('consent', 'update', { analytics_storage: c.analytics ? 'granted' : 'denied', ad_storage: c.advertising ? 'granted' : 'denied', ad_user_data: c.advertising ? 'granted' : 'denied', ad_personalization: c.advertising ? 'granted' : 'denied' });
+      } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-LJJZR8F54Z');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LJJZR8F54Z"></script>
     <!-- Google AdSense site verification / ads loader -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357337361561769" crossorigin="anonymous"></script>
   </head>
