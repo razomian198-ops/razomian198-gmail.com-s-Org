@@ -1572,6 +1572,13 @@ export class EditorialStore {
     page?: number;
   }): { items: EditorialArticle[]; total: number; page: number; totalPages: number } {
     this.checkScheduledPublishes();
+    // Apply the filing corrections at read time too, so they hold whatever copy was loaded from disk or backup
+    for (const a of this.articles) {
+      const fc = ARTICLE_CATEGORY_FIXES[a.slug];
+      if (fc && a.category !== fc) a.category = fc;
+      const ft = ARTICLE_TYPE_FIXES[a.slug];
+      if (ft && a.type !== (ft as any)) a.type = ft as any;
+    }
     let result = [...this.articles];
 
     // Status filter
