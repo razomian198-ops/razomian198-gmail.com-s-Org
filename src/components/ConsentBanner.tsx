@@ -1,6 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Shield, Check, X, Settings } from 'lucide-react';
 
+const applyConsent = (analytics: boolean, advertising: boolean) => {
+  try {
+    const g = (window as any).gtag;
+    if (typeof g === 'function') {
+      g('consent', 'update', {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: advertising ? 'granted' : 'denied',
+        ad_user_data: advertising ? 'granted' : 'denied',
+        ad_personalization: advertising ? 'granted' : 'denied',
+      });
+    }
+  } catch {}
+};
+
 export const ConsentBanner: React.FC = () => {
   const [consentGiven, setConsentGiven] = useState<boolean | null>(null);
   const [showDetails, setShowDetails] = useState(false);
@@ -34,6 +48,7 @@ export const ConsentBanner: React.FC = () => {
         timestamp: new Date().toISOString()
       }));
     } catch {}
+    applyConsent(true, true);
     setConsentGiven(true);
   };
 
@@ -46,6 +61,7 @@ export const ConsentBanner: React.FC = () => {
         timestamp: new Date().toISOString()
       }));
     } catch {}
+    applyConsent(false, false);
     setConsentGiven(true);
   };
 
