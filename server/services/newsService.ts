@@ -284,6 +284,13 @@ export function determineCategory(item: any, defaultCat: string, title: string, 
 }
 
 // Extract thumbnail/enclosure image from RSS item with fallbacks
+// Drop publisher placeholder logos and upgrade tiny BBC thumbnails
+export function cleanImageUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (/fallback-logo|placeholder|default[-_]image/i.test(url)) return undefined;
+  return url.replace(/(ichef\.bbci\.co\.uk\/ace\/standard\/)\d+(\/)/, '$1800$2');
+}
+
 export function extractImageUrl(item: any): string | undefined {
   // 1. media:content (object or array)
   if (item['media:content']) {
@@ -416,7 +423,7 @@ async function fetchPageImage(url: string): Promise<string | null> {
       html.match(/<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i) ||
       html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
       html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-    let img = m?.[1]?.replace(/&amp;/g, '&') || null;
+    let img = cleanImageUrl(m?.[1]?.replace(/&amp;/g, '&')) || null;
     if (img && img.startsWith('//')) img = 'https:' + img;
     if (img && !/^https?:\/\//i.test(img)) img = null;
     pageImageCache.set(url, img);
@@ -553,7 +560,7 @@ export class NewsService {
           }
         }
 
-        const imageUrl = extractImageUrl(item);
+        const imageUrl = cleanImageUrl(extractImageUrl(item));
         const category = determineCategory(item, feed.defaultCategory, title, summary);
         const hashInput = `${cleanLink}::${title}::${publishedAt}`;
         const id = 'rss-' + crypto.createHash('sha256').update(hashInput).digest('hex').slice(0, 20);
