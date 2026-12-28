@@ -264,7 +264,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   <div>
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Verified AI Tools Directory ({toolResults.length})</span>
+                      <span>AI Tools Directory ({toolResults.length})</span>
                     </h3>
                     <div className="space-y-2">
                       {toolResults.map((tool) => (

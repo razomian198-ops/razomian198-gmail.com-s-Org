@@ -40,7 +40,7 @@ export const CATEGORIES: CategoryDef[] = [
   { id: 'cycling', name: 'Cycling', slug: 'cycling', group: 'sports', description: 'Tour de France, Giro d’Italia, Vuelta a España, and UCI Classics.', sportKey: 'cycling' },
   { id: 'swimming', name: 'Swimming', slug: 'swimming', group: 'sports', description: 'World Aquatics championships and Olympic trials.', sportKey: 'swimming' },
   { id: 'esports', name: 'Esports', slug: 'esports', group: 'sports', description: 'League of Legends Worlds, CS2 Majors, Dota 2 The International, and Valorant.', sportKey: 'esports' },
-  { id: 'other-sports', name: 'Other Sports', slug: 'other-sports', group: 'sports', description: 'Sailing, equestrian, archery, handball, and winter disciplines.', sportKey: 'other' },
+  { id: 'other-sports', name: 'Other Sports', slug: 'other-sports', group: 'sports', description: 'News and results from sailing, equestrian, archery, handball and winter sports.', sportKey: 'other' },
 
   // Society & Culture
   { id: 'society', name: 'Society & Social Issues', slug: 'society-social-issues', group: 'society', description: 'Demographic shifts, human rights, labor markets, and community developments.' },

@@ -227,7 +227,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
       case 'free':
         return (
           <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-            100% Free / Open Source
+            Free
           </span>
         );
       case 'freemium':
@@ -267,13 +267,13 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
             <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-            <span>Fact-Checked Intelligence Index</span>
+            <span>Free and paid options</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial tracking-tight text-white">
-            AI Tools Directory & Benchmarks
+            AI Tools Directory
           </h1>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Unbiased, empirically audited AI tools for researchers, journalists, and developers. Every listing distinguishes genuine free tiers from paid plans, explicitly highlights limitations, and links directly to official project sources.
+            A short list of AI tools: what each one is for, whether it can be used for free, what to watch out for, and a link to the official site. Written with AI assistance; we have not tested or rated these tools.
           </p>
         </div>
 
@@ -288,7 +288,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
           </button>
           <span className="text-xs text-slate-400 flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Zero sponsored rankings. Non-affiliate transparency.</span>
+            <span>No sponsored rankings.</span>
           </span>
         </div>
       </div>
@@ -357,7 +357,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center text-slate-400 gap-3">
           <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
-          <p className="text-xs">Loading verified AI tools directory...</p>
+          <p className="text-xs">Loading AI tools...</p>
         </div>
       ) : filteredTools.length === 0 ? (
         <div className="bg-white dark:bg-slate-900 rounded-xl p-10 border border-stone-200 dark:border-slate-800 text-center space-y-3">
@@ -428,10 +428,6 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
               {/* Card Footer */}
               <div className="pt-4 mt-4 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
                 <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1 text-amber-500 font-semibold">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>{tool.editorialRating?.toFixed(1) || '4.5'}</span>
-                  </span>
                   <span className="flex items-center gap-1">
                     {tool.requiresAccount ? (
                       <span className="flex items-center gap-0.5 text-slate-400" title="Account required">
@@ -446,7 +442,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
                 </div>
 
                 <span className="text-blue-600 dark:text-blue-400 font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                  <span>Audit Dossier</span>
+                  <span>Details</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -470,12 +466,6 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
                     {selectedTool.category}
                   </span>
                   {getPricingBadge(selectedTool.pricing)}
-                  {selectedTool.editorialRating && (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                      <span>{selectedTool.editorialRating} Editorial Rating</span>
-                    </span>
-                  )}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold font-editorial text-slate-900 dark:text-stone-100">
                   {selectedTool.name}
@@ -493,7 +483,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
             {/* Summary */}
             <div className="space-y-2">
               <h4 className="text-xs uppercase font-bold text-slate-400 tracking-wider">
-                Audited Overview & Architecture
+                Overview
               </h4>
               <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                 {selectedTool.summary}
@@ -505,7 +495,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
               <div className="p-4 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800 space-y-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Verified Use Cases</span>
+                  <span>Example uses</span>
                 </div>
                 <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
                   {selectedTool.practicalUseCases.map((uc, i) => (
@@ -543,9 +533,6 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
               <div className="flex flex-wrap gap-4 pt-2 text-[11px] text-slate-500 dark:text-slate-400">
                 <span>Account Required: {selectedTool.requiresAccount ? 'Yes' : 'No'}</span>
                 <span>API Key Required: {selectedTool.requiresApiKey ? 'Yes' : 'No'}</span>
-                {selectedTool.lastReviewedDate && (
-                  <span>Last Reviewed: {selectedTool.lastReviewedDate}</span>
-                )}
               </div>
             </div>
 
@@ -627,7 +614,7 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
 
                 <div className="text-xs">
                   <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-                    Your Practical Review & Benchmark Observation *
+                    Your review *
                   </label>
                   <textarea
                     required
@@ -660,15 +647,15 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
             {/* Authentic Reviews Section */}
             <div className="pt-4 border-t border-stone-200 dark:border-slate-800 space-y-3">
               <h4 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center justify-between">
-                <span>Audited Reviews & Testimonials ({reviews.length})</span>
-                <span className="text-[10px] font-normal text-slate-400">Strictly moderated for spam</span>
+                <span>Reader reviews ({reviews.length})</span>
+                <span className="text-[10px] font-normal text-slate-400">Shown after moderation</span>
               </h4>
 
               {loadingReviews ? (
                 <div className="py-4 text-center text-xs text-slate-400">Loading reviews...</div>
               ) : reviews.length === 0 ? (
                 <div className="p-4 rounded-lg bg-stone-50 dark:bg-slate-950 text-center text-xs text-slate-500">
-                  No public community reviews yet. Be the first to share an empirical benchmark or use-case report above.
+                  No public community reviews yet. Be the first to share your experience above.
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -724,10 +711,10 @@ export const AiToolsDirectory: React.FC<AiToolsDirectoryProps> = ({
             <div className="flex items-start justify-between pb-3 border-b border-stone-200 dark:border-slate-800">
               <div>
                 <h3 className="text-xl font-bold font-editorial text-slate-900 dark:text-white">
-                  Suggest an AI Tool for Audit
+                  Suggest an AI Tool
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Propose an open-source or commercial AI tool. All proposals are verified against primary sources before publication.
+                  Propose an open-source or commercial AI tool. Suggestions are checked before they are listed.
                 </p>
               </div>
               <button

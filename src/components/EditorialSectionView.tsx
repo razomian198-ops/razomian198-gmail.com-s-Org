@@ -427,7 +427,7 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
                           {art.type === 'fact-check' && (
                             <div className="absolute top-3 right-3 bg-red-600/90 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider flex items-center gap-1">
                               <AlertTriangle className="w-3 h-3" />
-                              <span>Fact Check Audit</span>
+                              <span>Fact Check</span>
                             </div>
                           )}
                         </div>
