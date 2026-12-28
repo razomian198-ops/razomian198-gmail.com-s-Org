@@ -153,7 +153,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
             <>
               <span aria-hidden="true">·</span>
               <span className="text-amber-600 dark:text-amber-400 font-semibold">
-                AI-Assisted · Human Reviewed
+                AI-Assisted
               </span>
             </>
           )}

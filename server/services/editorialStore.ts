@@ -45,7 +45,7 @@ const INITIAL_USERS: AdminUser[] = [];
 const FACTINFOLIVE_AUTHOR: EditorialAuthor = {
   id: 'author-factinfolive',
   name: 'FactInfoLive',
-  role: 'Editorial team (AI-assisted, human-reviewed)',
+  role: 'Editorial team (AI-assisted)',
   bio: 'Articles are researched from linked sources with AI assistance and reviewed by a person before publishing.',
 };
 
@@ -1098,6 +1098,8 @@ export class EditorialStore {
           if (fixed && art.category !== fixed) art.category = fixed;
           const fixedType = ARTICLE_TYPE_FIXES[art.slug];
           if (fixedType && art.type !== (fixedType as any)) art.type = fixedType as any;
+          // Stored copies may still claim a human review that did not happen
+          if (art.author?.role?.includes('human-reviewed')) art.author = { ...art.author, role: 'Editorial team (AI-assisted)' };
           // Use the article's own branded card instead of a generic stock photo
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
             art.imageUrl = `/images/og/${art.slug}.png`;
@@ -1117,6 +1119,8 @@ export class EditorialStore {
           if (fixedCat && art.category !== fixedCat) art.category = fixedCat;
           const fixedType = ARTICLE_TYPE_FIXES[art.slug];
           if (fixedType && art.type !== (fixedType as any)) art.type = fixedType as any;
+          // Stored copies may still claim a human review that did not happen
+          if (art.author?.role?.includes('human-reviewed')) art.author = { ...art.author, role: 'Editorial team (AI-assisted)' };
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
             art.imageUrl = `/images/og/${art.slug}.png`;
           }
