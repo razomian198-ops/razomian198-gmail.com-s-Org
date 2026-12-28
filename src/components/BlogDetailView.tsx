@@ -197,7 +197,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
             <div>Published: {new Date(article.publishedAt || article.updatedAt).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' })}</div>
             {article.updatedAt && (
               <div className="text-[11px] text-slate-400">
-                Last reviewed: {new Date(article.updatedAt).toLocaleDateString()}
+                Last updated: {new Date(article.updatedAt).toLocaleDateString()}
               </div>
             )}
           </div>

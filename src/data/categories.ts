@@ -14,7 +14,7 @@ export const CATEGORIES: CategoryDef[] = [
   { id: 'politics', name: 'Politics & Government', slug: 'politics-government', group: 'news', description: 'State governance, legislative agendas, and official policy developments.' },
   { id: 'elections', name: 'Elections & Public Policy', slug: 'elections-public-policy', group: 'news', description: 'Election and public policy headlines from named newsrooms, linked to the original reports.' },
   { id: 'business', name: 'Business & Economy', slug: 'business-economy', group: 'news', description: 'Economy, company and central banking headlines, each linked to the original publisher.' },
-  { id: 'finance', name: 'Finance & Markets', slug: 'finance-markets', group: 'news', description: 'Sovereign bonds, commodities, currency markets, and equities.' },
+  { id: 'finance', name: 'Finance & Markets', slug: 'finance-markets', group: 'news', description: 'Finance and markets news on bonds, commodities, currencies and shares, linked to publishers.' },
   { id: 'tech', name: 'Technology & AI', slug: 'technology-ai', group: 'science', description: 'Artificial intelligence, cybersecurity, silicon manufacturing, and software.' },
   { id: 'science', name: 'Science & Space', slug: 'science-space', group: 'science', description: 'Astrophysics, planetary science, quantum physics, and space exploration.' },
   { id: 'health', name: 'Health & Medicine', slug: 'health-medicine', group: 'science', description: 'Peer-reviewed clinical research, epidemiology, and public health guidance.' },
@@ -23,7 +23,7 @@ export const CATEGORIES: CategoryDef[] = [
   // Sports
   { id: 'sports', name: 'Live Sports Center', slug: 'live-sports', group: 'sports', description: 'Live scores, schedules and standings across many sports, with the data source shown for each.' },
   { id: 'football', name: 'Football / Soccer', slug: 'football', group: 'sports', description: 'Premier League, Champions League, La Liga, Serie A, and international tournaments.', sportKey: 'football' },
-  { id: 'cricket', name: 'Cricket', slug: 'cricket', group: 'sports', description: 'ICC Test Championships, ODI, T20 leagues, and bilateral series.', sportKey: 'cricket' },
+  { id: 'cricket', name: 'Cricket', slug: 'cricket', group: 'sports', description: 'Cricket news on Test, ODI and T20 matches, leagues and bilateral series, linked to publishers.', sportKey: 'cricket' },
   { id: 'basketball', name: 'Basketball', slug: 'basketball', group: 'sports', description: 'NBA, EuroLeague, FIBA World Cup, and college basketball.', sportKey: 'basketball' },
   { id: 'tennis', name: 'Tennis', slug: 'tennis', group: 'sports', description: 'ATP, WTA Tour, Grand Slam tournaments, and live game telemetry.', sportKey: 'tennis' },
   { id: 'f1', name: 'Formula 1 & Motorsport', slug: 'formula-1', group: 'sports', description: 'Grand Prix schedule, driver standings, telemetry, and qualifying results.', sportKey: 'f1' },
@@ -48,12 +48,12 @@ export const CATEGORIES: CategoryDef[] = [
   { id: 'crime', name: 'Crime & Public Safety', slug: 'crime-public-safety', group: 'society', description: 'Justice system statistics, law enforcement policy, and community safety.' },
   { id: 'international-relations', name: 'International Relations', slug: 'international-relations', group: 'society', description: 'Diplomacy, treaties and international organisation headlines, linked to the original reports.' },
   { id: 'culture', name: 'Culture & Entertainment', slug: 'culture-entertainment', group: 'society', description: 'Cinema, books, architecture, heritage and music headlines, linked to the original publishers.' },
-  { id: 'travel', name: 'Travel & Lifestyle', slug: 'travel-lifestyle', group: 'society', description: 'Sustainable travel, geography, urban design, and global architecture.' },
+  { id: 'travel', name: 'Travel & Lifestyle', slug: 'travel-lifestyle', group: 'society', description: 'Travel and lifestyle news on sustainable travel, geography, urban design and architecture.' },
   { id: 'weather', name: 'Weather & Natural Disasters', slug: 'weather-natural-disasters', group: 'science', description: 'Severe weather alerts, meteorological tracking, seismic activity, and safety notices.' },
 
   // Special Intelligence
   { id: 'fact-checks', name: 'Fact Checks', slug: 'fact-checks', group: 'special', description: 'Independent verification of viral claims, policy statements, and scientific misconceptions.' },
   { id: 'explainers', name: 'Explainers & Research', slug: 'explainers-research', group: 'special', description: 'In-depth contextual breakdowns of complex geopolitical and scientific subjects.' },
-  { id: 'trending', name: 'Trending Topics', slug: 'trending-topics', group: 'special', description: 'Statistically calculated trending themes across verified wire feeds.' },
+  { id: 'trending', name: 'Trending Topics', slug: 'trending-topics', group: 'special', description: 'Themes that appear most often across the publisher news feeds we follow, updated automatically.' },
   { id: 'about', name: 'About & Editorial Policy', slug: 'about-editorial-policy', group: 'special', description: 'Our transparent verification charter, source standards, and AI methodology.' },
 ];

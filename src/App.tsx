@@ -455,7 +455,7 @@ export default function App() {
       <NeonlytechBar />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10 sm:space-y-12">
+      <main className="flex-1 min-h-screen max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10 sm:space-y-12">
         {/* Ethical Ad Banner: Header Billboard (Renders only if enabled by admin in Revenue settings) */}
         <AdBanner slot="headerBillboard" className="w-full" />
 
