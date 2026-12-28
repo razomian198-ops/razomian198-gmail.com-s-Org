@@ -14,6 +14,7 @@ import { SportType } from './server/services/types.ts';
 import { editorialStore } from './server/services/editorialStore.ts';
 import { toolById, toolCrawlerHtml, hubCrawlerHtml, TOOLS_UPDATED } from './src/data/toolsContent.ts';
 import { esc as escHtml, buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildLlmsFullTxt, buildRssFeed } from './server/services/seoHtml.ts';
+import { relatedLinks } from './src/data/relatedLinks.ts';
 import { editorialAiService } from './server/services/editorialAiService.ts';
 import { factTrailService } from './server/services/factTrailService.ts';
 import { compareCoverageService } from './server/services/compareCoverageService.ts';
@@ -1026,7 +1027,7 @@ ${publishedArticles
         }
       }
 
-      res.json(article);
+      res.json({ ...article, related: relatedLinks(article, editorialStore.getArticles({ status: 'published', limit: 200 }).items) });
     } catch (err: any) {
       res.status(500).json({ error: 'Failed to load article', details: err.message });
     }
@@ -1951,6 +1952,7 @@ ${publishedArticles
           h1,
           description,
           article: pageArticle || undefined,
+          related: pageArticle ? relatedLinks(pageArticle, editorialStore.getArticles({ status: 'published', limit: 200 }).items) : [],
           headlines,
           navRoutes: ROUTES,
           latestArticles: editorialStore.getArticles({ status: 'published', limit: 12 }).items,

@@ -157,6 +157,7 @@ export function buildCrawlerHtml(opts: {
   headlines?: NewsItem[];
   navRoutes: RouteDef[];
   latestArticles: EditorialArticle[];
+  related?: Array<{ href: string; title: string }>;
   extraHtml?: string;
 }): string {
   const { baseUrl, h1, description, article, headlines = [], navRoutes, latestArticles, extraHtml = '' } = opts;
@@ -180,6 +181,9 @@ export function buildCrawlerHtml(opts: {
     }
     parts.push(miniMarkdown(article.content));
     parts.push('</article>');
+    if (opts.related?.length) {
+      parts.push(`<section><h2>Related guides and tools</h2><ul>${opts.related.map((r) => `<li><a href="${esc(baseUrl)}${esc(r.href)}">${esc(r.title)}</a></li>`).join('')}</ul></section>`);
+    }
   }
 
   if (headlines.length) {

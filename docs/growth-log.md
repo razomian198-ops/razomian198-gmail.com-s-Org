@@ -54,3 +54,8 @@
 - Send (or delete) the two Gmail drafts.
 - Open factinfolive.com/admin and confirm no unknown admin account exists.
 - Optional: "Request indexing" for / and /ai-tools.
+
+## 2026-12-28 (internal links, asked by Ali)
+- Related guides and tools under every article are now real links, hand-picked in `src/data/relatedLinks.ts` (also in the crawler HTML). Add an entry there for each new article.
+- Fixed: opening a related article did not change the address bar.
+- Every article has an inbound related link except the unsourced opinion piece (decision still waiting).

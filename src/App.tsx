@@ -112,7 +112,6 @@ export default function App() {
   });
   const [activeBlogArticle, setActiveBlogArticle] = useState<EditorialArticle | null>(null);
   const [loadingBlogArticle, setLoadingBlogArticle] = useState(false);
-  const [relatedBlogArticles, setRelatedBlogArticles] = useState<EditorialArticle[]>([]);
   const [selectedSummaryStory, setSelectedSummaryStory] = useState<NewsItem | null>(null);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
 
@@ -370,14 +369,6 @@ export default function App() {
       .then((data: EditorialArticle) => {
         setActiveBlogArticle(data);
         setLoadingBlogArticle(false);
-        // Also fetch related articles in same department
-        safeFetchJson<{ items: EditorialArticle[] }>(`/api/editorial/articles?category=${data.category}&limit=4`)
-          .then((relRes) => {
-            if (relRes.ok && relRes.data?.items) {
-              setRelatedBlogArticles(relRes.data.items.filter((a: EditorialArticle) => a.id !== data.id));
-            }
-          })
-          .catch(() => {});
       })
       .catch(() => {
         setLoadingBlogArticle(false);
@@ -472,10 +463,10 @@ export default function App() {
               article={activeBlogArticle}
               onBack={() => setSelectedBlogSlug(null)}
               onOpenArticleBySlug={(slug) => {
+                window.history.pushState({}, '', `/article/${slug}`);
                 setSelectedBlogSlug(slug);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              relatedArticles={relatedBlogArticles}
             />
           ) : (
             <div className="text-center py-20 text-slate-500">
