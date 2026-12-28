@@ -259,7 +259,13 @@ ${routes
 }
 
 export function buildLlmsFullTxt(baseUrl: string, articles: EditorialArticle[]): string {
-  return `# FactInfoLive: full text of original articles\n\nIndex: ${baseUrl}/llms.txt\n\n${articles
+  const tools = TOOLS.map((t) => {
+    const sections = t.sections.map((x) => `## ${x.heading}\n${x.paragraphs.join('\n\n')}`).join('\n\n');
+    const faqs = (TOOL_FAQS[t.id] || []).map((f) => `**${f.q}**\n${f.a}`).join('\n\n');
+    return `---\n\n# ${t.name} (free tool)\nURL: ${baseUrl}${toolPath(t)}\n\n${t.description}\n\n${sections}${faqs ? `\n\n## Common questions\n${faqs}` : ''}\n`;
+  }).join('\n');
+
+  return `# FactInfoLive: free tools and full text of original articles\n\nIndex: ${baseUrl}/llms.txt\n\n${tools}\n${articles
     .map(
       (a) => `---\n\n# ${a.title}\nURL: ${baseUrl}/article/${a.slug}\nPublished: ${a.publishedAt.slice(0, 10)} | Updated: ${dayOf(a)}\n\n${a.content}\n`
     )
