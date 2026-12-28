@@ -38,7 +38,7 @@ export function buildStructuredData(opts: {
     name: 'FactInfoLive',
     url: baseUrl,
     description:
-      'Verified global news, live sports, story timelines (FactTrail), AI tools and practical guides.',
+      'Sourced fact checks and how-to guides, free browser tools, news links and live sports.',
     inLanguage: 'en',
   });
 

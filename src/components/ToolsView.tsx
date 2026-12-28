@@ -554,8 +554,10 @@ const TextTool: React.FC = () => {
 /* ------------------------------------------------------------------ */
 
 function cleanDomain(input: string): string {
-  let d = input.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#]/)[0].replace(/^www\./, '');
-  d = d.replace(/:\d+$/, '');
+  let d = input.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#]/)[0].split('@').pop() || '';
+  d = d.replace(/:\d+$/, '').replace(/\.$/, '').replace(/^www\./, '');
+  // Turn international domain names into the ASCII (punycode) form that registries use
+  try { d = new URL(`http://${d}`).hostname; } catch { return ''; }
   return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) ? d : '';
 }
 
@@ -574,7 +576,14 @@ const DomainTool: React.FC = () => {
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 12000);
-      const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, { signal: ctrl.signal, headers: { Accept: 'application/rdap+json, application/json' } });
+      // Registries only know registered domains, so for blog.example.com also try example.com
+      let name = domain;
+      const ask = () => fetch(`https://rdap.org/domain/${encodeURIComponent(name)}`, { signal: ctrl.signal, headers: { Accept: 'application/rdap+json, application/json' } });
+      let r = await ask();
+      while (r.status === 404 && name.split('.').length > 2) {
+        name = name.slice(name.indexOf('.') + 1);
+        r = await ask();
+      }
       clearTimeout(t);
       if (r.status === 404) throw new Error('No registration record was found. The domain may not exist or may be unregistered.');
       if (!r.ok) throw new Error('The registry did not return an answer.');
@@ -582,7 +591,7 @@ const DomainTool: React.FC = () => {
       const ev: Record<string, string> = {};
       for (const e of j.events || []) if (e.eventAction && e.eventDate) ev[e.eventAction] = e.eventDate;
       const fmt = (iso?: string) => (iso ? new Date(iso).toISOString().slice(0, 10) : '');
-      const rows: [string, string][] = [['Domain', String(j.ldhName || domain).toLowerCase()]];
+      const rows: [string, string][] = [['Domain', String(j.ldhName || name).toLowerCase()]];
       if (ev.registration) {
         const days = Math.floor((Date.now() - new Date(ev.registration).getTime()) / 86400000);
         const age = days >= 730 ? `${(days / 365.25).toFixed(1)} years` : days >= 60 ? `${Math.round(days / 30.4)} months` : `${days} days`;
@@ -704,13 +713,20 @@ const WaybackTool: React.FC = () => {
 type Op = { t: 'same' | 'add' | 'del'; w: string };
 
 export function diffWords(a: string, b: string): Op[] {
-  const A = a.split(/(\s+)/).filter((x) => x !== '');
-  const B = b.split(/(\s+)/).filter((x) => x !== '');
+  const allA = a.split(/(\s+)/).filter((x) => x !== '');
+  const allB = b.split(/(\s+)/).filter((x) => x !== '');
+  // Unchanged start and end need no table; this keeps long, slightly edited texts fast on phones
+  let start = 0;
+  while (start < allA.length && start < allB.length && allA[start] === allB[start]) start++;
+  let end = 0;
+  while (end < allA.length - start && end < allB.length - start && allA[allA.length - 1 - end] === allB[allB.length - 1 - end]) end++;
+  const A = allA.slice(start, allA.length - end);
+  const B = allB.slice(start, allB.length - end);
   const n = A.length;
   const m = B.length;
   const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const out: Op[] = [];
+  const out: Op[] = allA.slice(0, start).map((w) => ({ t: 'same', w }));
   let i = 0;
   let j = 0;
   while (i < n && j < m) {
@@ -720,6 +736,7 @@ export function diffWords(a: string, b: string): Op[] {
   }
   while (i < n) out.push({ t: 'del', w: A[i++] });
   while (j < m) out.push({ t: 'add', w: B[j++] });
+  for (const w of allA.slice(allA.length - end)) out.push({ t: 'same', w });
   return out;
 }
 

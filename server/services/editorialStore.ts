@@ -397,41 +397,36 @@ export const INITIAL_AI_TOOLS: AiTool[] = [
 ];
 
 // Initial Authentic Reviews & Editorial Assessments
-export const INITIAL_AI_TOOL_REVIEWS: AiToolReview[] = [
-  {
-    id: 'rev-01',
-    toolId: 'tool-claude',
-    authorName: 'Dr. Sarah Al-Mansoor',
-    rating: 5,
-    comment: 'Exceptional for parsing dense 80-page scientific papers and cross-referencing statistical anomalies. It reliably highlights uncertainty rather than hallucinating when data is ambiguous.',
-    useCase: 'Scientific Preprint Verification',
-    status: 'approved',
-    isEditorialAssessment: true,
-    createdAt: '2026-10-20T14:30:00Z',
-  },
-  {
-    id: 'rev-02',
-    toolId: 'tool-ollama',
-    authorName: 'Marcus Vance',
-    rating: 5,
-    comment: 'Indispensable for handling sensitive confidential notes where cloud data transmission is unacceptable. On an M3 Max with 64GB, 8B and 14B models run with virtually zero latency.',
-    useCase: 'Confidential Investigative Research',
-    status: 'approved',
-    isEditorialAssessment: true,
-    createdAt: '2026-10-25T11:15:00Z',
-  },
-  {
-    id: 'rev-03',
-    toolId: 'tool-perplexity',
-    authorName: 'FactInfoLive Editorial Board',
-    rating: 5,
-    comment: 'The primary-source attribution format aligns closely with verification standards. Saves significant time during breaking news fact-checks by locating original governmental releases.',
-    useCase: 'Rapid Primary Source Tracing',
-    status: 'approved',
-    isEditorialAssessment: true,
-    createdAt: '2026-10-22T09:40:00Z',
-  },
-];
+export const INITIAL_AI_TOOL_REVIEWS: AiToolReview[] = [];
+
+// Earlier seeds shipped made-up sample reviews. They may still sit in saved copies, so hide them by id.
+const REMOVED_SAMPLE_REVIEW_IDS = new Set(['rev-01', 'rev-02', 'rev-03']);
+
+// Neutral wording for the built-in listings: no ratings, review dates, version names or prices we cannot keep checked.
+const SEED_TOOL_TEXT: Record<string, { summary: string; uses: string[]; watch: string }> = {
+  'tool-claude': { summary: 'AI assistant from Anthropic for writing, analysis and coding in a chat interface.', uses: ['Summarising long documents', 'Drafting and editing text', 'Explaining and writing code'], watch: 'Answers can be wrong; check important facts against the original source.' },
+  'tool-chatgpt': { summary: 'AI chat assistant from OpenAI for writing, questions, images and data tasks.', uses: ['Drafting emails and outlines', 'Explaining a topic', 'Working through data or code'], watch: 'It can invent facts or citations; verify before you rely on them.' },
+  'tool-ollama': { summary: 'Software for running open-weight language models on your own computer.', uses: ['Trying open models locally', 'Working without sending text to a cloud chat service', 'Local development and testing'], watch: 'Speed and model size depend on your computer. Each model has its own licence.' },
+  'tool-perplexity': { summary: 'AI search service that answers questions with links to web sources.', uses: ['Finding starting sources on a topic', 'Getting a quick overview with links', 'Following up with further questions'], watch: 'Open the linked pages: a summary can misread or mix up sources.' },
+  'tool-cursor': { summary: 'Code editor with built-in AI assistance, based on VS Code.', uses: ['Asking questions about a codebase', 'Editing across several files', 'Getting code completions'], watch: 'Review and test generated code before using it.' },
+  'tool-whisper': { summary: 'Open-source speech recognition model published by OpenAI.', uses: ['Transcribing recordings', 'Making subtitle files', 'Translating speech into English text'], watch: 'Transcripts can contain errors; check names, numbers and quotes against the audio.' },
+  'tool-huggingface': { summary: 'Platform for sharing machine learning models, datasets and demo apps.', uses: ['Finding and downloading models', 'Reading model cards', 'Trying demo apps'], watch: 'Quality and licences differ between uploads; read the model card first.' },
+  'tool-photopea': { summary: 'Image editor that runs in the web browser and opens PSD files.', uses: ['Cropping and resizing images', 'Editing layered files', 'Removing backgrounds'], watch: 'Large files depend on your device memory.' },
+};
+
+const publicTool = (tool: AiTool): AiTool => {
+  const text = SEED_TOOL_TEXT[tool.id];
+  if (!text) return tool;
+  const { editorialRating: _rating, ...rest } = tool;
+  return {
+    ...rest,
+    lastReviewedDate: '',
+    summary: text.summary,
+    practicalUseCases: text.uses,
+    importantRestrictions: [text.watch],
+    pricingDetails: 'Plans, prices and limits change often. Check the official site before you rely on them.',
+  };
+};
 
 // Production: Product Catalog starts empty until genuine products are configured
 export const INITIAL_PRODUCTS: ProductItem[] = [];
@@ -1249,6 +1244,10 @@ export class EditorialStore {
     }
 
     const requiredToken = process.env.SETUP_TOKEN?.trim();
+    // On the public site, first-time setup must be locked: otherwise any visitor could claim the admin account.
+    if (!requiredToken && (process.env.NODE_ENV === 'production' || process.env.RENDER)) {
+      return { success: false, error: 'Admin setup is locked. Set SETUP_TOKEN in the hosting environment first.' };
+    }
     if (requiredToken && requiredToken.length > 0) {
       if (!data.setupToken || data.setupToken !== requiredToken) {
         return { success: false, error: 'Invalid or missing setup authorization token.' };
@@ -1900,7 +1899,7 @@ export class EditorialStore {
 
   // --- AI Tools Directory Operations ---
   getTools(filters?: { category?: string; pricing?: string; search?: string; status?: string }): AiTool[] {
-    let list = this.tools;
+    let list = this.tools.map(publicTool);
     if (filters?.status) {
       list = list.filter((t) => t.status === filters.status);
     } else {
@@ -1925,7 +1924,8 @@ export class EditorialStore {
   }
 
   getToolBySlug(slug: string): AiTool | undefined {
-    return this.tools.find((t) => t.slug === slug);
+    const found = this.tools.find((t) => t.slug === slug);
+    return found && publicTool(found);
   }
 
   getToolById(id: string): AiTool | undefined {
@@ -2021,10 +2021,11 @@ export class EditorialStore {
   }
 
   getToolReviews(toolId: string, isAdmin: boolean = false): AiToolReview[] {
+    const visible = this.toolReviews.filter((r) => !REMOVED_SAMPLE_REVIEW_IDS.has(r.id));
     if (isAdmin) {
-      return this.toolReviews.filter((r) => r.toolId === toolId);
+      return visible.filter((r) => r.toolId === toolId);
     }
-    return this.toolReviews.filter((r) => r.toolId === toolId && r.status === 'approved');
+    return visible.filter((r) => r.toolId === toolId && r.status === 'approved');
   }
 
   getPendingReviews(): AiToolReview[] {

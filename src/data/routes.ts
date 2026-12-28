@@ -18,7 +18,7 @@ const SITE = 'FactInfoLive';
 // Sections that are not part of CATEGORIES
 const EXTRA_ROUTES: RouteDef[] = [
   { id: 'facttrail', path: '/facttrail', title: `FactTrail — Follow a Story Over Time | ${SITE}`, description: 'Follow developing stories as they change, with every publisher and update on one timeline.' },
-  { id: 'ai-tools', path: '/ai-tools', title: `AI Tools Directory & Benchmarks | ${SITE}`, description: 'Independent AI tools directory: free tiers vs paid plans, best use cases and honest limitations. No sponsored rankings.' },
+  { id: 'ai-tools', path: '/ai-tools', title: `AI Tools Directory: Free and Paid | ${SITE}`, description: 'Independent AI tools directory: free tiers vs paid plans, best use cases and honest limitations. No sponsored rankings.' },
   { id: 'latest-news', path: '/latest-news', title: `Latest News | ${SITE}`, description: 'Latest headlines from international newsrooms, each linked to the original report.' },
   { id: 'blogs', path: '/blogs', title: `Blogs & Essays | ${SITE}`, description: 'Essays and technical analyses on science, technology, sport and society.' },
   { id: 'quick-summaries', path: '/quick-summaries', title: `30-Second Summaries | ${SITE}`, description: 'Short, source-linked summaries of the day\'s biggest stories.' },
@@ -60,7 +60,7 @@ export const ROUTES: RouteDef[] = buildRoutes();
 export const HOME_ROUTE: RouteDef = {
   id: 'home',
   path: '/',
-  title: `${SITE} — News, Evidence, Context, AI Tools and Useful Guides`,
+  title: `${SITE}: News, Fact Checks, Free Tools and Guides`,
   description:
     'Global news from several sources side by side, live sports, FactTrail storylines, an independent AI tools directory and practical guides.',
 };
