@@ -21,7 +21,10 @@ export const BATCH_6_ARTICLES: EditorialArticle[] = [
     type: 'guide',
     title: 'What Is Multifactor Authentication (MFA)? Why a Password Alone Is Not Enough',
     subtitle: 'A plain-language guide based on CISA, the US cyber defense agency: what MFA is, which kinds are stronger, and where to turn it on first.',
-    content: `### What MFA means
+    content: `### What does MFA stand for?
+MFA stands for multifactor authentication: a sign-in that asks for more than a password.
+
+### What MFA means
 Multifactor authentication (MFA) means proving who you are in more than one way. CISA describes it as a second method to verify your identity on top of your password. The same idea goes by several names, including two-step authentication, 2-step verification and two-factor authentication.
 
 ### Why it matters
@@ -55,7 +58,7 @@ CISA, "Turn on MFA": https://www.cisa.gov/secure-our-world/turn-mfa`,
     tags: ['MFA', 'Two-factor authentication', 'Cybersecurity', 'CISA', 'How-to'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-28T09:00:00.000Z',
     readingTimeMinutes: 4,
     isAiAssisted: true,
     guideTemplate: {
@@ -65,7 +68,7 @@ CISA, "Turn on MFA": https://www.cisa.gov/secure-our-world/turn-mfa`,
       prerequisites: ['Access to the accounts you want to protect', 'A phone for an authenticator app or text codes'],
     },
     seoMetadata: {
-      seoTitle: 'What Is Multifactor Authentication (MFA)? Why a Password Is Not Enough',
+      seoTitle: 'What Does MFA Stand For? Multifactor Authentication',
       metaDescription: 'What MFA is, why CISA says a password alone is not enough, which kinds are stronger, and which accounts to protect first, with sources.',
       focusKeyword: 'what is multifactor authentication',
       schemaType: 'BlogPosting',

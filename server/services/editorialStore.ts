@@ -442,6 +442,7 @@ import { BATCH_3_ARTICLES } from './seedArticlesBatch3.ts';
 import { BATCH_4_ARTICLES } from './seedArticlesBatch4.ts';
 import { BATCH_5_ARTICLES } from './seedArticlesBatch5.ts';
 import { BATCH_6_ARTICLES } from './seedArticlesBatch6.ts';
+import { BATCH_7_ARTICLES } from './seedArticlesBatch7.ts';
 
 // Seeds in this list are authoritative: edits here also update copies already saved on disk.
 const ARTICLE_CATEGORY_FIXES: Record<string, string> = {
@@ -459,6 +460,7 @@ const ARTICLE_TYPE_FIXES: Record<string, string> = {
 };
 
 const SEED_SYNC_IDS = new Set<string>([
+  'art-b1-reverse-image-search', 'art-b4-ten-percent-brain', 'art-b5-icann-lookup-guide', 'art-b6-mfa-guide',
   'art-explainer-1', 'art-blog-1', 'art-summary-1', 'art-sports-1', 'art-research-1', 'art-factcheck-1',
   'art-guide-llm-comparison', 'art-opinion-1', 'art-guide-1', 'art-guide-osint',
   'art-guide-football-analytics', 'art-guide-ai-hallucinations',
@@ -471,6 +473,7 @@ const SEED_ARTICLES: EditorialArticle[] = [
   ...BATCH_4_ARTICLES,
   ...BATCH_5_ARTICLES,
   ...BATCH_6_ARTICLES,
+  ...BATCH_7_ARTICLES,
   // 1. Deep Explainer: Ocean Heat Content
   {
     id: 'art-explainer-1',

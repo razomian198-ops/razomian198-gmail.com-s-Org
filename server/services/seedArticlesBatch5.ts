@@ -106,6 +106,9 @@ The two ICANN pages we read do not list which fields appear in a result, so we c
 
 What ICANN does say is a limit: results containing personal data linked to the domain may be redacted for privacy, and there may be differences in what is redacted across registrars and registry operators. So a result with no named owner is common and does not mean the site is hiding something illegal. Equally, a named owner does not mean a site is trustworthy.
 
+### Checking when a domain was registered or expires
+Registration records can carry creation and expiry dates. Our free domain age and expiry checker reads them from public RDAP data when the registry provides them: https://factinfolive.com/tools/domain-age-lookup
+
 ### Reporting a problem
 ICANN's announcement says users can report potentially inaccurate registration data through its WHOIS complaint forms.
 
@@ -126,7 +129,7 @@ ICANN, "WHOIS and Registration Data Directory Services": https://www.icann.org/r
     tags: ['ICANN', 'RDAP', 'WHOIS', 'Media literacy', 'How-to'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-28T09:00:00.000Z',
     readingTimeMinutes: 4,
     isAiAssisted: true,
     guideTemplate: {
@@ -136,7 +139,7 @@ ICANN, "WHOIS and Registration Data Directory Services": https://www.icann.org/r
       prerequisites: ['A web browser', 'The domain name you want to check'],
     },
     seoMetadata: {
-      seoTitle: 'How to Look Up Who Registered a Domain: ICANN Lookup, RDAP and WHOIS',
+      seoTitle: 'ICANN Lookup: Who Registered a Domain? (RDAP, WHOIS)',
       metaDescription: 'Use the free ICANN Lookup tool to see public domain registration data. Learn how RDAP differs from WHOIS and why redacted results prove nothing, with sources.',
       focusKeyword: 'how to look up who owns a domain',
       schemaType: 'BlogPosting',

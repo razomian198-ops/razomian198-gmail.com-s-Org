@@ -137,9 +137,12 @@ Malwarebytes, "Passkeys explained: What is a passkey and how does it work?": htt
     id: 'art-b4-ten-percent-brain',
     slug: 'do-we-use-only-10-percent-of-our-brain-myth-fact-check',
     type: 'fact-check',
-    title: 'Do We Use Only 10 Percent of Our Brain? A Fact Check of a Persistent Myth',
+    title: 'What Percentage of Our Brain Do We Use? Fact-Checking the 10% Myth',
     subtitle: 'What MIT\'s McGovern Institute, Scientific American and The Psychologist say about the claim, where it may have come from, and what is still uncertain.',
-    content: `### The claim
+    content: `### Short answer
+Not 10 percent. The three sources we checked say people use their whole brain. Not every region fires at the same moment, but over a day essentially all of it is used. Scientific American quotes John Henley of the Mayo Clinic: "Evidence would show over a day you use 100 percent of the brain."
+
+### The claim
 The claim says humans use only about 10 percent of their brains, and that the rest is untapped potential. It is often repeated in films, adverts and self-improvement material. This article checks it against three published sources.
 
 ### Verdict
@@ -171,6 +174,19 @@ Scientific American also says 90 percent of brain cells are glial cells and 10 p
 
 On whether anyone can boost their brainpower, MIT says that is still in contention, and that there is no "trick" that will allow it.
 
+### Common questions
+**What percentage of our brain do we actually use?**
+All of it over the course of a day, according to the sources above. There is no unused 90 percent.
+
+**Do we only use 10 percent of our brain consciously?**
+The sources we read give no measured figure for a "conscious" share, so we do not offer one. They do say the myth that most of the brain is spare is false.
+
+**Why do people say we only use 10 percent?**
+No single origin is named. A remark by William James about unused mental potential, later repeated with a 10 percent figure attached, is one likely route.
+
+**Is the brain resting while we sleep?**
+No. The MIT article says the entire brain remains intensely active during sleep.
+
 ### Limits of this fact check
 We read three secondary sources and did not read the underlying brain-imaging studies. The Scientific American and Psychologist pages showed no publication date in the text we retrieved, and the MIT piece is dated 26 January 2024. Quotes are short excerpts. This article is general information and not medical advice.
 
@@ -183,12 +199,12 @@ The Psychologist (British Psychological Society), "Great myths of the brain: We 
     tags: ['fact check', 'brain myths', 'neuroscience', 'misinformation', '10 percent myth'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-28T09:00:00.000Z',
     readingTimeMinutes: 5,
     isAiAssisted: true,
     seoMetadata: {
-      seoTitle: 'Do We Use Only 10% of Our Brain? Fact Check of the Myth',
-      metaDescription: 'A sourced fact check of the claim that humans use only 10 percent of their brains: what MIT, Scientific American and The Psychologist say, where the myth came from, and what is uncertain.',
+      seoTitle: 'What Percent of Our Brain Do We Use? 10% Myth Checked',
+      metaDescription: 'We do not use only 10 percent of our brain. What MIT, Scientific American and The Psychologist say, and where the myth came from.',
       focusKeyword: 'do we use only 10 percent of our brain',
       schemaType: 'BlogPosting',
     },

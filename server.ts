@@ -12,8 +12,8 @@ import { aiService } from './server/services/aiService.ts';
 import { statusService } from './server/services/statusService.ts';
 import { SportType } from './server/services/types.ts';
 import { editorialStore } from './server/services/editorialStore.ts';
-import { toolById, toolCrawlerHtml, hubCrawlerHtml } from './src/data/toolsContent.ts';
-import { esc as escHtml, buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildRssFeed } from './server/services/seoHtml.ts';
+import { toolById, toolCrawlerHtml, hubCrawlerHtml, TOOLS_UPDATED } from './src/data/toolsContent.ts';
+import { esc as escHtml, buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildLlmsFullTxt, buildRssFeed } from './server/services/seoHtml.ts';
 import { editorialAiService } from './server/services/editorialAiService.ts';
 import { factTrailService } from './server/services/factTrailService.ts';
 import { compareCoverageService } from './server/services/compareCoverageService.ts';
@@ -243,8 +243,12 @@ Sitemap: ${baseUrl}/sitemap.xml
 
   // AI-readable site summary and RSS feed of original articles
   app.get('/llms.txt', (req: Request, res: Response) => {
-    const { items } = editorialStore.getArticles({ status: 'published', limit: 50 });
+    const { items } = editorialStore.getArticles({ status: 'published', limit: 200 });
     res.type('text/plain').send(buildLlmsTxt(getBaseUrl(req), ROUTES, items));
+  });
+  app.get('/llms-full.txt', (req: Request, res: Response) => {
+    const { items } = editorialStore.getArticles({ status: 'published', limit: 200 });
+    res.type('text/plain').send(buildLlmsFullTxt(getBaseUrl(req), items));
   });
   app.get('/feed.xml', (req: Request, res: Response) => {
     const { items } = editorialStore.getArticles({ status: 'published', limit: 30 });
@@ -294,25 +298,21 @@ Sitemap: ${baseUrl}/sitemap.xml
 
     const { items: publishedArticles } = editorialStore.getArticles({ status: 'published', limit: 200 });
 
+    // Only dates we really know are sent as lastmod; search engines ignore changefreq and priority.
+    const entry = (loc: string, lastmod?: string, image?: string) =>
+      `  <url>\n    <loc>${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}${image ? `\n    <image:image><image:loc>${image}</image:loc></image:image>` : ''}\n  </url>`;
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${categories
-  .map(
-    (cat) => `  <url>
-    <loc>${baseUrl}/${cat}</loc>
-    <changefreq>hourly</changefreq>
-    <priority>${cat === '' ? '1.0' : '0.8'}</priority>
-  </url>`
-  )
+  .map((cat) => entry(`${baseUrl}/${cat}`, cat === 'tools' || cat.startsWith('tools/') ? TOOLS_UPDATED : undefined))
   .join('\n')}
 ${publishedArticles
-  .map(
-    (art) => `  <url>
-    <loc>${baseUrl}/article/${art.slug}</loc>
-    <lastmod>${new Date(art.updatedAt || art.publishedAt).toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`
+  .map((art) =>
+    entry(
+      `${baseUrl}/article/${art.slug}`,
+      new Date(art.updatedAt || art.publishedAt).toISOString().split('T')[0],
+      art.imageUrl?.startsWith('/images/') ? `${baseUrl}${art.imageUrl}` : undefined
+    )
   )
   .join('\n')}
 </urlset>`;
@@ -1809,68 +1809,6 @@ ${publishedArticles
     res.json({ success: true });
   });
 
-  // ==========================================
-  // SEO ENDPOINTS (SITEMAP & ROBOTS.TXT)
-  // ==========================================
-
-  app.get('/robots.txt', (_req: Request, res: Response) => {
-    res.type('text/plain');
-    res.send(`User-agent: *
-Allow: /
-Allow: /api/editorial/articles
-Disallow: /admin
-Disallow: /api/
-Sitemap: /sitemap.xml
-`);
-  });
-
-  app.get('/sitemap.xml', async (req: Request, res: Response) => {
-    try {
-      const host = req.get('host') || 'factinfolive.org';
-      const protocol = req.protocol === 'https' || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
-      const baseUrl = `${protocol}://${host}`;
-
-      const articles = editorialStore.getArticles({ limit: 500 }).items;
-      const tools = editorialStore.getTools();
-      const trails = await factTrailService.getAllTrails();
-
-      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-      xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-
-      // Static routes
-      const staticRoutes = [
-        { loc: '/', changefreq: 'hourly', priority: '1.0' },
-        { loc: '/editorial-policy', changefreq: 'monthly', priority: '0.6' },
-        { loc: '/corrections', changefreq: 'weekly', priority: '0.6' },
-      ];
-
-      for (const r of staticRoutes) {
-        xml += `  <url>\n    <loc>${baseUrl}${r.loc}</loc>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>\n`;
-      }
-
-      // Editorial Articles & Guides
-      for (const a of articles) {
-        xml += `  <url>\n    <loc>${baseUrl}/?article=${encodeURIComponent(a.slug)}</loc>\n    <lastmod>${(a.updatedAt || a.publishedAt).split('T')[0]}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-      }
-
-      // AI Tools
-      for (const t of tools) {
-        xml += `  <url>\n    <loc>${baseUrl}/?tool=${encodeURIComponent(t.slug)}</loc>\n    <lastmod>${(t.updatedAt || t.createdAt).split('T')[0]}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
-      }
-
-      // FactTrail Storylines
-      for (const tr of trails) {
-        xml += `  <url>\n    <loc>${baseUrl}/?story=${encodeURIComponent(tr.id)}</loc>\n    <lastmod>${tr.latestUpdateAt.split('T')[0]}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
-      }
-
-      xml += `</urlset>`;
-      res.type('application/xml');
-      res.send(xml);
-    } catch (err: any) {
-      res.status(500).type('text/plain').send('Error generating sitemap: ' + err.message);
-    }
-  });
-
   // Return clean JSON 404 for unmatched API routes to prevent SPA HTML interception
   app.all(['/api', '/api/*'], (_req: Request, res: Response) => {
     res.status(404).json({ error: 'API endpoint not found' });
@@ -1913,6 +1851,8 @@ Sitemap: /sitemap.xml
       })
     );
 
+    const withBrand = (s: string) => (s.length + 15 <= 60 ? `${s} | FactInfoLive` : s);
+    const clip = (s: string) => (s.length <= 158 ? s : `${s.slice(0, 157).replace(/\s+\S*$/, '')}\u2026`);
     const escapeAttr = (v: string) =>
       v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -1951,8 +1891,8 @@ Sitemap: /sitemap.xml
       } else if (slug) {
         const art = editorialStore.getArticleBySlug(slug);
         if (art && art.status === 'published') {
-          title = `${art.title} | FactInfoLive`;
-          description = String(art.subtitle || art.title).slice(0, 200);
+          title = withBrand(art.seoMetadata?.seoTitle || art.title);
+          description = clip(String(art.seoMetadata?.metaDescription || art.subtitle || art.title));
           canonicalPath = `/article/${art.slug}`;
           pageArticle = art;
           h1 = art.title;
@@ -1963,8 +1903,8 @@ Sitemap: /sitemap.xml
           noindex = true;
         }
       } else if (route) {
-        title = route.title;
-        description = route.description;
+        title = route.title.length > 60 ? route.title.replace(/\s*\|\s*FactInfoLive$/, '') : route.title;
+        description = clip(route.description);
         canonicalPath = route.path;
         h1 = route.title.split('|')[0].trim();
         if (!(await routeHasContent(route))) noindex = true;

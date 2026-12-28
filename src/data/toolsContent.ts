@@ -202,7 +202,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'domain-age-lookup',
     name: 'Domain Age & Registration Lookup (RDAP)',
     short: 'See when a domain was registered, when it expires and which registrar holds it.',
-    title: 'Domain Age Checker: When Was a Website Registered? (RDAP Lookup)',
+    title: 'Domain Age Checker and Domain Expiration Lookup (RDAP)',
     description:
       'Look up when a website domain was registered, last changed and when it expires, using public RDAP data. Useful for checking a new or suspicious site.',
     sections: [
@@ -368,6 +368,7 @@ export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
   ],
   'tool-domain-lookup': [
     { q: 'How can I find out how old a website is?', a: 'Enter the domain in the lookup. It shows the registration date from public RDAP data, plus the last change, expiry date and registrar when the registry provides them.' },
+    { q: 'How do I check when a domain expires?', a: 'Enter the domain in the lookup above. The expiry date is shown when the registry publishes it in its RDAP record; some country-code registries do not.' },
     { q: 'Does a new domain mean a site is a scam?', a: 'No. Age is only one clue. Check who the publisher is, what independent sources say about the site, and how it looked in the past.' },
     { q: 'Why is the owner name hidden?', a: 'Many registrars redact owner details for privacy. This is normal and does not by itself mean something is wrong.' },
   ],
@@ -387,6 +388,9 @@ export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
     { q: 'How do I check citations in a text?', a: 'Search for the title and authors of each cited study or book. Chatbots are known to invent plausible-looking references.' },
   ],
 };
+
+/** Date the tool pages last changed (used as sitemap lastmod). */
+export const TOOLS_UPDATED = '2026-12-28';
 
 export const TOOLS_HUB = {
   id: 'tools',
