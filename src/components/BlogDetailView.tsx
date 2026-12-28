@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { EditorialArticle } from '../../server/services/types.ts';
 import { SupportedLanguage, TRANSLATIONS } from '../i18n/translations.ts';
+import type { RelatedLink } from '../data/relatedLinks.ts';
 import { NewsletterBanner } from './NewsletterBanner.tsx';
 import { ArticleDisclaimer, ArticleFeedback } from './ArticleNotices.tsx';
 import { NeonlytechCard } from './NeonlytechPromo.tsx';
@@ -26,7 +27,6 @@ interface BlogDetailViewProps {
   article: EditorialArticle;
   onBack: () => void;
   onOpenArticleBySlug: (slug: string) => void;
-  relatedArticles?: EditorialArticle[];
 }
 
 /** Plain-text article body: "### " lines become headings and web addresses become links. */
@@ -70,8 +70,8 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
   article,
   onBack,
   onOpenArticleBySlug,
-  relatedArticles = [],
 }) => {
+  const related = (article as EditorialArticle & { related?: RelatedLink[] }).related ?? [];
   const t = TRANSLATIONS[currentLanguage];
   const [copied, setCopied] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -657,34 +657,28 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
       {/* Newsletter Signup Banner */}
       <NewsletterBanner currentLanguage={currentLanguage} />
 
-      {/* Related Articles in same department */}
-      {relatedArticles.length > 0 && (
-        <div className="space-y-4 pt-4 border-t border-stone-200 dark:border-slate-800">
-          <h3 className="text-lg font-bold font-editorial text-slate-950 dark:text-white">
-            Related Research & Dispatches
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {relatedArticles.slice(0, 3).map((rel) => (
-              <div
-                key={rel.id}
-                onClick={() => onOpenArticleBySlug(rel.slug)}
-                className="p-4 rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition-colors cursor-pointer flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400 block mb-1">
-                    {rel.type}
-                  </span>
-                  <h4 className="text-sm font-bold font-editorial text-slate-900 dark:text-white line-clamp-2">
-                    {rel.title}
-                  </h4>
-                </div>
-                <div className="text-[11px] text-slate-400 mt-3 font-tabular">
-                  {rel.readingTimeMinutes} min read · {rel.author.name}
-                </div>
-              </div>
+      {/* Real links, so readers can open them in a new tab and search engines can follow them */}
+      {related.length > 0 && (
+        <nav aria-label="Related guides and tools" className="space-y-4 pt-4 border-t border-stone-200 dark:border-slate-800">
+          <h3 className="text-lg font-bold font-editorial text-slate-950 dark:text-white">Related guides and tools</h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {related.map((rel) => (
+              <li key={rel.href}>
+                <a
+                  href={rel.href}
+                  onClick={(e) => {
+                    if (!rel.slug || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                    e.preventDefault();
+                    onOpenArticleBySlug(rel.slug);
+                  }}
+                  className="block h-full p-4 rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition-colors text-sm font-bold font-editorial text-slate-900 dark:text-white"
+                >
+                  {rel.title}
+                </a>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </nav>
       )}
     </article>
   );
