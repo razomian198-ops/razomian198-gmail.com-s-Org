@@ -27,3 +27,30 @@
 ### Waiting for Ali
 - Search Console "Request indexing" for the pages Google has not indexed.
 - Decision: unpublish `why-verified-source-transparency-must-replace-algorithmic-feeds` (short opinion piece, no sources)?
+
+## 2026-12-28 (evening run)
+
+### Numbers
+- Search Console: same data window as the morning (to 25 Dec): 193 impressions, 1 click in 28 days.
+- Audit, 50 pages: no broken links. 8 small notes (long titles, one short description).
+- Lighthouse mobile, only 3 pages finished before credits ran out: /ai-tools perf 64, LCP 7.0 s, CLS 0.12; brain-myth article 70, 4.2 s, 0.04; /business-economy 56, 6.0 s, 0.14. SEO score 100 on all three.
+- Index check: home, /ai-tools, domain lookup, text compare, image metadata, reverse image tools, brain-myth and iPhone articles are all indexed.
+- OpenSEO credits: 0 (free credits do not refill). Search Console, URL inspection and IndexNow still work.
+
+### Changed (PR #37, live)
+- AI Tools directory: removed three sample reviews under made-up names, star ratings, review dates and "audited / verified" wording; neutral listing text.
+- First-time admin setup is refused in production without SETUP_TOKEN (it was open to any visitor if no admin existed).
+- Domain lookup handles subdomains and international names; text compare is lighter.
+- Home and AI Tools titles shortened; index.html schema no longer points to factinfolive.org or claims news reporting.
+- IndexNow: 5 URLs. 2 Gmail drafts (Carroll Community College, Rutgers library guides).
+
+### Next
+- Mobile LCP: most unused JavaScript is AdSense and Analytics; keep AdSense in the head during review. Look at font loading and the main bundle.
+- Low-contrast grey text and small footer links (accessibility).
+- "Fact Checks & Audits" label and other old "audit" wording elsewhere.
+- More outreach only after Ali has sent or rejected these two drafts.
+
+### Waiting for Ali
+- Send (or delete) the two Gmail drafts.
+- Open factinfolive.com/admin and confirm no unknown admin account exists.
+- Optional: "Request indexing" for / and /ai-tools.
