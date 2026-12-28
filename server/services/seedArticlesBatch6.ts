@@ -8,7 +8,7 @@ import type { EditorialArticle, EditorialAuthor } from './types.ts';
 const author: EditorialAuthor = {
   id: 'author-factinfolive',
   name: 'FactInfoLive',
-  role: 'Editorial team (AI-assisted, human-reviewed)',
+  role: 'Editorial team (AI-assisted)',
   bio: 'Articles are researched from linked sources with AI assistance and reviewed by a person before publishing.',
 };
 
