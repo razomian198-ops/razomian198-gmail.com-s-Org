@@ -41,8 +41,8 @@ function renderArticleText(text: string): React.ReactNode {
         <a
           key={`${key}-${i}`}
           href={part}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
+          target={part.startsWith('https://factinfolive.com/') ? undefined : '_blank'}
+          rel={part.startsWith('https://factinfolive.com/') ? undefined : 'noopener noreferrer nofollow'}
           className="text-blue-600 dark:text-blue-400 underline break-all"
         >
           {part}
@@ -53,9 +53,9 @@ function renderArticleText(text: string): React.ReactNode {
     );
   return text.split('\n').map((line, i) =>
     line.startsWith('### ') ? (
-      <span key={i} className="block text-xl font-bold font-editorial text-slate-900 dark:text-white mt-6">
+      <h2 key={i} className="block text-xl font-bold font-editorial text-slate-900 dark:text-white mt-6">
         {line.slice(4)}
-      </span>
+      </h2>
     ) : (
       <React.Fragment key={i}>
         {linkify(line, String(i))}

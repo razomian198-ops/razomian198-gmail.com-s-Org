@@ -75,6 +75,9 @@ A viral photo is often real but old, or real but from another place. Reverse ima
 ### Step 1: Search with Google
 On a phone, open the Google app or Chrome and tap the Google Lens icon in the search bar, then choose or take a photo. For an image on a web page, touch and hold it and choose the option to search the image with Google Lens. On a desktop computer in Chrome, right-click the image and choose the Google Lens search option. Google notes that in Chrome this option appears when Google is your default search engine.
 
+Using an iPhone? We have a separate step-by-step guide: https://factinfolive.com/article/how-to-reverse-image-search-on-iphone
+You can also open several engines at once with our free helper: https://factinfolive.com/tools/reverse-image-search
+
 ### Step 2: Cross-check with a second engine
 Different engines index different pages. TinEye is a dedicated reverse image search engine focused on finding matches of the same image, and it is reported to be free for non-commercial use (check its help pages for current terms). Bing and Yandex also offer image search. If one tool finds nothing, try another before drawing any conclusion.
 
@@ -108,7 +111,7 @@ TinEye: https://tineye.com`,
     tags: ['Reverse image search', 'Fact-checking', 'Media literacy', 'Google Lens', 'TinEye'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-28T09:00:00.000Z',
     readingTimeMinutes: 5,
     isAiAssisted: true,
     guideTemplate: {

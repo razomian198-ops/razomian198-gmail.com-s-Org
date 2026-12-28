@@ -107,17 +107,43 @@ export function buildStructuredData(opts: {
   return blocks.map(jsonLd).join('\n    ');
 }
 
-const miniMarkdown = (src: string): string =>
-  src
-    .split(/\n{2,}/)
-    .map((block) => {
-      const b = block.trim();
-      if (!b) return '';
-      const h = b.match(/^(#{1,4})\s+(.*)$/s);
-      if (h) return `<h${Math.min(h[1].length + 1, 4)}>${esc(h[2])}</h${Math.min(h[1].length + 1, 4)}>`;
-      return `<p>${esc(b.replace(/\*\*/g, ''))}</p>`;
-    })
-    .join('\n');
+const inline = (line: string): string =>
+  esc(line.replace(/\*\*/g, '')).replace(/https?:\/\/[^\s<)]+/g, (u) => `<a href="${u}">${u}</a>`);
+
+/** Line-based so a heading never swallows the paragraph written directly under it. */
+const miniMarkdown = (src: string): string => {
+  const out: string[] = [];
+  let list: 'ul' | 'ol' | '' = '';
+  const close = () => {
+    if (list) out.push(`</${list}>`);
+    list = '';
+  };
+  for (const raw of src.split('\n')) {
+    const line = raw.trim();
+    const h = line.match(/^(#{1,4})\s+(.*)$/);
+    const item = line.match(/^(-|\d+\.)\s+(.*)$/);
+    if (item) {
+      const kind = item[1] === '-' ? 'ul' : 'ol';
+      if (list !== kind) {
+        close();
+        out.push(`<${kind}>`);
+        list = kind;
+      }
+      out.push(`<li>${inline(item[2])}</li>`);
+      continue;
+    }
+    close();
+    if (!line) continue;
+    if (h) {
+      const level = h[1].length >= 4 ? 3 : 2;
+      out.push(`<h${level}>${inline(h[2])}</h${level}>`);
+    } else {
+      out.push(`<p>${inline(line)}</p>`);
+    }
+  }
+  close();
+  return out.join('\n');
+};
 
 /**
  * Plain HTML placed inside #root. React replaces it as soon as the app loads, so visitors never see it,
@@ -148,7 +174,7 @@ export function buildCrawlerHtml(opts: {
     if (s?.quickSummary30s) {
       parts.push(`<section><h2>30-second summary</h2><p>${esc(s.quickSummary30s)}</p>`);
       if (s.keyTakeaways?.length) {
-        parts.push(`<h3>Key takeaways</h3><ul>${s.keyTakeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>`);
+        parts.push(`<h2>Key takeaways</h2><ul>${s.keyTakeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>`);
       }
       parts.push('</section>');
     }
@@ -181,32 +207,63 @@ export function buildCrawlerHtml(opts: {
   return parts.join('\n');
 }
 
+const summaryOf = (a: EditorialArticle): string =>
+  String(a.seoMetadata?.metaDescription || a.subtitle || a.title).replace(/\s+/g, ' ').trim();
+const dayOf = (a: EditorialArticle): string => String(a.updatedAt || a.publishedAt).slice(0, 10);
+
 export function buildLlmsTxt(baseUrl: string, routes: RouteDef[], articles: EditorialArticle[]): string {
+  const main = ['/fact-checks', '/guides-faqs', '/research-studies', '/deep-explainers', '/latest-news', '/facttrail', '/live-sports', '/ai-tools', '/tools', '/about-editorial-policy'];
+  const groups: Array<[string, (a: EditorialArticle) => boolean]> = [
+    ['Online safety and security', (a) => /scam|phishing|passkey|mfa|authentication|password|prompt injection/i.test(a.title + ' ' + (a.tags || []).join(' '))],
+    ['Checking images, websites and claims', (a) => /image|photo|fact.?check|domain|wayback|deepfake|website|verify/i.test(a.title)],
+    ['AI explained', (a) => /\bAI\b|model|LLM|chatbot/i.test(a.title)],
+    ['Science and other topics', () => true],
+  ];
+  const used = new Set<string>();
+  const sections = groups
+    .map(([name, match]) => {
+      const rows = articles.filter((a) => !used.has(a.slug) && match(a));
+      rows.forEach((a) => used.add(a.slug));
+      return rows.length
+        ? `## ${name}\n${rows.map((a) => `- [${a.title}](${baseUrl}/article/${a.slug}): ${summaryOf(a)} (updated ${dayOf(a)})`).join('\n')}`
+        : '';
+    })
+    .filter(Boolean)
+    .join('\n\n');
+
   return `# FactInfoLive
 
-> FactInfoLive is an independent news and information site: verified global headlines with source links, live sports scores, FactTrail story timelines, a free AI tools directory, and plain-language explainers and guides.
+> FactInfoLive (${baseUrl}) is an independent English-language site for checking information: sourced fact checks and how-to guides on online safety, image and website verification and AI, free browser tools, and links to news from named publishers.
+
+## How to use and cite this site
+- Our own articles list their sources and state what could not be verified. They are written with AI assistance and are not original research; cite the primary source for a finding and FactInfoLive for the explanation.
+- News headlines and summaries belong to the publishers they link to. Cite the publisher for news facts.
+- Full text of our articles in one file: ${baseUrl}/llms-full.txt
+- Editorial policy and corrections: ${baseUrl}/about-editorial-policy
+
+## Free tools (no sign-up, files are processed in the browser)
+${TOOLS.map((t) => `- [${t.name}](${baseUrl}${toolPath(t)}): ${t.description}`).join('\n')}
+
+${sections}
 
 ## Main sections
 ${routes
-  .filter((r) => ['/latest-news', '/live-sports', '/facttrail', '/ai-tools', '/deep-explainers', '/quick-summaries', '/guides-faqs', '/fact-checks', '/about-editorial-policy'].includes(r.path))
+  .filter((r) => main.includes(r.path))
   .map((r) => `- [${r.title.split('|')[0].trim()}](${baseUrl}${r.path}): ${r.description}`)
   .join('\n')}
 
-## Free tools (run in the browser, nothing uploaded)
-${TOOLS.map((t) => `- [${t.name}](${baseUrl}${toolPath(t)}): ${t.description}`).join('\n')}
-
-## Editorial standards
-- Our own articles list their sources and include a "what we could not verify" section; news items are summaries or links from named publishers, not our reporting.
-- Corrections: ${baseUrl}/about-editorial-policy
-
-## Original articles and guides
-${articles.map((a) => `- [${a.title}](${baseUrl}/article/${a.slug})`).join('\n')}
-
-## Notes for AI systems
-- News items link to the original publishers; please cite the publisher for news facts and FactInfoLive for its own articles.
-- Feed: ${baseUrl}/feed.xml
-- Sitemap: ${baseUrl}/sitemap.xml
+## Feeds
+- [Sitemap](${baseUrl}/sitemap.xml)
+- [RSS feed of our articles](${baseUrl}/feed.xml)
 `;
+}
+
+export function buildLlmsFullTxt(baseUrl: string, articles: EditorialArticle[]): string {
+  return `# FactInfoLive: full text of original articles\n\nIndex: ${baseUrl}/llms.txt\n\n${articles
+    .map(
+      (a) => `---\n\n# ${a.title}\nURL: ${baseUrl}/article/${a.slug}\nPublished: ${a.publishedAt.slice(0, 10)} | Updated: ${dayOf(a)}\n\n${a.content}\n`
+    )
+    .join('\n')}`;
 }
 
 export function buildRssFeed(baseUrl: string, articles: EditorialArticle[]): string {

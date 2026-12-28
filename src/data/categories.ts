@@ -12,8 +12,8 @@ export const CATEGORIES: CategoryDef[] = [
   { id: 'breaking', name: 'Breaking News', slug: 'breaking-news', group: 'news', description: 'Verified rapid-developing international events and breaking dispatches.' },
   { id: 'world', name: 'World', slug: 'world', group: 'news', description: 'International diplomacy, cross-border affairs, and geopolitical updates.' },
   { id: 'politics', name: 'Politics & Government', slug: 'politics-government', group: 'news', description: 'State governance, legislative agendas, and official policy developments.' },
-  { id: 'elections', name: 'Elections & Public Policy', slug: 'elections-public-policy', group: 'news', description: 'Democratic processes, electoral telemetry, and policy analysis.' },
-  { id: 'business', name: 'Business & Economy', slug: 'business-economy', group: 'news', description: 'Macroeconomic trends, corporate reporting, and central banking.' },
+  { id: 'elections', name: 'Elections & Public Policy', slug: 'elections-public-policy', group: 'news', description: 'Election and public policy headlines from named newsrooms, linked to the original reports.' },
+  { id: 'business', name: 'Business & Economy', slug: 'business-economy', group: 'news', description: 'Economy, company and central banking headlines, each linked to the original publisher.' },
   { id: 'finance', name: 'Finance & Markets', slug: 'finance-markets', group: 'news', description: 'Sovereign bonds, commodities, currency markets, and equities.' },
   { id: 'tech', name: 'Technology & AI', slug: 'technology-ai', group: 'science', description: 'Artificial intelligence, cybersecurity, silicon manufacturing, and software.' },
   { id: 'science', name: 'Science & Space', slug: 'science-space', group: 'science', description: 'Astrophysics, planetary science, quantum physics, and space exploration.' },
@@ -21,7 +21,7 @@ export const CATEGORIES: CategoryDef[] = [
   { id: 'climate', name: 'Environment & Climate', slug: 'environment-climate', group: 'science', description: 'Atmospheric telemetry, clean energy transitions, and conservation science.' },
   
   // Sports
-  { id: 'sports', name: 'Live Sports Center', slug: 'live-sports', group: 'sports', description: 'Confirmed live scores, schedules, and standings across 20+ sports.' },
+  { id: 'sports', name: 'Live Sports Center', slug: 'live-sports', group: 'sports', description: 'Live scores, schedules and standings across many sports, with the data source shown for each.' },
   { id: 'football', name: 'Football / Soccer', slug: 'football', group: 'sports', description: 'Premier League, Champions League, La Liga, Serie A, and international tournaments.', sportKey: 'football' },
   { id: 'cricket', name: 'Cricket', slug: 'cricket', group: 'sports', description: 'ICC Test Championships, ODI, T20 leagues, and bilateral series.', sportKey: 'cricket' },
   { id: 'basketball', name: 'Basketball', slug: 'basketball', group: 'sports', description: 'NBA, EuroLeague, FIBA World Cup, and college basketball.', sportKey: 'basketball' },
@@ -46,8 +46,8 @@ export const CATEGORIES: CategoryDef[] = [
   { id: 'society', name: 'Society & Social Issues', slug: 'society-social-issues', group: 'society', description: 'Demographic shifts, human rights, labor markets, and community developments.' },
   { id: 'education', name: 'Education', slug: 'education', group: 'society', description: 'Higher education research, educational technology, and literacy trends.' },
   { id: 'crime', name: 'Crime & Public Safety', slug: 'crime-public-safety', group: 'society', description: 'Justice system statistics, law enforcement policy, and community safety.' },
-  { id: 'international-relations', name: 'International Relations', slug: 'international-relations', group: 'society', description: 'Treaties, multilateral organizations, and global diplomatic summits.' },
-  { id: 'culture', name: 'Culture & Entertainment', slug: 'culture-entertainment', group: 'society', description: 'Cinema, literature, architecture, cultural heritage, and music.' },
+  { id: 'international-relations', name: 'International Relations', slug: 'international-relations', group: 'society', description: 'Diplomacy, treaties and international organisation headlines, linked to the original reports.' },
+  { id: 'culture', name: 'Culture & Entertainment', slug: 'culture-entertainment', group: 'society', description: 'Cinema, books, architecture, heritage and music headlines, linked to the original publishers.' },
   { id: 'travel', name: 'Travel & Lifestyle', slug: 'travel-lifestyle', group: 'society', description: 'Sustainable travel, geography, urban design, and global architecture.' },
   { id: 'weather', name: 'Weather & Natural Disasters', slug: 'weather-natural-disasters', group: 'science', description: 'Severe weather alerts, meteorological tracking, seismic activity, and safety notices.' },
 
