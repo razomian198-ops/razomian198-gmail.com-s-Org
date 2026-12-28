@@ -24,7 +24,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'image-metadata-viewer',
     name: 'Image Metadata (EXIF) Viewer',
     short: 'See the camera, date and GPS data stored inside a photo. Runs in your browser.',
-    title: 'EXIF Viewer: Check Photo Metadata, Date and GPS Online (Free)',
+    title: 'Free EXIF Viewer: Check Photo Date, Camera and GPS Online',
     description:
       'Free online EXIF viewer: see the camera, date taken, GPS location and editing software stored in a JPEG photo. Private: the file is read in your browser, not uploaded.',
     sections: [
@@ -53,7 +53,7 @@ export const TOOLS: ToolDef[] = [
     related: [
       { slug: 'how-to-reverse-image-search-check-if-photo-is-real', title: 'How to reverse image search and check if a photo is real' },
       { slug: 'how-to-check-if-an-image-is-ai-generated-synthid-content-credentials', title: 'How to check if an image is AI-generated: SynthID and Content Credentials' },
-      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news before you share it' },
     ],
   },
   {
@@ -61,7 +61,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'reverse-image-search',
     name: 'Reverse Image Search Helper',
     short: 'Open Google Lens, TinEye, Bing and Yandex for one image in a click.',
-    title: 'Reverse Image Search: Google Lens, TinEye, Bing and Yandex in One Click',
+    title: 'Reverse Image Search: Google Lens, TinEye, Bing, Yandex',
     description:
       'Paste an image link and open Google Lens, TinEye, Bing Visual Search and Yandex Images for it in one click, with a short guide to reading the results.',
     sections: [
@@ -122,7 +122,7 @@ export const TOOLS: ToolDef[] = [
       },
     ],
     related: [
-      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news before you share it' },
       { slug: 'how-to-use-google-fact-check-explorer-to-check-a-claim', title: 'How to use Google Fact Check Explorer to check a claim' },
       { slug: 'lateral-reading-how-fact-checkers-check-a-website', title: 'Lateral reading: how fact-checkers check a website' },
     ],
@@ -193,8 +193,8 @@ export const TOOLS: ToolDef[] = [
       },
     ],
     related: [
-      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
-      { slug: 'troubleshooting-ai-hallucinations-guide', title: 'Troubleshooting AI hallucinations: a guide' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news before you share it' },
+      { slug: 'troubleshooting-ai-hallucinations-guide', title: 'Fake AI citations: how to check a reference' },
     ],
   },
   {
@@ -238,7 +238,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'wayback-machine-link-generator',
     name: 'Wayback Machine Link Generator',
     short: 'Find old versions of any web page, check the earliest copy or save a copy now.',
-    title: 'Wayback Machine Link Generator: See Old Versions of Any Web Page',
+    title: 'Wayback Machine Link Generator: See Old Web Pages',
     description:
       'Paste a web address to get Internet Archive links: all saved copies, the earliest copy, a copy from a chosen year and Save Page Now. Also checks the closest copy.',
     sections: [
@@ -264,7 +264,7 @@ export const TOOLS: ToolDef[] = [
     ],
     related: [
       { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
-      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news before you share it' },
       { slug: 'lateral-reading-how-fact-checkers-check-a-website', title: 'Lateral reading: how fact-checkers check a website' },
     ],
   },
@@ -273,7 +273,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'text-compare',
     name: 'Text Compare (Diff) Tool',
     short: 'Paste two versions of a text and see exactly what was added or removed.',
-    title: 'Text Compare Tool: Find the Difference Between Two Texts Online',
+    title: 'Text Compare: Find Differences Between Two Texts',
     description:
       'Compare two versions of a text word by word. Added words are highlighted green and removed words red. Runs in your browser; nothing is uploaded.',
     sections: [
@@ -298,7 +298,7 @@ export const TOOLS: ToolDef[] = [
     ],
     related: [
       { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
-      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news online: a checklist' },
+      { slug: 'how-to-verify-breaking-news-online-checklist', title: 'How to verify breaking news before you share it' },
     ],
   },
   {
@@ -306,7 +306,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'ai-generated-text-red-flags',
     name: 'AI-Written Text Red-Flags Checklist',
     short: 'Not a detector. A checklist of verifiable warning signs in text that may be machine-written.',
-    title: 'AI-Generated Text Red Flags: A Checklist (Not an AI Detector)',
+    title: 'AI Text Red Flags: A Checklist, Not an AI Detector',
     description:
       'AI text detectors are unreliable. Use this checklist of verifiable red flags instead: made-up sources, leftover chatbot phrases, unchecked facts and missing authorship.',
     sections: [
@@ -333,7 +333,7 @@ export const TOOLS: ToolDef[] = [
     related: [
       { slug: 'do-ai-text-detectors-work-what-openai-and-researchers-say', title: 'Do AI text detectors work? What OpenAI and researchers say' },
       { slug: 'why-do-ai-chatbots-hallucinate-what-openai-research-says', title: 'Why do AI chatbots hallucinate? What OpenAI research says' },
-      { slug: 'troubleshooting-ai-hallucinations-guide', title: 'Troubleshooting AI hallucinations: a guide' },
+      { slug: 'troubleshooting-ai-hallucinations-guide', title: 'Fake AI citations: how to check a reference' },
     ],
   },
 ];
@@ -394,7 +394,7 @@ export const TOOLS_UPDATED = '2026-12-28';
 
 export const TOOLS_HUB = {
   id: 'tools',
-  title: 'Free Online Tools: Image Metadata, Reverse Image Search, Password Checker',
+  title: 'Free Online Tools for Checking Images, Links and Text',
   description:
     'Free browser-based tools from FactInfoLive: image metadata viewer, reverse image search helper, headline checklist, password checker, word counter, domain lookup, Wayback links, text compare and an AI-text red-flags checklist. No sign-up, nothing uploaded.',
 };

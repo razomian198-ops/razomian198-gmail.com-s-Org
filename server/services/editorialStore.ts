@@ -46,7 +46,7 @@ const FACTINFOLIVE_AUTHOR: EditorialAuthor = {
   id: 'author-factinfolive',
   name: 'FactInfoLive',
   role: 'Editorial team (AI-assisted)',
-  bio: 'Articles are researched from linked sources with AI assistance and reviewed by a person before publishing.',
+  bio: 'Articles are researched from linked sources with AI assistance.',
 };
 
 export const EDITORIAL_AUTHORS: Record<string, EditorialAuthor> = {
@@ -443,6 +443,7 @@ import { BATCH_4_ARTICLES } from './seedArticlesBatch4.ts';
 import { BATCH_5_ARTICLES } from './seedArticlesBatch5.ts';
 import { BATCH_6_ARTICLES } from './seedArticlesBatch6.ts';
 import { BATCH_7_ARTICLES } from './seedArticlesBatch7.ts';
+import { REVISED_GUIDES } from './seedRevisedGuides.ts';
 
 // Seeds in this list are authoritative: edits here also update copies already saved on disk.
 const ARTICLE_CATEGORY_FIXES: Record<string, string> = {
@@ -474,6 +475,7 @@ const SEED_ARTICLES: EditorialArticle[] = [
   ...BATCH_5_ARTICLES,
   ...BATCH_6_ARTICLES,
   ...BATCH_7_ARTICLES,
+  ...REVISED_GUIDES,
   // 1. Deep Explainer: Ocean Heat Content
   {
     id: 'art-explainer-1',
@@ -497,8 +499,8 @@ The accumulation of thermal energy in the upper 700 meters enhances vertical str
     category: 'science',
     tags: ['Oceanography', 'Thermodynamics', 'Climate Physics', 'Argo Float Network'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 14).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 7,
     imageUrl: '/images/climate_satellite_earth_1792529244464.jpg',
     imageAttribution: 'Copernicus Marine Service / NASA Earth Observatory Archive',
@@ -581,8 +583,8 @@ While optical clocks previously required room-sized laboratory tables isolated o
     category: 'technology',
     tags: ['Quantum Physics', 'Metrology', 'Aerospace', 'Optical Clocks', 'Sensors'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 22).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 5,
     imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
     imageAttribution: 'Max Planck Institute for Quantum Optics / European Metrology Consortium',
@@ -606,8 +608,8 @@ While optical clocks previously required room-sized laboratory tables isolated o
     category: 'science',
     tags: ['JWST', 'Exoplanet', 'Spectroscopy', 'NASA'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 3,
     imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
     imageAttribution: 'NASA/ESA Space Science Archive',
@@ -644,16 +646,16 @@ While optical clocks previously required room-sized laboratory tables isolated o
       originalSource: {
         publisher: 'Astrophysical Journal Letters / NASA Webb Mission Desk',
         url: 'https://www.nasa.gov/mission_pages/webb/main/index.html',
-        publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
-        updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+        publishedAt: '2026-10-29T12:00:00.000Z',
+        updatedAt: '2026-10-29T12:00:00.000Z',
       },
       relatedCoverage: [
         { publisher: 'ESA Space Science Releases', url: 'https://www.esa.int/Science_Exploration/Space_Science', title: 'Webb Spectroscopic Findings on Exoplanetary Atmospheres' },
         { publisher: 'Nature Astronomy', url: 'https://www.nature.com/natastron/', title: 'Transmission Spectroscopy of Sub-Neptunes in Red Dwarf Habitable Zones' },
       ],
       timestamps: {
-        publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
-        updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+        publishedAt: '2026-10-29T12:00:00.000Z',
+        updatedAt: '2026-10-29T12:00:00.000Z',
       },
     },
   },
@@ -681,8 +683,8 @@ This tactical evolution places extraordinary cardiovascular and cognitive demand
     category: 'sports',
     tags: ['Football', 'Tactical Analysis', 'Champions League', 'Rest-Defense', 'Analytics'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 18).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 6,
     imageUrl: '/images/sports_championship_action_1792529244698.jpg',
     imageAttribution: 'UEFA Champions League Technical Intelligence Study',
@@ -717,8 +719,8 @@ While laboratory cycle life has surpassed 1,200 cycles with 88% capacity retenti
     category: 'technology',
     tags: ['Materials Science', 'Solid-State', 'Lithium Metal', 'Clean Energy', 'Peer-Reviewed'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 30).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 8).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 8,
     imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
     imageAttribution: 'European Materials Research Society Archive',
@@ -745,8 +747,8 @@ When artificial intelligence models are trained indiscriminately on unverified w
     category: 'society',
     tags: ['Media Ethics', 'Journalism', 'Transparency', 'Information Security'],
     status: 'published',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 36).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 6).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 4,
     imageUrl: '/images/hero_editorial_world_1792529244145.jpg',
     isAiAssisted: true,
@@ -773,105 +775,12 @@ The claim that an extreme solar storm will trigger immediate continental blackou
     category: 'fact-checks',
     tags: ['Fact Check', 'Space Weather', 'NOAA', 'Solar Physics', 'Power Grid'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 40).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 10).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 3,
     imageUrl: '/images/climate_satellite_earth_1792529244464.jpg',
     imageAttribution: 'NOAA Space Weather Prediction Center / ESA Telemetry',
     isAiAssisted: false,
-  },
-
-  // 8. Guides & FAQs: Reading Clinical Preprints
-  {
-    id: 'art-guide-1',
-    slug: 'how-to-read-clinical-preprints-without-being-misled',
-    type: 'guide',
-    title: 'Guide & FAQ: How to Read Scientific & Clinical Preprints Without Being Misled',
-    subtitle: 'A practical framework for distinguishing preliminary lab findings from peer-reviewed clinical standards of care.',
-    content: `### The Purpose of Open Science Preprints
-Platforms such as bioRxiv, medRxiv, and arXiv allow researchers to share emerging datasets with colleagues rapidly before undergoing traditional peer review, which can take months. While this accelerates collaborative inquiry, uncritical media coverage often transforms preliminary mouse-model trials into sensationalized "miracle cures."
-
-### 5 Critical Checks Before Believing a Health Headline
-1. **Sample Size & Study Design**: Is it a randomized double-blind placebo-controlled human trial (RCT), or an in vitro cell culture study? In vitro results rarely translate directly to human pharmacology.
-2. **Endpoint Metric**: Did the trial measure clinical outcomes (e.g. survival, symptom resolution) or merely a surrogate biomarker?
-3. **Statistical Significance vs Clinical Significance**: A p-value < 0.05 indicates the result is unlikely due to chance, but the real-world effect size may be negligible.
-4. **Funding & Conflict of Interest Declarations**: Always scroll to the disclosures section to identify corporate sponsorship or patent holdings.
-5. **Peer-Review Status**: Check whether the preprint has been peer-reviewed or accepted into an indexed journal.`,
-    author: FACTINFOLIVE_AUTHOR,
-    category: 'health',
-    tags: ['Science Literacy', 'Preprints', 'Medicine', 'Clinical Trials', 'Research Guide'],
-    status: 'published',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
-    readingTimeMinutes: 5,
-    imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
-    isAiAssisted: true,
-  },
-
-  // 9. Practical Guide & Checklist: OSINT Verification
-  {
-    id: 'art-guide-osint',
-    slug: 'how-to-verify-breaking-news-online-checklist',
-    type: 'guide',
-    title: 'The OSINT Verification Framework: 5-Step Checklist for Breaking News Claims',
-    subtitle: 'How professional open-source researchers verify viral combat footage, crisis claims, and fabricated press statements.',
-    content: `### Why Speed Destroys Factuality During Breaking News
-In the first hours of a major crisis or breaking story, viral clips are often old footage, footage from another place, or edited. Treat every clip as unverified until you have checked it.
-
-The goal is not to be first, but to be right. This guide describes a 5-point open-source (OSINT) checklist that anyone can use to check a breaking claim before sharing it.`,
-    author: FACTINFOLIVE_AUTHOR,
-    category: 'fact-checks',
-    tags: ['OSINT', 'Fact-Checking', 'Verification', 'Media Literacy', 'Research Guide'],
-    status: 'published',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-    readingTimeMinutes: 6,
-    imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
-    isAiAssisted: true,
-    guideTemplate: {
-      templateType: 'checklist',
-      difficulty: 'beginner',
-      estimatedMinutes: 8,
-      prerequisites: ['Web browser with image search capability', 'Satellite map tool (Google Earth or OpenStreetMap)'],
-      checklistItems: [
-        {
-          id: 'check-1',
-          category: 'Visual Forensics',
-          text: 'Execute Reverse Image / Video Keyframe Search on Google, Yandex, and TinEye to identify original upload dates.',
-          critical: true,
-        },
-        {
-          id: 'check-2',
-          category: 'Geolocation & Environment',
-          text: 'Verify landmarks, road signage, vegetation, and sun shadow angles (SunCalc) against reported time and coordinates.',
-          critical: true,
-        },
-        {
-          id: 'check-3',
-          category: 'Wire Corroboration',
-          text: 'Cross-reference with reputable international news wire services (Reuters, AP, AFP) for independent ground reports.',
-          critical: true,
-        },
-        {
-          id: 'check-4',
-          category: 'Cryptographic & Domain Verification',
-          text: 'Confirm government and agency statements directly on official .gov / institutional domains, never from screenshots.',
-          critical: true,
-        },
-        {
-          id: 'check-5',
-          category: 'Synthetic / AI Generation Check',
-          text: 'Inspect hands, architectural geometry, text in background, and audio spectrogram for deepfake artifacts.',
-          critical: false,
-        },
-      ],
-      faqs: [
-        {
-          question: 'What is the most common OSINT mistake made by beginners?',
-          answer: 'Relying on screenshot timestamps. Timestamps in images are easily altered via browser Inspect Element in seconds. Always seek the live canonical URL.',
-        },
-      ],
-    },
   },
 
   // 10. Practical Comparison: Local LLMs vs. Cloud AI APIs
@@ -889,8 +798,8 @@ In this benchmark, FactInfoLive audits four premier approaches across latency, o
     category: 'science',
     tags: ['AI Tools', 'Local LLMs', 'Ollama', 'Cloud APIs', 'Privacy', 'Benchmark'],
     status: 'archived',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 28).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(),
+    publishedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
     readingTimeMinutes: 7,
     imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
     imageAttribution: 'FactInfoLive Technology Benchmark Lab',
@@ -931,97 +840,6 @@ In this benchmark, FactInfoLive audits four premier approaches across latency, o
           cons: ['Usage caps on specialized reasoning models', 'Telemetry shared unless opted out'],
           bestFor: 'Interactive data visualization, quick math scripting, and broad consumer inquiries.',
           officialUrl: 'https://chatgpt.com',
-        },
-      ],
-    },
-  },
-
-  // 11. Sports Analytics Tutorial: Modern Football xG & Pressing
-  {
-    id: 'art-guide-football-analytics',
-    slug: 'understanding-football-analytics-xg-guide',
-    type: 'sports-analysis',
-    title: 'How to Read Modern Football Analytics: Step-by-Step Guide to xG, PPDA, and Field Tilt',
-    subtitle: 'Moving beyond possession statistics: how optical tracking telemetry and expected goals models explain match dominance.',
-    content: `### Beyond the Illusion of Raw Possession
-For decades, television broadcasts reported match dominance using two primitive metrics: total shots and possession percentage. Analysts point out that a team can hold a large share of possession by passing between its centre-backs while creating few real chances.
-
-Expected metrics, derived from computer-vision tracking and historical spatial coordinates of over 500,000 professional shots, provide the statistical baseline for modern sports journalism. Here is how to interpret them accurately.`,
-    author: FACTINFOLIVE_AUTHOR,
-    category: 'sports',
-    tags: ['Sports Analytics', 'Football', 'xG', 'Tactics', 'Telemetry', 'Tutorial'],
-    status: 'published',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 36).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 6).toISOString(),
-    readingTimeMinutes: 6,
-    imageUrl: '/images/sports_tactics_analysis_1792529244464.jpg',
-    isAiAssisted: true,
-    guideTemplate: {
-      templateType: 'tutorial',
-      difficulty: 'beginner',
-      estimatedMinutes: 7,
-      steps: [
-        {
-          stepNumber: 1,
-          title: 'Understanding Expected Goals (xG)',
-          description: 'xG measures shot quality between 0.00 and 1.00 based on shot distance, angle, body part, and defensive pressure. A penalty is calibrated at exactly 0.79 xG.',
-          warningOrTip: 'Never sum xG blindly across match phases without looking at game state (teams leading late shoot less).',
-        },
-        {
-          stepNumber: 2,
-          title: 'Differentiating Pre-Shot xG from Post-Shot xG (PSxG)',
-          description: 'Standard xG evaluates chance creation at the moment of the strike. PSxG evaluates shot placement on target, isolating goalkeeper shot-stopping ability from team defense.',
-        },
-        {
-          stepNumber: 3,
-          title: 'Measuring Defensive Intensity via PPDA',
-          description: 'Passes Allowed Per Defensive Action (PPDA) divides opponent passes in their defensive two-thirds by defensive challenges. Lower PPDA (< 8.0) indicates hyper-aggressive high pressing.',
-        },
-        {
-          stepNumber: 4,
-          title: 'Evaluating Territorial Dominance with Field Tilt',
-          description: 'Field tilt compares passes made in the attacking third only. If team A has 52% possession but 78% field tilt, they are pinning their opponent deep in their own box.',
-        },
-      ],
-    },
-  },
-
-  // 12. Practical Problem Solving: Troubleshooting AI Hallucinations in Research
-  {
-    id: 'art-guide-ai-hallucinations',
-    slug: 'troubleshooting-ai-hallucinations-guide',
-    type: 'guide',
-    title: 'Troubleshooting AI Hallucinations in Research: How to Guarantee Grounded Citations',
-    subtitle: 'A practical problem-solving methodology for students, researchers, and journalists navigating LLM citation generation.',
-    content: `### The Mechanics of Token Probability vs Empirical Truth
-Large language models do not query an internal relational database of verified facts; they predict the most statistically probable next token sequence given preceding text. When asked for an academic citation on an obscure topic, an LLM often generates a plausible-sounding author, journal name, and fabricated DOI that looks authentic but does not exist in any index.
-
-This guide provides immediate, practical safeguards to verify citations before including them in serious research papers or reporting.`,
-    author: FACTINFOLIVE_AUTHOR,
-    category: 'science',
-    tags: ['AI Literacy', 'Research Methodology', 'Hallucinations', 'Academic Integrity', 'Troubleshooting'],
-    status: 'published',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 18).toISOString(),
-    updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 1).toISOString(),
-    readingTimeMinutes: 5,
-    imageUrl: '/images/science_discovery_lab_1792529244932.jpg',
-    isAiAssisted: true,
-    guideTemplate: {
-      templateType: 'troubleshooting',
-      difficulty: 'beginner',
-      estimatedMinutes: 6,
-      faqs: [
-        {
-          question: 'Why do AI models generate fake Digital Object Identifiers (DOIs)?',
-          answer: 'DOIs follow predictable regular expressions (e.g. 10.1016/...). LLMs easily mimic the syntactic format without having verified the digital object in Crossref or PubMed.',
-        },
-        {
-          question: 'How do I immediately test whether a paper cited by an AI actually exists?',
-          answer: 'Copy the exact title into Google Scholar, PubMed, or Crossref.org. If no matching record appears, treat the citation as unverified and do not use it until you find the real source.',
-        },
-        {
-          question: 'What prompt instructions best suppress citation invention?',
-          answer: 'Instruct the model: "Only cite papers whose full text is explicitly present in the provided context. If no source in context proves the claim, explicitly state \'No source provided in context\'."',
         },
       ],
     },
@@ -1100,6 +918,7 @@ export class EditorialStore {
           if (fixedType && art.type !== (fixedType as any)) art.type = fixedType as any;
           // Stored copies may still claim a human review that did not happen
           if (art.author?.role?.includes('human-reviewed')) art.author = { ...art.author, role: 'Editorial team (AI-assisted)' };
+          if (art.author?.bio?.includes('reviewed by a person')) art.author = { ...art.author, bio: 'Articles are researched from linked sources with AI assistance.' };
           // Use the article's own branded card instead of a generic stock photo
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
             art.imageUrl = `/images/og/${art.slug}.png?v=2`;
@@ -1121,6 +940,7 @@ export class EditorialStore {
           if (fixedType && art.type !== (fixedType as any)) art.type = fixedType as any;
           // Stored copies may still claim a human review that did not happen
           if (art.author?.role?.includes('human-reviewed')) art.author = { ...art.author, role: 'Editorial team (AI-assisted)' };
+          if (art.author?.bio?.includes('reviewed by a person')) art.author = { ...art.author, bio: 'Articles are researched from linked sources with AI assistance.' };
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
             art.imageUrl = `/images/og/${art.slug}.png?v=2`;
           }

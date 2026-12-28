@@ -8,7 +8,7 @@ const author: EditorialAuthor = {
   id: 'author-factinfolive',
   name: 'FactInfoLive',
   role: 'Editorial team (AI-assisted)',
-  bio: 'Articles are researched from linked sources with AI assistance and reviewed by a person before publishing.',
+  bio: 'Articles are researched from linked sources with AI assistance.',
 };
 
 const PUBLISHED = '2026-11-12T09:00:00.000Z';
