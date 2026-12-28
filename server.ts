@@ -1923,7 +1923,7 @@ ${publishedArticles
       const defaultOg = `${baseUrl}/images/hero_editorial_world_1792529244145.jpg`;
       const cardFile = pageArticle ? path.resolve(__dirname, 'dist', 'images', 'og', `${pageArticle.slug}.png`) : '';
       const ogImage = cardFile && /^[a-z0-9-]+$/.test(pageArticle!.slug) && fs.existsSync(cardFile)
-        ? `${baseUrl}/images/og/${pageArticle!.slug}.png`
+        ? `${baseUrl}/images/og/${pageArticle!.slug}.png?v=2`
         : defaultOg;
 
       // Real content and structured data for crawlers (skipped for 404/admin pages)

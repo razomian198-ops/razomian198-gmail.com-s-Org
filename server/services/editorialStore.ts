@@ -1102,7 +1102,7 @@ export class EditorialStore {
           if (art.author?.role?.includes('human-reviewed')) art.author = { ...art.author, role: 'Editorial team (AI-assisted)' };
           // Use the article's own branded card instead of a generic stock photo
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
-            art.imageUrl = `/images/og/${art.slug}.png`;
+            art.imageUrl = `/images/og/${art.slug}.png?v=2`;
           }
         }
 
@@ -1122,7 +1122,7 @@ export class EditorialStore {
           // Stored copies may still claim a human review that did not happen
           if (art.author?.role?.includes('human-reviewed')) art.author = { ...art.author, role: 'Editorial team (AI-assisted)' };
           if (/^[a-z0-9-]+$/.test(art.slug) && fs.existsSync(path.resolve(process.cwd(), 'dist', 'images', 'og', `${art.slug}.png`))) {
-            art.imageUrl = `/images/og/${art.slug}.png`;
+            art.imageUrl = `/images/og/${art.slug}.png?v=2`;
           }
         }
 
