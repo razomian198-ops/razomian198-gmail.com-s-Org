@@ -87,7 +87,7 @@ export const StructuredSummaryModal: React.FC<StructuredSummaryModalProps> = ({
                 {t.summary10Point}
               </h2>
               <span className="text-[11px] text-slate-500 font-sans">
-                Verified 10-Point Intelligence Breakdown
+                AI-assisted summary. Check the original report.
               </span>
             </div>
           </div>
@@ -115,7 +115,7 @@ export const StructuredSummaryModal: React.FC<StructuredSummaryModalProps> = ({
             <div className="py-20 flex flex-col items-center justify-center space-y-3">
               <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
               <p className="text-xs text-slate-500 font-medium">
-                Synthesizing 10-point verified summary from {story.publisher} wire...
+                Preparing a summary from {story.publisher} wire...
               </p>
             </div>
           ) : summary ? (

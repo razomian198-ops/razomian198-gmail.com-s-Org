@@ -824,9 +824,9 @@ ${publishedArticles
     const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>FactInfoLive Editorial Intelligence &amp; Research</title>
+    <title>FactInfoLive Articles and Guides</title>
     <link>${baseUrl}</link>
-    <description>Verified deep explainers, research reviews, tactical sports analysis, and investigative dispatches.</description>
+    <description>Source-linked explainers, guides and fact checks. AI-assisted articles are labelled.</description>
     <language>en-us</language>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml" />
     ${items

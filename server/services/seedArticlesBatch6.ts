@@ -27,6 +27,13 @@ MFA stands for multifactor authentication: a sign-in that asks for more than a p
 ### What MFA means
 Multifactor authentication (MFA) means proving who you are in more than one way. CISA describes it as a second method to verify your identity on top of your password. The same idea goes by several names, including two-step authentication, 2-step verification and two-factor authentication.
 
+### What "MFA required" means
+If a sign-in screen says MFA is required, it is asking you to add or use a second verification method before it lets you in. For work or school accounts, Microsoft explains that once an administrator turns multifactor authentication on, you need to register an additional verification method the next time you sign in to Microsoft 365. You may see a window headed "Let's keep your account secure": Microsoft says to select Next and follow the prompts.
+
+Do this only on a sign-in page you opened yourself. A message or prompt you did not expect is a reason to stop and check, not to approve it.
+
+If you cannot complete the second step, for example after losing or replacing your phone, Microsoft's guidance for work accounts is to contact your IT administrator. Other services have their own recovery steps, so check the help pages of the service you are signing in to.
+
 ### Why it matters
 CISA's guidance says that if an account is protected only by a password, someone who gets that password can get into the account. With MFA, even if an unauthorized person steals your password, they still cannot pass the second step. CISA's consumer pages say this can help protect online purchases, bank accounts and even your identity.
 
@@ -46,9 +53,11 @@ Passkeys are a newer way to sign in that can replace passwords. We explain how t
 - Keep backup codes somewhere safe and offline.
 
 ### What we could not verify
-We read CISA's public pages listed below. We did not test any particular service's MFA settings, and menus differ from site to site. The CISA ranking is shown here only as far as the pages state it: FIDO physical tokens at the strongest end. The backup-code and approval advice in the checklist is general practice, not a quote from CISA.
+We read the CISA and Microsoft pages listed below. We did not test any particular service's MFA settings, and menus differ from site to site. The CISA ranking is shown here only as far as the pages state it: FIDO physical tokens at the strongest end. The backup-code and approval advice in the checklist is general practice, not a quote from CISA.
 
 ### Sources
+Microsoft Support, "Set up multifactor authentication for your Microsoft 365 account": https://support.microsoft.com/en-us/office/account-management/set-up-your-microsoft-365-sign-in-for-multi-factor-authentication
+Microsoft Support, "Verifying your identity when signing in": https://support.microsoft.com/en-us/accounts-billing/work-school/verifying-your-identity-when-signing-in
 CISA, "More than a Password": https://www.cisa.gov/MFA
 CISA, "Require Multifactor Authentication": https://www.cisa.gov/require-multifactor-authentication
 CISA, "Why a Strong Password isn't Enough: Your Guide to Multifactor Authentication": https://cisa.gov/resources-tools/training/why-strong-password-isnt-enough-your-guide-multifactor-authentication
@@ -58,8 +67,8 @@ CISA, "Turn on MFA": https://www.cisa.gov/secure-our-world/turn-mfa`,
     tags: ['MFA', 'Two-factor authentication', 'Cybersecurity', 'CISA', 'How-to'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: '2026-12-28T09:00:00.000Z',
-    readingTimeMinutes: 4,
+    updatedAt: '2026-12-29T07:00:00.000Z',
+    readingTimeMinutes: 5,
     isAiAssisted: true,
     guideTemplate: {
       templateType: 'how-to',
@@ -69,7 +78,7 @@ CISA, "Turn on MFA": https://www.cisa.gov/secure-our-world/turn-mfa`,
     },
     seoMetadata: {
       seoTitle: 'What Does MFA Stand For? Multifactor Authentication',
-      metaDescription: 'What MFA is, why CISA says a password alone is not enough, which kinds are stronger, and which accounts to protect first, with sources.',
+      metaDescription: 'What MFA stands for, what an "MFA required" message asks you to do, which kinds are stronger and which accounts to protect first, with sources.',
       focusKeyword: 'what is multifactor authentication',
       schemaType: 'BlogPosting',
     },

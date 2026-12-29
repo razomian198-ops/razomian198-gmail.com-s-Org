@@ -325,11 +325,11 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-slate-900 dark:text-white block mb-0.5">
-                FactInfoLive Verification & Source Provenance
+                Source
               </span>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                 {article.verificationDetails ||
-                  `This dispatch was retrieved directly through verified ${article.publisher} syndication feeds. FactInfoLive preserves full attribution and links back to the original reporter.`}
+                  `This item comes from the ${article.publisher} news feed. FactInfoLive has not independently verified it and links back to the original report.`}
               </p>
             </div>
           </div>

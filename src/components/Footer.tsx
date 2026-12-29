@@ -84,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button onClick={() => onSelectCategory('fact-checks')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
-                  Fact Checks &amp; Audits
+                  Fact Checks
                 </button>
               </li>
               <li>
