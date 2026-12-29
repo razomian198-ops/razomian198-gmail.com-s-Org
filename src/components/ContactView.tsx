@@ -3,11 +3,12 @@ import { ArrowLeft, Mail } from 'lucide-react';
 
 interface Props {
   onBackToHome: () => void;
+  initialEmail?: string | null; // set by the server when it renders the page for crawlers
 }
 
-export const ContactView: React.FC<Props> = ({ onBackToHome }) => {
-  const [email, setEmail] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
+export const ContactView: React.FC<Props> = ({ onBackToHome, initialEmail = null }) => {
+  const [email, setEmail] = useState<string | null>(initialEmail);
+  const [loaded, setLoaded] = useState(initialEmail !== null);
 
   useEffect(() => {
     let alive = true;

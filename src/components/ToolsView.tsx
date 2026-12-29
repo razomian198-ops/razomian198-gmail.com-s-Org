@@ -145,7 +145,8 @@ const ImageMetadataTool: React.FC = () => {
     setError('');
     setDim('');
     if (!f) return;
-    if (!f.type.startsWith('image/')) {
+    // Some browsers give iPhone HEIC files an empty type, so the file name is checked too
+    if (!f.type.startsWith('image/') && !/\.(heic|heif)$/i.test(f.name)) {
       setError('Please choose an image file.');
       return;
     }
@@ -165,6 +166,7 @@ const ImageMetadataTool: React.FC = () => {
   };
 
   const rows = result ? Object.entries(result.tags) : [];
+  const isJpeg = !!file && (file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name));
   return (
     <div className="space-y-4">
       <div className={card}>
@@ -202,7 +204,8 @@ const ImageMetadataTool: React.FC = () => {
       )}
       {result && (
         <div className={`${card} text-sm text-slate-700 dark:text-slate-300 space-y-1`}>
-          {!result.hasExif && <p><strong>No EXIF block found.</strong> That is common for screenshots, PNG or WebP files and photos shared through messaging apps or social networks, which remove metadata. It does not show whether the picture is real.</p>}
+          {file && !result.hasExif && !isJpeg && <p><strong>This file is not a JPEG, so its metadata was not read.</strong> HEIC, TIFF, WebP and PNG files can also carry metadata that this tool does not decode. Open the file's information panel on your device, or save a copy as JPEG and check that; converting can drop some fields.</p>}
+          {!result.hasExif && isJpeg && <p><strong>No EXIF block found.</strong> That is common for screenshots, PNG or WebP files and photos shared through messaging apps or social networks, which remove metadata. It does not show whether the picture is real.</p>}
           {result.hasExif && rows.length === 0 && <p>An EXIF block exists but none of the fields this tool reads are filled in.</p>}
           {result.hasExif && !result.gps && <p>No GPS position is stored in this file.</p>}
           {result.hasC2pa && <p><strong>Content Credentials (C2PA) marker found.</strong> This file seems to carry provenance data. This tool does not validate it; use an official Content Credentials verification tool.</p>}
