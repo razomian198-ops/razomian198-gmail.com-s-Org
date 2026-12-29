@@ -1,4 +1,5 @@
 import fs from 'fs';
+import path from 'path';
 
 /**
  * Durable copy of the editorial store in Supabase (table public.site_state, RLS on, no public policies).
@@ -17,6 +18,9 @@ const headers = () => ({
 
 export const remoteBackupEnabled = () => Boolean(SECRET);
 
+/** Set when the remote copy could not be restored: uploading then would overwrite it with seed data. */
+let uploadsBlocked = false;
+
 /** Before the store loads: if the local file is missing or older than the remote copy, restore it. */
 export async function restoreStoreFile(storeFile: string): Promise<void> {
   if (!SECRET) return;
@@ -31,11 +35,14 @@ export async function restoreStoreFile(storeFile: string): Promise<void> {
       try { localSaved = JSON.parse(fs.readFileSync(storeFile, 'utf-8')).lastSavedAt || ''; } catch { /* corrupt: let remote win */ }
     }
     if (!localSaved || (remote.lastSavedAt && remote.lastSavedAt > localSaved)) {
+      // data/ is gitignored, so it does not exist on a fresh deploy.
+      fs.mkdirSync(path.dirname(storeFile), { recursive: true });
       fs.writeFileSync(storeFile, JSON.stringify(remote, null, 2), 'utf-8');
       console.log('[RemoteBackup] Restored editorial store from Supabase');
     }
   } catch (e: any) {
-    console.error('[RemoteBackup] restore skipped:', e?.message || e);
+    uploadsBlocked = true;
+    console.error('[RemoteBackup] restore failed, uploads disabled until restart:', e?.message || e);
   }
 }
 
@@ -44,7 +51,7 @@ let latest: any = null;
 
 /** Debounced upload (3s) of the latest store snapshot. */
 export function scheduleBackup(payload: any): void {
-  if (!SECRET) return;
+  if (!SECRET || uploadsBlocked) return;
   latest = payload;
   if (timer) return;
   timer = setTimeout(async () => {
