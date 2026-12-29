@@ -47,9 +47,9 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
             <CheckCircle2 className="w-4 h-4" />
           </div>
-          <h3 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
+          <h2 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
             1. Sourcing Hierarchy & Attribution
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
             News headlines come from the public feeds of publishers such as BBC News, The Guardian, Al Jazeera, Sky News, Deutsche Welle, France 24, NASA and the World Health Organization. Each news card names its publisher and links to the original report. Our own guides list the sources used for them.
           </p>
@@ -60,9 +60,9 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-600 dark:text-amber-400">
             <AlertCircle className="w-4 h-4" />
           </div>
-          <h3 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
+          <h2 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
             2. Breaking News vs. Developing Reports
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
             &ldquo;Breaking&rdquo; and &ldquo;Developing&rdquo; labels are applied automatically to publisher feed items. They are not an independent confirmation by FactInfoLive, and details may change. Check the original report.
           </p>
@@ -73,9 +73,9 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
             <FileText className="w-4 h-4" />
           </div>
-          <h3 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
+          <h2 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
             3. Health & Science Information
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
             Health and science headlines come from the publisher named on each card, and FactInfoLive does not review the underlying studies. Our own articles list their sources and are AI-assisted. Nothing on this site is medical advice.
           </p>
@@ -86,9 +86,9 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400">
             <Layers className="w-4 h-4" />
           </div>
-          <h3 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
+          <h2 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
             4. Compare Coverage
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
             The &ldquo;Compare Coverage&rdquo; feature groups headlines from different publishers that appear to be about the same story, with publication times and links to each original. The grouping is automatic and can be wrong. When only one publisher in our feeds carries a story, we label it a single-source report.
           </p>
