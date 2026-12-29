@@ -36,7 +36,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           FactInfoLive Editorial Standards & Sources
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-            FactInfoLive is a small independent site. It links to news from named publishers, publishes its own AI-assisted guides with their sources listed, and offers free browser tools. This page explains where content comes from and how to report a mistake.
+            FactInfoLive is a small independent site run by Ali Raza. It links to news from named publishers, publishes its own AI-assisted guides with their sources listed, and offers free browser tools. This page explains where content comes from and how to report a mistake.
           </p>
       </div>
 
