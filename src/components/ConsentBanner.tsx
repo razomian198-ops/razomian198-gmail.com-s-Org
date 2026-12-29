@@ -80,16 +80,16 @@ export const ConsentBanner: React.FC = () => {
           </div>
           <div>
             <p className="font-semibold text-white mb-0.5">
-              Privacy, Evidence & Cookie Transparency (EU Compliance)
+              Privacy & Cookies
             </p>
             <p className="text-slate-300 leading-relaxed">
-              FactInfoLive uses essential local storage for reading preferences and translations. We do not load third-party ad networks or tracking scripts without your consent. In accordance with GDPR and ePrivacy directives, you can accept or decline non-essential cookies.
+              FactInfoLive uses essential local storage for reading preferences and translations. Google Analytics and Google AdSense scripts load with the page, and we tell them not to use analytics or advertising storage unless you accept. You can accept or decline non-essential cookies.
             </p>
             {showDetails && (
               <div className="mt-2.5 p-2.5 bg-slate-900 rounded border border-slate-800 text-[11px] text-slate-400 space-y-1">
                 <p>• <strong>Strictly Necessary:</strong> Language preferences, theme toggle, and rate limiting tokens. Always active.</p>
                 <p>• <strong>First-Party Diagnostics:</strong> Aggregated anonymous article view counts to optimize server load. No cross-site profiling.</p>
-                <p>• <strong>Advertising & Affiliates:</strong> Only loaded if advertising modules are activated. No behavioral ad retargeting.</p>
+                <p>• <strong>Advertising:</strong> Google AdSense may show ads. Advertising storage stays denied unless you accept. See the privacy page for how to opt out of personalised ads.</p>
               </div>
             )}
           </div>

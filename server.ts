@@ -13,7 +13,8 @@ import { statusService } from './server/services/statusService.ts';
 import { SportType } from './server/services/types.ts';
 import { editorialStore } from './server/services/editorialStore.ts';
 import { toolById, toolCrawlerHtml, hubCrawlerHtml, TOOLS_UPDATED } from './src/data/toolsContent.ts';
-import { esc as escHtml, buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildLlmsFullTxt, buildRssFeed } from './server/services/seoHtml.ts';
+import { esc as escHtml, buildStructuredData, buildCrawlerHtml, buildLlmsTxt, buildLlmsFullTxt, buildRssFeed, buildAiToolsHtml, buildArticleListHtml } from './server/services/seoHtml.ts';
+import { staticPageHtml } from './server/services/staticPageHtml.tsx';
 import { relatedLinks } from './src/data/relatedLinks.ts';
 import { editorialAiService } from './server/services/editorialAiService.ts';
 import { factTrailService } from './server/services/factTrailService.ts';
@@ -1940,10 +1941,23 @@ ${publishedArticles
           article: pageArticle || undefined,
         });
         let headlines: Awaited<ReturnType<typeof newsService.getNewsByCategory>> = [];
-        if (!pageArticle && (pathname === '/' || route?.id === 'latest-news')) {
+        // Text that only this page has: without it every section sent the same few links
+        let pageHtml = '';
+        if (route?.id === 'tools') pageHtml = hubCrawlerHtml(escHtml, baseUrl);
+        else if (route && toolById(route.id)) pageHtml = toolCrawlerHtml(toolById(route.id)!, escHtml, baseUrl);
+        else if (route?.id === 'ai-tools') pageHtml = buildAiToolsHtml(editorialStore.getTools({ status: 'published' }));
+        else if (route) {
+          pageHtml = staticPageHtml(route.id, process.env.CONTACT_EMAIL?.trim() || null);
+          const filter = SECTION_TYPES[route.id]
+            ? { type: SECTION_TYPES[route.id] as any }
+            : GUIDE_CATEGORY[route.id] ? { category: GUIDE_CATEGORY[route.id] } : null;
+          if (filter) pageHtml += buildArticleListHtml(baseUrl, editorialStore.getArticles({ ...filter, status: 'published', limit: 30 }).items);
+        }
+        const isHeadlinePage = pathname === '/' || route?.id === 'latest-news';
+        if (!pageArticle && (isHeadlinePage || (route && !pageHtml))) {
           // Only use what is quickly available so a cold news cache never slows the page down
           headlines = await Promise.race([
-            newsService.getNewsByCategory('').catch(() => []),
+            newsService.getNewsByCategory(isHeadlinePage ? '' : route!.id).catch(() => []),
             new Promise<[]>((resolve) => setTimeout(() => resolve([]), 1200)),
           ]);
         }
@@ -1956,7 +1970,7 @@ ${publishedArticles
           headlines,
           navRoutes: ROUTES,
           latestArticles: editorialStore.getArticles({ status: 'published', limit: 12 }).items,
-          extraHtml: route?.id === 'tools' ? hubCrawlerHtml(escHtml, baseUrl) : route && toolById(route.id) ? toolCrawlerHtml(toolById(route.id)!, escHtml, baseUrl) : '',
+          extraHtml: pageHtml,
         });
       }
 

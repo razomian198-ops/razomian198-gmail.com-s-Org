@@ -1,4 +1,4 @@
-import type { EditorialArticle, NewsItem } from './types.ts';
+import type { AiTool, EditorialArticle, NewsItem } from './types.ts';
 import type { RouteDef } from '../../src/data/routes.ts';
 import { TOOL_FAQS, TOOLS, toolPath } from '../../src/data/toolsContent.ts';
 
@@ -209,6 +209,19 @@ export function buildCrawlerHtml(opts: {
       .join('')}</ul></nav></main>`
   );
   return parts.join('\n');
+}
+
+export function buildArticleListHtml(baseUrl: string, articles: EditorialArticle[]): string {
+  if (!articles.length) return '';
+  return `<section><h2>In this section</h2><ul>${articles
+    .map((a) => `<li><a href="${esc(baseUrl)}/article/${esc(a.slug)}">${esc(a.title)}</a>: ${esc(a.subtitle || '')}</li>`)
+    .join('')}</ul></section>`;
+}
+
+export function buildAiToolsHtml(tools: AiTool[]): string {
+  return tools
+    .map((t) => `<section><h2>${esc(t.name)}</h2><p>${esc(t.summary)}</p><p>${esc(t.pricingDetails)}</p><p><a href="${esc(t.officialSourceUrl)}">Official source</a></p></section>`)
+    .join('');
 }
 
 const summaryOf = (a: EditorialArticle): string =>

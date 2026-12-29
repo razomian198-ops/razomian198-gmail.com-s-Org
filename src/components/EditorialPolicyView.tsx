@@ -33,11 +33,11 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           <span>About & Editorial Policy</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold font-editorial text-slate-950 dark:text-white leading-tight">
-          FactInfoLive Editorial Standards & Data Provenance Policy
+          FactInfoLive Editorial Standards & Sources
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-          FactInfoLive was created to combat the erosion of information integrity. Our platform operates with total transparency, preserving primary source attribution, clearly labeling unverified developing stories, and distinguishing confirmed empirical facts from political rhetoric and AI synthesis.
-        </p>
+            FactInfoLive is a small independent site. It links to news from named publishers, publishes its own AI-assisted guides with their sources listed, and offers free browser tools. This page explains where content comes from and how to report a mistake.
+          </p>
       </div>
 
       {/* Key Tenets Grid */}
@@ -51,7 +51,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
             1. Sourcing Hierarchy & Attribution
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-            We prioritize primary documents, institutional statistical releases (e.g., IRENA, NSIDC, WHO), academic peer-reviewed preprints/papers, and established global wire syndication services (The Guardian, BBC, Reuters). We never strip publisher credits, bypass paywalls, or scrape private databases. Every article card features an explicit link directly to the original reporting.
+            News headlines come from the public feeds of publishers such as BBC News, The Guardian, Al Jazeera, Sky News, Deutsche Welle, France 24, NASA and the World Health Organization. Each news card names its publisher and links to the original report. Our own guides list the sources used for them.
           </p>
         </div>
 
@@ -87,10 +87,10 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
             <Layers className="w-4 h-4" />
           </div>
           <h3 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
-            4. Multi-Source Coverage & Original Reporting Integrity
+            4. Compare Coverage
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-            Our &ldquo;Compare Coverage&rdquo; feature aligns dispatches across accredited publishers and global wire services without synthetic alterations or editorial spin. We display primary headlines, publication timestamps, and unedited descriptions side-by-side with direct outbound links to each publisher&apos;s original journalism. When a story is carried by only a single source, we explicitly disclose that secondary corroboration is pending.
+            The &ldquo;Compare Coverage&rdquo; feature groups headlines from different publishers that appear to be about the same story, with publication times and links to each original. The grouping is automatic and can be wrong. When only one publisher in our feeds carries a story, we label it a single-source report.
           </p>
         </div>
       </div>

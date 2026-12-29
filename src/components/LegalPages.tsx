@@ -5,7 +5,8 @@ interface Props {
   onBackToHome: () => void;
 }
 
-const UPDATED = 'December 24, 2026';
+const PRIVACY_UPDATED = 'December 29, 2026';
+const TERMS_UPDATED = 'December 24, 2026';
 
 function useContactEmail(): string | null {
   const [email, setEmail] = useState<string | null>(null);
@@ -22,7 +23,7 @@ function useContactEmail(): string | null {
   return email;
 }
 
-const Shell: React.FC<{ title: string; onBackToHome: () => void; children: React.ReactNode }> = ({ title, onBackToHome, children }) => (
+const Shell: React.FC<{ updated: string; title: string; onBackToHome: () => void; children: React.ReactNode }> = ({ updated, title, onBackToHome, children }) => (
   <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6 space-y-8">
     <button
       onClick={onBackToHome}
@@ -33,7 +34,7 @@ const Shell: React.FC<{ title: string; onBackToHome: () => void; children: React
     </button>
     <header className="space-y-2 border-b border-stone-200 dark:border-slate-800 pb-6">
       <h1 className="text-3xl sm:text-4xl font-bold font-editorial text-slate-950 dark:text-white">{title}</h1>
-      <p className="text-xs text-slate-500">Last updated: {UPDATED}</p>
+      <p className="text-xs text-slate-500">Last updated: {updated}</p>
     </header>
     <div className="space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{children}</div>
   </div>
@@ -59,7 +60,7 @@ const ContactLine: React.FC<{ email: string | null }> = ({ email }) => (
 export const PrivacyView: React.FC<Props> = ({ onBackToHome }) => {
   const email = useContactEmail();
   return (
-    <Shell title="Privacy Policy" onBackToHome={onBackToHome}>
+    <Shell updated={PRIVACY_UPDATED} title="Privacy Policy" onBackToHome={onBackToHome}>
       <p>
         FactInfoLive (factinfolive.com) is a small independent news-context and guides site. This page explains, in plain language, what
         information the site handles and why. We collect as little as we can.
@@ -106,9 +107,15 @@ export const PrivacyView: React.FC<Props> = ({ onBackToHome }) => {
 
       <H>Advertising</H>
       <p>
-        The site may show advertising in the future. Advertising and measurement features that are not strictly necessary are only
-        activated if you accept them in the consent banner. If an advertising provider such as Google is used, it may use cookies or
-        similar technologies under its own privacy policy, and you will be able to decline them through the same banner.
+        The pages load Google AdSense's script, and the site may show Google ads. We tell Google's tags not to use advertising storage
+        until you accept it in the consent banner.
+      </p>
+      <p>
+        Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other
+        websites. Google's use of advertising cookies enables it and its partners to serve ads based on visits to this site and other
+        sites on the Internet. You can opt out of personalised advertising in Google's{' '}
+        <a href="https://www.google.com/settings/ads" className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Ads Settings</a>, or opt out of some third-party vendors' cookies at{' '}
+        <a href="http://www.aboutads.info/choices/" className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">aboutads.info</a>.
       </p>
 
       <H>Service providers</H>
@@ -143,7 +150,7 @@ export const PrivacyView: React.FC<Props> = ({ onBackToHome }) => {
 export const TermsView: React.FC<Props> = ({ onBackToHome }) => {
   const email = useContactEmail();
   return (
-    <Shell title="Terms of Use" onBackToHome={onBackToHome}>
+    <Shell updated={TERMS_UPDATED} title="Terms of Use" onBackToHome={onBackToHome}>
       <p>By using factinfolive.com ("FactInfoLive", "the site") you agree to these terms. If you do not agree, please do not use the site.</p>
 
       <H>What the site is</H>
