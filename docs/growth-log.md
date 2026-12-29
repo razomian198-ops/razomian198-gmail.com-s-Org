@@ -113,3 +113,8 @@
 - An old Render service (https-github.com-razomian198-ops-factinfolive) still exists with 8 Dec code: suspend it if it is not needed.
 - When AdSense approves: turn on Google's consent message under Privacy & messaging for EEA/UK visitors.
 - Confirm no unknown admin account at /admin. Unpublish the unsourced opinion piece?
+
+## 2026-12-29 (follow-up, asked by Ali)
+- Opinion piece stays published with a notice: own opinion, not confirmed, no cited sources. The 7 archived unsourced pieces stay archived (factual claims, not opinion).
+- Ali suspended the old Render service and re-created the admin account; he reports no drafts.
+- FOUND: the Supabase project (nandwfborgwwcixqnyhr) is INACTIVE, so backup and restore fail. The admin account and admin edits are lost on every deploy or restart until it is restored. Reader feedback also depends on it.
