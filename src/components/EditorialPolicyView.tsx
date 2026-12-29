@@ -51,7 +51,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
             1. Sourcing Hierarchy & Attribution
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-            News headlines come from the public feeds of publishers such as BBC News, The Guardian, Al Jazeera, Sky News, Deutsche Welle, France 24, NASA and the World Health Organization. Each news card names its publisher and links to the original report. Our own guides list the sources used for them.
+            News headlines come from the public feeds of publishers such as BBC News, The Guardian, Al Jazeera, Sky News, Deutsche Welle, France 24, NASA and the World Health Organization. Each news card names its publisher and links to the original report. Our own guides list the sources used for them. Opinion pieces are labelled as opinion.
           </p>
         </div>
 

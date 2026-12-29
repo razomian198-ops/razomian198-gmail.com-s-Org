@@ -1,13 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { Info, MessageSquareWarning } from 'lucide-react';
+import { OPINION_NOTICE } from '../data/opinion.ts';
 
 /** Shown above every article: nothing here is FactInfoLive's own research, and mistakes are possible. */
-export const ArticleDisclaimer: React.FC = () => (
+export const ArticleDisclaimer: React.FC<{ opinion?: boolean }> = ({ opinion }) => (
   <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/30 p-3 sm:p-4 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
     <Info className="w-4 h-4 shrink-0 mt-0.5" />
     <p>
-      <strong>Please note:</strong> this article may contain mistakes. It is compiled from the sources listed at the bottom, and
-      FactInfoLive does not claim any of it as its own research or testing. Please check the original sources before relying on it.
+      {opinion ? (
+        <>
+          <strong>Opinion:</strong> {OPINION_NOTICE}
+        </>
+      ) : (
+        <>
+          <strong>Please note:</strong> this article may contain mistakes. It is compiled from the sources listed at the bottom, and
+          FactInfoLive does not claim any of it as its own research or testing. Please check the original sources before relying on it.
+        </>
+      )}
     </p>
   </div>
 );

@@ -743,7 +743,7 @@ When artificial intelligence models are trained indiscriminately on unverified w
     tags: ['Media Ethics', 'Journalism', 'Transparency', 'Information Security'],
     status: 'published',
     publishedAt: '2026-10-29T12:00:00.000Z',
-    updatedAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-12-29T12:00:00.000Z',
     readingTimeMinutes: 4,
     imageUrl: '/images/hero_editorial_world_1792529244145.jpg',
     isAiAssisted: true,

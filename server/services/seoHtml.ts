@@ -1,5 +1,6 @@
 import type { AiTool, EditorialArticle, NewsItem } from './types.ts';
 import type { RouteDef } from '../../src/data/routes.ts';
+import { OPINION_NOTICE, isUnsourcedOpinion } from '../../src/data/opinion.ts';
 import { TOOL_FAQS, TOOLS, toolPath } from '../../src/data/toolsContent.ts';
 
 /** Helpers that put real, crawlable content and structured data into the first HTML response. */
@@ -172,6 +173,7 @@ export function buildCrawlerHtml(opts: {
         article.publishedAt.slice(0, 10)
       )}${article.updatedAt ? ` · Updated ${esc(article.updatedAt.slice(0, 10))}` : ''}</small></p>`
     );
+    if (isUnsourcedOpinion(article)) parts.push(`<p><strong>Opinion:</strong> ${esc(OPINION_NOTICE)}</p>`);
     if (s?.quickSummary30s) {
       parts.push(`<section><h2>30-second summary</h2><p>${esc(s.quickSummary30s)}</p>`);
       if (s.keyTakeaways?.length) {
@@ -242,7 +244,7 @@ export function buildLlmsTxt(baseUrl: string, routes: RouteDef[], articles: Edit
       const rows = articles.filter((a) => !used.has(a.slug) && match(a));
       rows.forEach((a) => used.add(a.slug));
       return rows.length
-        ? `## ${name}\n${rows.map((a) => `- [${a.title}](${baseUrl}/article/${a.slug}): ${summaryOf(a)} (updated ${dayOf(a)})`).join('\n')}`
+        ? `## ${name}\n${rows.map((a) => `- [${a.title}](${baseUrl}/article/${a.slug}): ${isUnsourcedOpinion(a) ? 'Opinion, no cited sources. ' : ''}${summaryOf(a)} (updated ${dayOf(a)})`).join('\n')}`
         : '';
     })
     .filter(Boolean)
@@ -253,7 +255,7 @@ export function buildLlmsTxt(baseUrl: string, routes: RouteDef[], articles: Edit
 > FactInfoLive (${baseUrl}) is an independent English-language site for checking information: sourced fact checks and how-to guides on online safety, image and website verification and AI, free browser tools, and links to news from named publishers.
 
 ## How to use and cite this site
-- Our own articles list their sources and state what could not be verified. They are written with AI assistance and are not original research; cite the primary source for a finding and FactInfoLive for the explanation.
+- Our guides and explainers list their sources and state what could not be verified; opinion pieces are labelled. They are written with AI assistance and are not original research; cite the primary source for a finding and FactInfoLive for the explanation.
 - News headlines and summaries belong to the publishers they link to. Cite the publisher for news facts.
 - Full text of our articles in one file: ${baseUrl}/llms-full.txt
 - Editorial policy and corrections: ${baseUrl}/about-editorial-policy
@@ -284,7 +286,7 @@ export function buildLlmsFullTxt(baseUrl: string, articles: EditorialArticle[]):
 
   return `# FactInfoLive: free tools and full text of original articles\n\nIndex: ${baseUrl}/llms.txt\n\n${tools}\n${articles
     .map(
-      (a) => `---\n\n# ${a.title}\nURL: ${baseUrl}/article/${a.slug}\nPublished: ${a.publishedAt.slice(0, 10)} | Updated: ${dayOf(a)}\n\n${a.content}\n`
+      (a) => `---\n\n# ${a.title}\nURL: ${baseUrl}/article/${a.slug}\nPublished: ${a.publishedAt.slice(0, 10)} | Updated: ${dayOf(a)}\n\n${isUnsourcedOpinion(a) ? `Opinion: ${OPINION_NOTICE}\n\n` : ''}${a.content}\n`
     )
     .join('\n')}`;
 }

@@ -20,6 +20,7 @@ import { SupportedLanguage, TRANSLATIONS } from '../i18n/translations.ts';
 import type { RelatedLink } from '../data/relatedLinks.ts';
 import { NewsletterBanner } from './NewsletterBanner.tsx';
 import { ArticleDisclaimer, ArticleFeedback } from './ArticleNotices.tsx';
+import { isUnsourcedOpinion } from '../data/opinion.ts';
 import { NeonlytechCard } from './NeonlytechPromo.tsx';
 
 interface BlogDetailViewProps {
@@ -267,7 +268,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
         </div>
       )}
 
-      <ArticleDisclaimer />
+      <ArticleDisclaimer opinion={isUnsourcedOpinion(article)} />
 
       {/* Main Prose Content */}
       <div className="prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 font-sans leading-relaxed text-base sm:text-lg space-y-6 whitespace-pre-line">
