@@ -86,3 +86,30 @@
 - Send or delete the two Gmail drafts.
 - Confirm no unknown admin account at /admin.
 - Unpublish the unsourced opinion piece? (yes/no)
+
+## 2026-12-29 (evening run)
+
+### Numbers
+- Search Console: same window as the morning (29 Nov to 26 Dec): 214 impressions, 1 click.
+- 10 URLs inspected: all "Submitted and indexed". /about-editorial-policy and /fact-checks were last crawled in mid November.
+- Audit (50 of 88 URLs): no broken links; 5 slightly long titles. Lighthouse could not run (0 OpenSEO credits).
+
+### Changed (PR #41, live, verified by audit)
+- About, Privacy, Terms, Contact, AI Tools and section pages now send their own text or article list in the first HTML (before: heading plus the same 12 links). Privacy 390 to 1036 words, Terms 391 to 712, About 389 to 659.
+- Privacy: added Google advertising cookie disclosures and opt-out links (AdSense help answer 1348695). Consent banner and policy page no longer claim things the code does not do.
+- EXIF viewer no longer says "no metadata" for HEIC and other files it cannot read.
+- IndexNow: 19 URLs.
+- No new tool: search data shows no demand that justifies one yet.
+- No new outreach: the two earlier drafts are still unsent.
+
+### Next
+- Sports and news sections with no stories: consider noindex (check live content first).
+- Five long article titles. Mobile LCP.
+
+### Waiting for Ali
+- Send or delete the two Gmail drafts (Rutgers, Carroll).
+- "Request indexing" for /about-editorial-policy, /privacy, /fact-checks.
+- Should the About page name the person who runs the site? (yes/no, and the name to show)
+- An old Render service (https-github.com-razomian198-ops-factinfolive) still exists with 8 Dec code: suspend it if it is not needed.
+- When AdSense approves: turn on Google's consent message under Privacy & messaging for EEA/UK visitors.
+- Confirm no unknown admin account at /admin. Unpublish the unsourced opinion piece?
