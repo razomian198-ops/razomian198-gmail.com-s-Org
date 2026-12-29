@@ -59,7 +59,7 @@ export const NewsGrid: React.FC<NewsGridProps> = ({
             {t.latestWorldNews}
           </h2>
           <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
-            <span>Verified chronological feed</span>
+            <span>Newest first</span>
             <span aria-hidden="true">·</span>
             <span>Independent wire syndication</span>
           </div>

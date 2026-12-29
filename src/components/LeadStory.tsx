@@ -146,7 +146,7 @@ export const LeadStory: React.FC<LeadStoryProps> = ({
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> Verified
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> Fact check
                   </span>
                 </>
               )}

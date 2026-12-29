@@ -59,20 +59,20 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
   > = {
     'latest-news': {
       title: t.latestNews,
-      desc: 'Chronological wire reporting, real-time dispatches, and breaking events verified through accredited international newsrooms.',
+      desc: 'Headlines from international newsrooms, newest first, each linked to the original report.',
       icon: Radio,
       isWire: true,
     },
     blogs: {
       type: 'blog',
       title: t.blogs,
-      desc: 'Original essays, technical analyses, and investigative monographs authored by our editorial fellows and domain researchers.',
+      desc: 'Essays and explainers on science, technology, sport and society.',
       icon: BookOpen,
     },
     'quick-summaries': {
       type: 'summary',
       title: t.quickSummaries,
-      desc: '30-second verified intelligence summaries providing 5 key takeaways, confirmed empirical facts, and what remains uncertain.',
+      desc: 'Short summaries with the key takeaways, the sources, and what remains uncertain.',
       icon: Sparkles,
     },
     'deep-explainers': {
@@ -84,13 +84,13 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
     'research-studies': {
       type: 'research',
       title: t.researchStudies,
-      desc: 'Systematic reviews, meta-analyses, and peer-reviewed preprint assessments across physical, medical, and computational sciences.',
+      desc: 'Plain-language articles about published research, with links to the sources.',
       icon: ShieldCheck,
     },
     'sports-analysis': {
       type: 'sports-analysis',
       title: t.sportsAnalysis,
-      desc: 'Tactical telemetry, tracking data, expected goal models, and biomechanical studies of elite global athletics.',
+      desc: 'Articles explaining sports tactics and statistics, with sources.',
       icon: Trophy,
     },
     'opinion-editorial': {
@@ -102,20 +102,20 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
     'fact-checks': {
       category: 'fact-checks',
       title: t.factChecksNav,
-      desc: 'Rigorous empirical rebuttals of viral claims using satellite telemetry, institutional datasets, and primary public filings.',
+      desc: 'Source-linked checks of common claims and guides to verifying them yourself. AI-assisted articles are labelled.',
       icon: CheckCircle2,
     },
     'guides-faqs': {
       type: 'guide',
       title: t.guidesFaqs,
-      desc: 'Educational frameworks and frequently asked questions for decoding scientific literature and geopolitical affairs.',
+      desc: 'Practical guides for verifying news, staying safe online and reading research.',
       icon: HelpCircle,
     },
   };
 
   const currentSection = typeMapping[sectionType] || {
     title: sectionType.replace(/-/g, ' ').toUpperCase(),
-    desc: 'Editorial publications and intelligence archives.',
+    desc: 'Articles and archives.',
     icon: BookOpen,
   };
 
@@ -469,7 +469,7 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
                         onClick={() => onOpenArticleBySlug(art.slug)}
                         className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer inline-flex items-center gap-1"
                       >
-                        <span>Read Full Dossier</span>
+                        <span>Read article</span>
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
 

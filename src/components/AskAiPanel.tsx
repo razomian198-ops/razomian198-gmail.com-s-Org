@@ -166,7 +166,7 @@ export const AskAiPanel: React.FC<AskAiPanelProps> = ({ currentLanguage }) => {
           {/* Metadata pill-less strip */}
           <div className="flex items-center flex-wrap gap-2 text-xs text-slate-400">
             <span className="flex items-center gap-1 text-emerald-400 font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Verified Grounding
+              <CheckCircle2 className="w-3.5 h-3.5" /> Source-based answer
             </span>
             <span aria-hidden="true">·</span>
             <span>Confidence: <strong className="text-slate-200 capitalize font-medium">{response.confidence.replace('_', ' ')}</strong></span>

@@ -48,7 +48,7 @@ export const AllTopicsModal: React.FC<AllTopicsModalProps> = ({
               FactInfoLive Full Topic Directory ({CATEGORIES.length} Categories)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Select any department to view dedicated dispatches, verified datasets, and telemetry.
+              Select a section to see its headlines and guides.
             </p>
           </div>
           <button

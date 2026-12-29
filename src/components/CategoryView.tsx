@@ -32,7 +32,7 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
       name: categoryId.replace(/-/g, ' ').toUpperCase(),
       slug: categoryId,
       group: 'news',
-      description: 'Departmental reporting and verified intelligence stream.',
+      description: 'Headlines from named publishers, linked to the original reports.',
     };
 
   useEffect(() => {
@@ -151,7 +151,7 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
       {/* Category Header */}
       <div className="border-b border-stone-200 dark:border-slate-800 pb-6">
         <div className="text-xs uppercase font-semibold text-blue-600 dark:text-blue-400 tracking-wider mb-2">
-          Departmental Intelligence · {categoryDef.group.toUpperCase()}
+          Section · {categoryDef.group.toUpperCase()}
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold font-editorial text-slate-950 dark:text-white mb-3">
           {categoryDef.name}
@@ -227,7 +227,7 @@ export const CategoryView: React.FC<CategoryViewProps> = ({
       {/* Dispatches Feed */}
       <div>
         <h2 className="text-xl font-bold font-editorial text-slate-950 dark:text-white mb-4">
-          Latest Verified Coverage
+          Latest Coverage
         </h2>
 
         {loading ? (

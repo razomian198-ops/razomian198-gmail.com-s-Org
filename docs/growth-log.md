@@ -59,3 +59,30 @@
 - Related guides and tools under every article are now real links, hand-picked in `src/data/relatedLinks.ts` (also in the crawler HTML). Add an entry there for each new article.
 - Fixed: opening a related article did not change the address bar.
 - Every article has an inbound related link except the unsourced opinion piece (decision still waiting).
+
+## 2026-12-29 (morning run)
+
+### Numbers (Search Console)
+- Last 28 days (29 Nov to 26 Dec): 214 impressions, 1 click (previous window to 25 Dec: 193 and 1).
+- Position 4-30 with impressions: "live esports data" 13.5 (/esports), "ai tool rankings" 21 (/ai-tools), "mfa required" 4.5 (MFA guide).
+- 8 URLs inspected (home, tools, guides, summaries, latest news, brain, ICANN, MFA): all "Submitted and indexed".
+
+### Health
+- Audit (50 of 88 URLs, page limit): only 5 slightly long article titles.
+- Local production build: all 84 sitemap URLs return 200, no duplicate titles, all 9 tool pages load without JavaScript errors.
+- Live pages could not be fetched directly: the fetch permission prompt was not answered. Audit, URL inspection and Render deploy status were used instead.
+
+### Changed
+- Removed claims the site cannot back up ("Verified", "Peer-reviewed", "satellite telemetry", "editorial fellows and researchers") from category pages, section pages, About page, summaries and feed.
+- MFA guide: new section answering what an "MFA required" message means (Microsoft Support sources).
+- No new article: an existing page had a clearer need, and there is no keyword volume data (0 OpenSEO credits).
+
+### Next
+- Evening: check backlink drafts, tool improvements.
+- /esports and some section pages can be empty of stories but are in the sitemap: consider noindex for empty sections (AdSense "low value" risk).
+- Policy page still says "secondary corroboration is pending" and lists preferred sources: check against what the code does.
+
+### Waiting for Ali
+- Send or delete the two Gmail drafts.
+- Confirm no unknown admin account at /admin.
+- Unpublish the unsourced opinion piece? (yes/no)

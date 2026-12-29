@@ -30,7 +30,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
       <div className="space-y-3 border-b border-stone-200 dark:border-slate-800 pb-8">
         <div className="inline-flex items-center gap-1.5 text-xs uppercase font-semibold tracking-wider text-blue-600 dark:text-blue-400">
           <ShieldCheck className="w-4 h-4" />
-          <span>Charter of Independence & Verification</span>
+          <span>About & Editorial Policy</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold font-editorial text-slate-950 dark:text-white leading-tight">
           FactInfoLive Editorial Standards & Data Provenance Policy
@@ -64,7 +64,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
             2. Breaking News vs. Developing Reports
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-            We never label an article &ldquo;breaking&rdquo; merely because it is recently published. Stories labeled &ldquo;Breaking&rdquo; reflect urgent, high-impact world events corroborated by recognized wire services. Developing stories are strictly designated with a yellow &ldquo;Developing&rdquo; badge to inform users that details may evolve as secondary verification arrives.
+            &ldquo;Breaking&rdquo; and &ldquo;Developing&rdquo; labels are applied automatically to publisher feed items. They are not an independent confirmation by FactInfoLive, and details may change. Check the original report.
           </p>
         </div>
 
@@ -74,10 +74,10 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
             <FileText className="w-4 h-4" />
           </div>
           <h3 className="text-lg font-bold font-editorial text-slate-900 dark:text-white">
-            3. Scientific & Medical Verification
+            3. Health & Science Information
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-            Health and epidemiology updates are sourced strictly from reputable health ministries, the World Health Organization, and peer-reviewed journals. Preliminary in vitro or animal models are explicitly identified as early-stage research. We emphasize that scientific reporting does not substitute for licensed clinical medical care.
+            Health and science headlines come from the publisher named on each card, and FactInfoLive does not review the underlying studies. Our own articles list their sources and are AI-assisted. Nothing on this site is medical advice.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export const EditorialPolicyView: React.FC<EditorialPolicyViewProps> = ({
           Corrections & Retractions Policy
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-          When an upstream publisher issues a correction or clarification, our system updates the stored record during the next scheduled cache synchronization. If a viral claim is determined to be unsubstantiated or deceptive, it is cataloged under the <strong>Fact Checks</strong> department with empirical refutations from authoritative public datasets.
+          Feed headlines update from the publisher&apos;s feed. If you find a mistake in one of our own articles, tell us through the contact page and we will check it against the sources and update the article.
         </p>
         <div className="text-xs text-slate-500 pt-2 flex items-center gap-2">
           <span>Feedback or corrections inquiries:</span>

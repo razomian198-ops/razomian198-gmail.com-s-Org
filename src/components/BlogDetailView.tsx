@@ -631,7 +631,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
 
       {/* Share Links Strip */}
       <div className="p-4 rounded-xl border border-stone-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-4 text-xs font-medium">
-        <span className="text-slate-500">Share this verified intelligence dossier:</span>
+        <span className="text-slate-500">Share this article:</span>
         <div className="flex items-center gap-2">
           <button
             onClick={handleShareTwitter}
