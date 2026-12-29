@@ -118,3 +118,9 @@
 - Opinion piece stays published with a notice: own opinion, not confirmed, no cited sources. The 7 archived unsourced pieces stay archived (factual claims, not opinion).
 - Ali suspended the old Render service and re-created the admin account; he reports no drafts.
 - FOUND: the Supabase project (nandwfborgwwcixqnyhr) is INACTIVE, so backup and restore fail. The admin account and admin edits are lost on every deploy or restart until it is restored. Reader feedback also depends on it.
+
+### 2026-12-29 (after Supabase restore)
+- Found: restore had always failed on a fresh disk (ENOENT, `server/data` missing), then seed data was uploaded over the backup. The earlier backup contents were very likely overwritten on the 19:26 UTC restart.
+- Fixed (#44): folder is created, uploads are disabled if restore fails. Restore confirmed in live logs at 19:31 UTC.
+- About page now names Ali Raza.
+- Waiting for Ali: create/log in to the admin account again and check it survives a restart.
