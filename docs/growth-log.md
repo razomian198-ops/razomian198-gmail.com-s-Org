@@ -124,3 +124,30 @@
 - Fixed (#44): folder is created, uploads are disabled if restore fails. Restore confirmed in live logs at 19:31 UTC.
 - About page now names Ali Raza.
 - Waiting for Ali: create/log in to the admin account again and check it survives a restart.
+
+## 2026-12-30 (morning run)
+
+### Numbers (Search Console)
+- Last 28 days (30 Nov to 27 Dec): 260 impressions, 1 click (previous window to 26 Dec: 214 and 1).
+- About, Privacy and Fact Checks were re-crawled on 29 Dec.
+- 21 article URLs checked: 14 not indexed. Discovered, not crawled: chatbot hallucination, prompt injection, phishing, Fact Check Explorer, lateral reading, AI image check, AI troubleshooting. Unknown: Wayback, AI text detectors, preprints. Crawled, not indexed (16 Nov): breaking-news checklist, football stats. Soft 404 (17-18 Nov, when the article API was blocked): IFCN, MCP.
+
+### Found
+- The rendered app had no links to any article from the home or section pages, and header/footer navigation was buttons. Only the first HTML and the sitemap pointed to articles.
+
+### Changed (PR #46, live)
+- Header, footer and section cards are real links; home lists the 9 newest articles.
+- Clicking an article now updates address, title and canonical.
+- Four long titles shortened (old wording only, admin edits are kept).
+- Small contrast and footer tap-target fixes; plain wording when news feeds do not respond.
+- Local Lighthouse (mobile, ads and fonts blocked): performance 94-96, SEO 100. This is not the live speed.
+- IndexNow: 9 URLs.
+- No new article: most existing ones are not indexed yet, and there is no keyword volume data (0 OpenSEO credits).
+
+### Next
+- In about a week, re-inspect the 14 URLs to see whether the links helped.
+- Do not add several new articles until more of the existing ones are indexed.
+- Evening: backlinks and tools.
+
+### Waiting for Ali
+- Search Console "Request indexing" (about 10 a day): MCP, IFCN, breaking-news checklist, Wayback, phishing, AI image check, lateral reading, AI detectors, hallucination, prompt injection; next day Fact Check Explorer, preprints, troubleshooting, football.
