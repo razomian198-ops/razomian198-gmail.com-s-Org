@@ -171,3 +171,24 @@ Suggested order once more pages are indexed: (1) QR code scam guide, (2) "is thi
 
 Backlinks: Serpstat has no data for factinfolive.com (no known backlinks there).
 Directories checked: FactSpace Tool Box, email draft prepared for Ali to send (not sent). AOFIRS takes paid guest post orders; not pursued (no paid links).
+
+## 2026-12-30 (evening run)
+
+### Numbers
+- Search Console: same window as the morning (30 Nov to 27 Dec): 260 impressions, 1 click.
+- Index: 6 pages that were not indexed this morning now are (crawled 30 Dec): phishing, lateral reading, Wayback, AI image check, MCP, IFCN.
+- Still not indexed: breaking-news checklist and football (crawled 16 Nov); hallucination, AI text detectors, Fact Check Explorer, prompt injection, preprints (discovered); AI troubleshooting (unknown).
+- Audit (50 of 88 URLs): no issues apart from the page limit. All 10 tool URLs return 200. OpenSEO credits 0, so no Lighthouse. Direct page fetch was not available (permission prompt unanswered), so audit and Render status were used.
+
+### Changed (PR #50, live)
+- Domain age tool: plain "registered X years and Y months ago" answer, days left to expiry, and an honest message when rdap.org knows no service for an ending (before: "may be unregistered"). Source: https://about.rdap.org/
+- IndexNow: domain tool and sitemap.
+- Backlinks: checked library guides. FSU law library guide (https://guides.law.fsu.edu/FakeNews/Tools, updated Oct 2025) fits best but shows no contact email, so no draft. Possible angle later: check its old tool links for dead ones.
+
+### Next
+- Morning run 31 Dec: re-check the 8 unindexed URLs; improve the pages Google crawled but skipped (breaking-news checklist, football xG).
+- QR code scam guide only after more pages are indexed.
+
+### Waiting for Ali
+- "Request indexing" on 31 Dec or later: AI text detectors, chatbot hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting, football xG.
+- FactSpace Tool Box email draft (from the earlier run): send or drop.
