@@ -217,7 +217,7 @@ export const TOOLS: ToolDef[] = [
         heading: 'How this tool works and what it sends',
         paragraphs: [
           'When you press Look up, your browser asks the public service rdap.org, which forwards the request to the registry responsible for that domain. The domain name you type is therefore sent to rdap.org and the registry. FactInfoLive does not receive or store it.',
-          'Many registrars now hide the owner\'s name and contact details for privacy. Seeing "redacted" is normal and does not mean something is wrong. Some registries do not allow lookups from a web page; if so, the tool will say it could not get an answer and link to the ICANN lookup page.',
+          'Many registrars now hide the owner\'s name and contact details for privacy. Seeing "redacted" is normal and does not mean something is wrong. All generic endings such as .com and .org offer RDAP, but only some country-code endings do. If there is no known service for an ending, or a registry does not allow lookups from a web page, the tool says so and links to the ICANN lookup page.',
         ],
       },
       {
@@ -390,7 +390,7 @@ export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
 };
 
 /** Date the tool pages last changed (used as sitemap lastmod). */
-export const TOOLS_UPDATED = '2026-12-28';
+export const TOOLS_UPDATED = '2026-12-30';
 
 export const TOOLS_HUB = {
   id: 'tools',
