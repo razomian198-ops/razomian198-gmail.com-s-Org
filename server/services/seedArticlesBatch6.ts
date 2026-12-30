@@ -195,7 +195,7 @@ Kellogg Insight, "How to Spot Political Deepfakes": https://insight.kellogg.nort
       prerequisites: ['The video, image or audio clip you want to check'],
     },
     seoMetadata: {
-      seoTitle: 'How to Spot a Deepfake: What MIT and Northwestern Researchers Say',
+      seoTitle: 'How to Spot a Deepfake: Advice From MIT and Northwestern',
       metaDescription: 'Signs researchers point to, why no checklist is foolproof, and the questions that help most when you meet a suspicious video or audio clip, with sources.',
       focusKeyword: 'how to spot a deepfake',
       schemaType: 'BlogPosting',

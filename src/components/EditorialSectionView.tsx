@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { EditorialArticle, EditorialPostType, NewsItem } from '../../server/services/types.ts';
 import { SupportedLanguage, TRANSLATIONS } from '../i18n/translations.ts';
+import { NavLink } from './NavLink.tsx';
 import { NewsletterBanner } from './NewsletterBanner.tsx';
 
 interface EditorialSectionViewProps {
@@ -450,10 +451,11 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
 
                         {/* Title */}
                         <h2
-                          onClick={() => onOpenArticleBySlug(art.slug)}
                           className="text-base sm:text-lg font-bold font-editorial text-slate-950 dark:text-white leading-snug hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer transition-colors mb-2.5 line-clamp-3"
                         >
-                          {art.title}
+                          <NavLink to={`/article/${art.slug}`} onNavigate={() => onOpenArticleBySlug(art.slug)}>
+                            {art.title}
+                          </NavLink>
                         </h2>
 
                         {/* Subtitle / Excerpt */}
@@ -465,13 +467,14 @@ export const EditorialSectionView: React.FC<EditorialSectionViewProps> = ({
 
                     {/* Footer Controls */}
                     <div className="px-5 py-3 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                      <button
-                        onClick={() => onOpenArticleBySlug(art.slug)}
+                      <NavLink
+                        to={`/article/${art.slug}`}
+                        onNavigate={() => onOpenArticleBySlug(art.slug)}
                         className="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer inline-flex items-center gap-1"
                       >
                         <span>Read article</span>
                         <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
+                      </NavLink>
 
                       {art.structuredSummary && onOpenSummaryModal && (
                         <button

@@ -1,3 +1,5 @@
+import { NavLink } from './NavLink.tsx';
+import { pathForCategoryId } from '../data/routes.ts';
 import React from 'react';
 import { ShieldCheck, Heart, ExternalLink } from 'lucide-react';
 import { SupportedLanguage } from '../i18n/translations.ts';
@@ -58,82 +60,93 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Editorial Publishing Channels */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Editorial Publications
-            </h4>
+            </h2>
             <ul className="space-y-1.5">
               <li>
-                <button onClick={() => onSelectCategory('latest-news')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('latest-news')}
+                  onNavigate={() => onSelectCategory('latest-news')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Latest News Wire
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('deep-explainers')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('deep-explainers')}
+                  onNavigate={() => onSelectCategory('deep-explainers')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Deep Explainers
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('research-studies')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('research-studies')}
+                  onNavigate={() => onSelectCategory('research-studies')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Research &amp; Studies
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('sports-analysis')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('sports-analysis')}
+                  onNavigate={() => onSelectCategory('sports-analysis')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Sports Tactical Analysis
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('fact-checks')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('fact-checks')}
+                  onNavigate={() => onSelectCategory('fact-checks')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Fact Checks
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('guides-faqs')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('guides-faqs')}
+                  onNavigate={() => onSelectCategory('guides-faqs')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Guides &amp; FAQs
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('tools')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('tools')}
+                  onNavigate={() => onSelectCategory('tools')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Free Tools
-                </button>
+                </NavLink>
               </li>
             </ul>
           </div>
 
           {/* Sports & Science */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Coverage &amp; Feeds
-            </h4>
+            </h2>
             <ul className="space-y-1.5">
               <li>
-                <button onClick={() => onSelectCategory('sports')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('sports')}
+                  onNavigate={() => onSelectCategory('sports')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Live Sports Center
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('science')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('science')}
+                  onNavigate={() => onSelectCategory('science')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Astrophysics &amp; Space Lab
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button onClick={() => onSelectCategory('health')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('health')}
+                  onNavigate={() => onSelectCategory('health')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Health &amp; Clinical Trials
-                </button>
+                </NavLink>
               </li>
             </ul>
           </div>
 
           {/* Standards, Governance & Admin Portal */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Governance &amp; Studio
-            </h4>
+            </h2>
             <ul className="space-y-1.5">
               <li>
-                <button onClick={() => onSelectCategory('about')} className="hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <NavLink to={pathForCategoryId('about')}
+                  onNavigate={() => onSelectCategory('about')} className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Editorial Independence Policy
-                </button>
+                </NavLink>
               </li>
               <li>
                 <a
@@ -142,13 +155,13 @@ export const Footer: React.FC<FooterProps> = ({
                     e.preventDefault();
                     onSelectCategory('contact');
                   }}
-                  className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   Contact &amp; Corrections
                 </a>
               </li>
               <li>
-                <a href={neonlytechFooterHref} target="_blank" rel="noopener" className="hover:text-slate-900 dark:hover:text-white">
+                <a href={neonlytechFooterHref} target="_blank" rel="noopener" className="inline-block py-1 hover:text-slate-900 dark:hover:text-white">
                   Developed by NEONLYTECH ↗
                 </a>
               </li>
@@ -157,7 +170,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <button
                     onClick={onOpenSponsorshipModal}
-                    className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                    className="inline-block py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                   >
                     Ethical Sponsorship Inquiries
                   </button>
@@ -174,15 +187,16 @@ export const Footer: React.FC<FooterProps> = ({
             <a href={neonlytechFooterHref} target="_blank" rel="noopener" className="font-semibold text-slate-700 dark:text-slate-300 hover:underline">FactInfoLive developed by NEONLYTECH</a>.
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <button onClick={() => onSelectCategory('about')} className="hover:underline cursor-pointer">
+            <NavLink to={pathForCategoryId('about')}
+              onNavigate={() => onSelectCategory('about')} className="inline-block py-1 hover:underline cursor-pointer">
               About &amp; Ethics
-            </button>
+            </NavLink>
             <span aria-hidden="true">·</span>
-            <a href="/privacy" onClick={(e) => { e.preventDefault(); onSelectCategory('privacy'); }} className="hover:underline cursor-pointer">
+            <a href="/privacy" onClick={(e) => { e.preventDefault(); onSelectCategory('privacy'); }} className="inline-block py-1 hover:underline cursor-pointer">
               Privacy Policy
             </a>
             <span aria-hidden="true">·</span>
-            <a href="/terms" onClick={(e) => { e.preventDefault(); onSelectCategory('terms'); }} className="hover:underline cursor-pointer">
+            <a href="/terms" onClick={(e) => { e.preventDefault(); onSelectCategory('terms'); }} className="inline-block py-1 hover:underline cursor-pointer">
               Terms of Use
             </a>
             <span aria-hidden="true">·</span>
@@ -193,7 +207,7 @@ export const Footer: React.FC<FooterProps> = ({
               Privacy &amp; Cookie Preferences
             </button>
             <span aria-hidden="true">·</span>
-            <button onClick={() => onSelectCategory('all-topics')} className="hover:underline cursor-pointer">
+            <button onClick={() => onSelectCategory('all-topics')} className="inline-block py-1 hover:underline cursor-pointer">
               All Topics
             </button>
           </div>

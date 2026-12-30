@@ -462,6 +462,14 @@ const SEED_SYNC_IDS = new Set<string>([
   'art-guide-football-analytics', 'art-guide-ai-hallucinations',
 ]);
 
+// Search titles that were too long. Only the old wording is replaced, so admin edits are kept.
+const SEO_TITLE_FIXES: Record<string, string> = {
+  'How to Spot a Deepfake: What MIT and Northwestern Researchers Say': 'How to Spot a Deepfake: Advice From MIT and Northwestern',
+  'How to Use the Wayback Machine to See Old Versions of a Web Page': 'Wayback Machine: How to See Old Versions of a Web Page',
+  'What Are Passkeys? How They Work and Their Limits (Sourced Explainer)': 'What Are Passkeys? How They Work and Their Limits',
+  "Why Do AI Chatbots Hallucinate? What OpenAI's 2025 Paper Says": 'Why Do AI Chatbots Hallucinate? What OpenAI Found',
+};
+
 const SEED_ARTICLES: EditorialArticle[] = [
   ...BATCH_1_ARTICLES,
   ...BATCH_2_ARTICLES,
@@ -929,6 +937,11 @@ export class EditorialStore {
 
         // Newly merged seeds get the same corrections as stored articles
         for (const art of this.articles) {
+          const shorter = art.seoMetadata && SEO_TITLE_FIXES[art.seoMetadata.seoTitle || ''];
+          if (shorter) {
+            art.seoMetadata = { ...art.seoMetadata!, seoTitle: shorter };
+            art.updatedAt = '2026-12-30T07:00:00.000Z';
+          }
           const fixedCat = ARTICLE_CATEGORY_FIXES[art.slug];
           if (fixedCat && art.category !== fixedCat) art.category = fixedCat;
           const fixedType = ARTICLE_TYPE_FIXES[art.slug];

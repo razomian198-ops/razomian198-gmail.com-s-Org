@@ -1,3 +1,5 @@
+import { NavLink } from './NavLink.tsx';
+import { pathForCategoryId } from '../data/routes.ts';
 import React, { useState } from 'react';
 import {
   Globe,
@@ -190,8 +192,9 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 lg:gap-6 min-w-0">
         {/* AREA A (LEFT): FactInfoLive Logo & Brand */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => onSelectCategory('home')}
+          <NavLink
+            to={pathForCategoryId('home')}
+            onNavigate={() => onSelectCategory('home')}
             className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
             aria-label="FactInfoLive Home"
           >
@@ -199,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="text-lg sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white font-editorial whitespace-nowrap">
               FactInfo<span className="text-blue-600 dark:text-blue-400">Live</span>
             </span>
-          </button>
+          </NavLink>
         </div>
 
         {/* AREA B (CENTRE): Primary Navigation (High-priority destinations + More dropdown) */}
@@ -208,8 +211,9 @@ export const Header: React.FC<HeaderProps> = ({
           className="hidden lg:flex items-center justify-center gap-4 xl:gap-6 text-sm font-medium text-slate-700 dark:text-slate-200 min-w-0"
         >
           {/* FactTrail */}
-          <button
-            onClick={() => onSelectCategory('facttrail')}
+          <NavLink
+            to={pathForCategoryId('facttrail')}
+            onNavigate={() => onSelectCategory('facttrail')}
             className={`transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer ${
               activeCategory === 'facttrail'
                 ? 'text-blue-600 dark:text-blue-400 font-bold'
@@ -221,27 +225,29 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="text-[10px] bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-bold px-1.5 py-0.5 rounded-full">
               Stories
             </span>
-          </button>
+          </NavLink>
 
           {/* Latest News */}
-          <button
-            onClick={() => onSelectCategory('latest-news')}
+          <NavLink
+            to={pathForCategoryId('latest-news')}
+            onNavigate={() => onSelectCategory('latest-news')}
             className={`transition-colors whitespace-nowrap shrink-0 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer ${
               activeCategory === 'latest-news' ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
             }`}
           >
             {t.latestNews}
-          </button>
+          </NavLink>
 
           {/* Blogs & Essays */}
-          <button
-            onClick={() => onSelectCategory('tools')}
+          <NavLink
+            to={pathForCategoryId('tools')}
+            onNavigate={() => onSelectCategory('tools')}
             className={`transition-colors whitespace-nowrap shrink-0 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer ${
               (activeCategory === 'tools' || activeCategory.startsWith('tool-')) ? 'text-blue-600 dark:text-blue-400 font-semibold' : ''
             }`}
           >
             Free Tools
-          </button>
+          </NavLink>
 
           {/* Working More Dropdown (Exposes Deep Explainers, Quick Summaries, Fact Checks, etc.) */}
           <div ref={moreMenuRef} className="relative shrink-0">
@@ -266,10 +272,10 @@ export const Header: React.FC<HeaderProps> = ({
                   Sections & Analysis
                 </div>
                 {moreSections.map((sec) => (
-                  <button
+                  <NavLink
                     key={sec.id}
-                    type="button"
-                    onClick={() => {
+                    to={pathForCategoryId(sec.id)}
+                    onNavigate={() => {
                       onSelectCategory(sec.id);
                       setIsMoreMenuOpen(false);
                     }}
@@ -280,7 +286,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}
                   >
                     <span>{sec.label}</span>
-                  </button>
+                  </NavLink>
                 ))}
               </div>
             )}
@@ -399,9 +405,10 @@ export const Header: React.FC<HeaderProps> = ({
             }}
           >
             {editorialSections.map((sec) => (
-              <button
+              <NavLink
                 key={sec.id}
-                onClick={() => onSelectCategory(sec.id)}
+                to={pathForCategoryId(sec.id)}
+                onNavigate={() => onSelectCategory(sec.id)}
                 className={`whitespace-nowrap shrink-0 transition-colors py-1 hover:text-slate-900 dark:hover:text-white cursor-pointer ${
                   activeCategory === sec.id
                     ? 'text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400'
@@ -409,7 +416,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 {sec.label}
-              </button>
+              </NavLink>
             ))}
             <span className="text-slate-300 dark:text-slate-700 shrink-0 select-none" aria-hidden="true">|</span>
             <button
@@ -462,9 +469,9 @@ export const Header: React.FC<HeaderProps> = ({
               Core Highlights
             </span>
             <div className="grid grid-cols-2 gap-2 text-xs font-medium">
-              <button
-                type="button"
-                onClick={() => {
+              <NavLink
+                to={pathForCategoryId('facttrail')}
+                onNavigate={() => {
                   onSelectCategory('facttrail');
                   setIsMobileMenuOpen(false);
                 }}
@@ -476,10 +483,10 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <GitFork className="w-3 h-3 text-blue-600" />
                 <span>FactTrail</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+              </NavLink>
+              <NavLink
+                to={pathForCategoryId('latest-news')}
+                onNavigate={() => {
                   onSelectCategory('latest-news');
                   setIsMobileMenuOpen(false);
                 }}
@@ -490,10 +497,10 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 {t.latestNews}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
+              </NavLink>
+              <NavLink
+                to={pathForCategoryId('tools')}
+                onNavigate={() => {
                   onSelectCategory('tools');
                   setIsMobileMenuOpen(false);
                 }}
@@ -504,7 +511,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 Free Tools
-              </button>
+              </NavLink>
               <button
                 type="button"
                 onClick={() => {
@@ -524,10 +531,10 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <div className="grid grid-cols-2 gap-2 text-xs font-medium">
               {editorialSections.map((sec) => (
-                <button
+                <NavLink
                   key={sec.id}
-                  type="button"
-                  onClick={() => {
+                  to={pathForCategoryId(sec.id)}
+                  onNavigate={() => {
                     onSelectCategory(sec.id);
                     setIsMobileMenuOpen(false);
                   }}
@@ -538,7 +545,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   {sec.label}
-                </button>
+                </NavLink>
               ))}
             </div>
           </div>

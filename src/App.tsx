@@ -10,6 +10,7 @@ import { NeonlytechBar } from './components/NeonlytechPromo.tsx';
 import { FactTrailSection } from './components/FactTrailSection.tsx';
 import { ConsentBanner } from './components/ConsentBanner.tsx';
 import { LazyVisible } from './components/LazyVisible.tsx';
+import { LatestGuides } from './components/LatestGuides.tsx';
 import { TopicTiles } from './components/TopicTiles.tsx';
 import {
   NewsItem,
@@ -175,7 +176,7 @@ export default function App() {
       window.history.pushState({}, '', route.path);
     }
     applyPageMeta(route.title, route.description, route.path);
-  }, [activeCategory]);
+  }, [activeCategory, selectedBlogSlug]);
 
   const handleOpenTrail = (trailId: string) => {
     setSelectedTrailId(trailId);
@@ -375,6 +376,24 @@ export default function App() {
       });
   }, [selectedBlogSlug]);
 
+  // An article opened inside the app gets its own title, description and canonical
+  useEffect(() => {
+    if (!activeBlogArticle || activeBlogArticle.slug !== selectedBlogSlug) return;
+    const seo = activeBlogArticle.seoMetadata;
+    applyPageMeta(
+      seo?.seoTitle || activeBlogArticle.title,
+      seo?.metaDescription || activeBlogArticle.subtitle || activeBlogArticle.title,
+      `/article/${activeBlogArticle.slug}`
+    );
+  }, [activeBlogArticle, selectedBlogSlug]);
+
+  // Opens an article and keeps the address bar in step with it
+  const openArticle = (slug: string) => {
+    window.history.pushState({}, '', `/article/${slug}`);
+    setSelectedBlogSlug(slug);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // If user navigated to /admin, render the full Admin Dashboard
   if (isAdminRoute) {
     return (
@@ -507,10 +526,7 @@ export default function App() {
             currentLanguage={currentLanguage}
             sectionType={activeCategory}
             onBackToHome={() => setActiveCategory('home')}
-            onOpenArticleBySlug={(slug) => {
-              setSelectedBlogSlug(slug);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onOpenArticleBySlug={openArticle}
             onOpenNewsArticle={(item) => setSelectedArticle(item)}
             onOpenNewsSummary={(item) => setSelectedSummaryStory(item)}
             onOpenSummaryModal={(art) => {
@@ -581,6 +597,9 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
+
+            {/* The site's own articles */}
+            <LatestGuides onOpenArticleBySlug={openArticle} />
 
             {/* D. Latest World News Feed Grid */}
             <NewsGrid
@@ -679,10 +698,7 @@ export default function App() {
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
         onOpenArticle={(item) => setSelectedArticle(item)}
-        onOpenArticleBySlug={(slug) => {
-          setSelectedBlogSlug(slug);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onOpenArticleBySlug={openArticle}
         onOpenTrail={(trailId) => {
           handleOpenTrail(trailId);
         }}
