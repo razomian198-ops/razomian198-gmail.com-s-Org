@@ -155,3 +155,19 @@
 ## 2026-12-30 (indexing requests, done from Ali's browser)
 - "Request indexing" confirmed for 7: MCP, IFCN, breaking-news checklist, Wayback, phishing, AI image check, lateral reading.
 - Daily quota reached on the 8th. Still to request (31 Dec or later): AI text detectors, chatbot hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting, football xG.
+
+## 2026-12-30 (keyword volumes and backlinks)
+Source: Google Ads volumes via DataForSEO (Firecrawl), monthly, English, worldwide, rounded. "Competition" in that data is ad competition, not SEO difficulty.
+
+Existing pages with demand (improve these first): spot a phishing email 74,000; domain age checker 60,500; password strength checker 27,100; "what is MCP server" 27,100 (MCP article); what is MFA 18,100; EXIF viewer 14,800; "is this image AI generated" 12,100; reverse image search iPhone 9,900 + 5,400; reading time calculator 9,900; xG 8,100; AI detectors accurate 8,100.
+
+Topics with demand and no page yet: QR code scam 74,000; "is this website legit" 49,500; "scam website checker" 33,100; "how to unsend an email" 33,100 (weak fit).
+
+Very competitive head terms, do not expect to rank soon: word counter 3.35M, wayback machine 2.74M, reverse image search 2.74M.
+
+Almost no volume: "why do AI chatbots hallucinate" 10, "fake AI citations" 0, "tech support scam" 0 (as exact phrase).
+
+Suggested order once more pages are indexed: (1) QR code scam guide, (2) "is this website legit" checklist linking to the domain age tool, (3) add an MCP server section to the MCP article.
+
+Backlinks: Serpstat has no data for factinfolive.com (no known backlinks there).
+Directories checked: FactSpace Tool Box, email draft prepared for Ali to send (not sent). AOFIRS takes paid guest post orders; not pursued (no paid links).
