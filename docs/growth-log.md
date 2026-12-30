@@ -151,3 +151,7 @@
 
 ### Waiting for Ali
 - Search Console "Request indexing" (about 10 a day): MCP, IFCN, breaking-news checklist, Wayback, phishing, AI image check, lateral reading, AI detectors, hallucination, prompt injection; next day Fact Check Explorer, preprints, troubleshooting, football.
+
+## 2026-12-30 (indexing requests, done from Ali's browser)
+- "Request indexing" confirmed for 7: MCP, IFCN, breaking-news checklist, Wayback, phishing, AI image check, lateral reading.
+- Daily quota reached on the 8th. Still to request (31 Dec or later): AI text detectors, chatbot hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting, football xG.
