@@ -564,10 +564,23 @@ function cleanDomain(input: string): string {
   return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) ? d : '';
 }
 
+/** Whole calendar years, months and days between two dates (UTC), in plain words. */
+export function ageInWords(from: Date, to: Date): string {
+  if (!(from.getTime() <= to.getTime())) return '';
+  let months = (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + (to.getUTCMonth() - from.getUTCMonth());
+  if (to.getUTCDate() < from.getUTCDate()) months--;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  if (months < 2) return plural(Math.floor((to.getTime() - from.getTime()) / 86400000), 'day');
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  if (!years) return plural(months, 'month');
+  return rest ? `${plural(years, 'year')} and ${plural(rest, 'month')}` : plural(years, 'year');
+}
+
 const DomainTool: React.FC = () => {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
-  const [res, setRes] = useState<{ rows: [string, string][]; status: string[] } | null>(null);
+  const [res, setRes] = useState<{ summary: string; rows: [string, string][]; status: string[] } | null>(null);
   const [err, setErr] = useState('');
   const domain = cleanDomain(q);
 
@@ -588,6 +601,8 @@ const DomainTool: React.FC = () => {
         r = await ask();
       }
       clearTimeout(t);
+      // rdap.org answers 404 itself (no redirect) when it knows no RDAP service for that ending
+      if (r.status === 404 && !r.redirected) throw new Error(`No public RDAP service is known for .${name.split('.').pop()} domains, so this tool cannot check this one. It does not mean the domain is unregistered.`);
       if (r.status === 404) throw new Error('No registration record was found. The domain may not exist or may be unregistered.');
       if (!r.ok) throw new Error('The registry did not return an answer.');
       const j = await r.json();
@@ -595,18 +610,25 @@ const DomainTool: React.FC = () => {
       for (const e of j.events || []) if (e.eventAction && e.eventDate) ev[e.eventAction] = e.eventDate;
       const fmt = (iso?: string) => (iso ? new Date(iso).toISOString().slice(0, 10) : '');
       const rows: [string, string][] = [['Domain', String(j.ldhName || name).toLowerCase()]];
+      let summary = '';
       if (ev.registration) {
-        const days = Math.floor((Date.now() - new Date(ev.registration).getTime()) / 86400000);
-        const age = days >= 730 ? `${(days / 365.25).toFixed(1)} years` : days >= 60 ? `${Math.round(days / 30.4)} months` : `${days} days`;
-        rows.push(['Registered', `${fmt(ev.registration)} (${age} ago)`]);
+        const age = ageInWords(new Date(ev.registration), new Date());
+        rows.push(['Registered', fmt(ev.registration)]);
+        if (age) {
+          rows.push(['Domain age', age]);
+          summary = `${rows[0][1]} was registered ${age} ago, on ${fmt(ev.registration)}.`;
+        }
       }
       if (ev['last changed']) rows.push(['Last changed', fmt(ev['last changed'])]);
-      if (ev.expiration) rows.push(['Expires', fmt(ev.expiration)]);
+      if (ev.expiration) {
+        const left = Math.ceil((new Date(ev.expiration).getTime() - Date.now()) / 86400000);
+        rows.push(['Expires', `${fmt(ev.expiration)} (${left > 0 ? `in ${left.toLocaleString('en-US')} day${left === 1 ? '' : 's'}` : 'this date has passed'})`]);
+      }
       const reg = (j.entities || []).find((x: any) => (x.roles || []).includes('registrar'));
       const regName = reg?.vcardArray?.[1]?.find((p: any) => p[0] === 'fn')?.[3];
       if (regName) rows.push(['Registrar', String(regName)]);
       if (rows.length === 1) throw new Error('The registry answered but gave no dates for this domain.');
-      setRes({ rows, status: (j.status || []).map(String) });
+      setRes({ summary, rows, status: (j.status || []).map(String) });
     } catch (e: any) {
       setErr(e?.name === 'AbortError' ? 'The lookup timed out.' : e?.message && !/fetch|network|load failed/i.test(e.message) ? e.message : 'The lookup could not be completed from the browser (some registries block it).');
     } finally {
@@ -635,6 +657,7 @@ const DomainTool: React.FC = () => {
       )}
       {res && (
         <dl className={`${card} text-sm space-y-1 text-slate-800 dark:text-slate-200`}>
+          {res.summary && <p className="text-base font-bold text-slate-900 dark:text-white pb-2" role="status">{res.summary}</p>}
           {res.rows.map(([k, v]) => (
             <div key={k}><dt className="inline font-semibold">{k}: </dt><dd className="inline">{v}</dd></div>
           ))}
