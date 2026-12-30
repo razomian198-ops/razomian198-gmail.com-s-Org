@@ -69,7 +69,7 @@ Kalai, Nachum, Vempala and Zhang, "Why Language Models Hallucinate," arXiv:2509.
     readingTimeMinutes: 4,
     isAiAssisted: true,
     seoMetadata: {
-      seoTitle: 'Why Do AI Chatbots Hallucinate? What OpenAI\'s 2025 Paper Says',
+      seoTitle: 'Why Do AI Chatbots Hallucinate? What OpenAI Found',
       metaDescription: 'A sourced summary of OpenAI\'s 2025 research argument that training and testing reward guessing over admitting uncertainty, with its limits and what it does not claim.',
       focusKeyword: 'why do AI chatbots hallucinate',
       schemaType: 'TechArticle',
@@ -127,7 +127,7 @@ Malwarebytes, "Passkeys explained: What is a passkey and how does it work?": htt
     readingTimeMinutes: 4,
     isAiAssisted: true,
     seoMetadata: {
-      seoTitle: 'What Are Passkeys? How They Work and Their Limits (Sourced Explainer)',
+      seoTitle: 'What Are Passkeys? How They Work and Their Limits',
       metaDescription: 'What a passkey is, how public and private keys let you sign in without a password, why it resists phishing, and the limits both the FIDO Alliance and Malwarebytes mention.',
       focusKeyword: 'what are passkeys',
       schemaType: 'TechArticle',

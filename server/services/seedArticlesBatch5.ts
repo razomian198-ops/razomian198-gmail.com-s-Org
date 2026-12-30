@@ -74,7 +74,7 @@ Internet Archive Help Center, "Save Pages in the Wayback Machine": https://help.
       prerequisites: ['A web browser', 'The web address (URL) of the page you want to check'],
     },
     seoMetadata: {
-      seoTitle: 'How to Use the Wayback Machine to See Old Versions of a Web Page',
+      seoTitle: 'Wayback Machine: How to See Old Versions of a Web Page',
       metaDescription: 'Step-by-step: find archived copies of a page, read the date code, save a page with Save Page Now, and learn the limits of the Wayback Machine, with sources.',
       focusKeyword: 'how to use the Wayback Machine',
       schemaType: 'BlogPosting',

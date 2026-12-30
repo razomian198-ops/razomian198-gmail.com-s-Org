@@ -54,8 +54,8 @@ export const LeadStory: React.FC<LeadStoryProps> = ({
             </div>
             <div className="lg:col-span-5 bg-stone-100 dark:bg-slate-950 min-h-[260px] sm:min-h-[340px] flex flex-col items-center justify-center p-8 text-slate-400">
               <ImageIcon className="w-12 h-12 mb-2 stroke-1 opacity-50" />
-              <span className="text-xs font-serif italic text-center max-w-xs text-slate-500">
-                Synchronizing primary headline photography &amp; wire dispatches...
+              <span className="text-xs font-serif italic text-center max-w-xs text-slate-600 dark:text-slate-400">
+                Loading headlines...
               </span>
             </div>
           </div>
@@ -76,10 +76,10 @@ export const LeadStory: React.FC<LeadStoryProps> = ({
                 <span className="font-medium text-slate-700 dark:text-slate-300">Global Newsdesk</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-950 dark:text-white leading-tight mb-4">
-                Synchronizing Global Dispatches &amp; Breaking Headlines
+                Headlines are loading
               </h1>
               <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans mb-6">
-                Verified wire feeds are currently reconnecting to international sources. Live coverage will populate automatically as soon as feeds complete handshake.
+                The news feeds are not responding right now. You can try again, or read the guides and tools below.
               </p>
             </div>
             {onRetry && (
@@ -88,15 +88,15 @@ export const LeadStory: React.FC<LeadStoryProps> = ({
                   onClick={onRetry}
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
-                  <span>Reconnect Wire Feeds</span>
+                  <span>Try again</span>
                 </button>
               </div>
             )}
           </div>
           <div className="lg:col-span-5 bg-stone-100 dark:bg-slate-950 min-h-[260px] sm:min-h-[340px] flex flex-col items-center justify-center p-8 text-slate-400">
             <Radio className="w-10 h-10 mb-2 text-blue-600 dark:text-blue-400 animate-pulse" />
-            <span className="text-xs font-serif italic text-center max-w-xs text-slate-500">
-              Accredited International Wire Network
+            <span className="text-xs font-serif italic text-center max-w-xs text-slate-600 dark:text-slate-400">
+              Headlines from named publishers
             </span>
           </div>
         </div>
@@ -237,7 +237,7 @@ export const LeadStory: React.FC<LeadStoryProps> = ({
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-slate-100 to-stone-200 dark:from-slate-900 dark:to-slate-950 text-slate-400">
               <ImageIcon className="w-12 h-12 mb-2 stroke-1" />
-              <span className="text-xs font-serif italic text-center max-w-xs text-slate-500">
+              <span className="text-xs font-serif italic text-center max-w-xs text-slate-600 dark:text-slate-400">
                 Editorial wire photography: {story.publisher}
               </span>
             </div>

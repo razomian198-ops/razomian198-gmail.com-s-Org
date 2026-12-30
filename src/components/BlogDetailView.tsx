@@ -153,7 +153,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
           {article.isAiAssisted && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="text-amber-600 dark:text-amber-400 font-semibold">
+              <span className="text-amber-800 dark:text-amber-400 font-semibold">
                 AI-Assisted
               </span>
             </>
@@ -197,7 +197,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
           <div className="text-xs text-slate-500 font-tabular space-y-0.5 text-right">
             <div>Published: {new Date(article.publishedAt || article.updatedAt).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' })}</div>
             {article.updatedAt && (
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600 dark:text-slate-400">
                 Last updated: {new Date(article.updatedAt).toLocaleDateString()}
               </div>
             )}
