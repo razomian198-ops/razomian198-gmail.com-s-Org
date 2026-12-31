@@ -178,6 +178,15 @@ async function startServer() {
     return `${protocol}://${host}`;
   }
 
+  // One address for the site: send www visitors and crawlers to the bare domain
+  app.use((req: Request, res: Response, next) => {
+    const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase();
+    if (host === 'www.factinfolive.com' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return res.redirect(301, `https://factinfolive.com${req.originalUrl}`);
+    }
+    next();
+  });
+
   // SEO: robots.txt
   app.get('/robots.txt', (req: Request, res: Response) => {
     res.type('text/plain');

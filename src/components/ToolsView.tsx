@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { QrReaderTool } from './QrReaderTool.tsx';
 import { TOOLS, TOOLS_HUB, TOOL_FAQS, toolById, toolPath, type ToolDef } from '../data/toolsContent.ts';
 
 interface Props {
@@ -361,7 +362,7 @@ export function analyse(pw: string) {
   if (!pw) return { bits: 0, issues, label: '', time: '' };
   const lower = pw.toLowerCase();
   const leet: Record<string, string> = { '0': 'o', '1': 'l', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', $: 's', '!': 'i' };
-  const norm = lower.replace(/[01345 7@$!]/g, (c) => leet[c] || c);
+  const norm = lower.replace(/[013457@$!]/g, (c) => leet[c] || c);
   // Human-made passwords are mostly words. Treat word-like letter runs as ~12 bits per word-sized chunk
   // (a dictionary of a few thousand common words) and everything else as random characters.
   let bits = 0;
@@ -578,7 +579,8 @@ export function ageInWords(from: Date, to: Date): string {
 }
 
 const DomainTool: React.FC = () => {
-  const [q, setQ] = useState('');
+  // ?d=example.com pre-fills the box (used by the QR code reader); nothing is sent until the button is pressed
+  const [q, setQ] = useState(() => (typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('d') || ''));
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<{ summary: string; rows: [string, string][]; status: string[] } | null>(null);
   const [err, setErr] = useState('');
@@ -866,6 +868,7 @@ const AiFlagsTool: React.FC = () => {
 /* ------------------------------------------------------------------ */
 
 const TOOL_COMPONENTS: Record<string, React.FC> = {
+  'tool-qr-reader': QrReaderTool,
   'tool-image-metadata': ImageMetadataTool,
   'tool-reverse-image-search': ReverseImageTool,
   'tool-headline-checklist': HeadlineTool,

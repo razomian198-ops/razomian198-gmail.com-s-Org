@@ -20,6 +20,42 @@ export interface ToolDef {
 
 export const TOOLS: ToolDef[] = [
   {
+    id: 'tool-qr-reader',
+    slug: 'qr-code-reader',
+    name: 'QR Code Reader & Link Checker',
+    short: 'Read a QR code from a picture or screenshot and see the link before you open it.',
+    title: 'QR Code Reader From Image: See the Link Before Opening',
+    description:
+      'Free QR code reader for pictures and screenshots. See the web address inside a code before you open it. Read in your browser, nothing is uploaded.',
+    sections: [
+      {
+        heading: 'What this QR code reader does',
+        paragraphs: [
+          'A QR code hides its content until something decodes it. Choose a photo or screenshot of a code and this page shows the text inside it: a web address, Wi-Fi details, a phone number, a message or plain text. It does not open the link for you.',
+          'For web links the website name is shown on its own line, with notes about things worth a second look, such as a link shortener, a bare IP number or an address without https.',
+        ],
+      },
+      {
+        heading: 'How to read the website name',
+        paragraphs: [
+          'Read the host name from the end. In an address such as paypal.com.account-check.example, the site is not paypal.com: the familiar words at the front are only labels chosen by whoever controls the end of the name.',
+          'The US Federal Trade Commission advises looking for misspellings or a switched letter before opening a link from a QR code. If a message says you owe money or your account has a problem, contact the company through a website or number you already know.',
+        ],
+      },
+      {
+        heading: 'What this tool cannot tell you',
+        paragraphs: [
+          'It cannot tell whether a website is safe. It does not visit the page or compare it with a list of known scam sites, and a link with no notes can still be fraudulent. A damaged, blurred or very small code may not be readable here even when a phone camera can read it.',
+        ],
+      },
+    ],
+    related: [
+      { slug: 'qr-code-scams-how-to-check-a-qr-code-before-you-scan', title: 'QR code scams: how to check a code before you scan' },
+      { slug: 'how-to-spot-a-phishing-email-and-what-to-do-ftc-advice', title: 'How to spot a phishing email and what to do' },
+      { slug: 'how-to-look-up-who-registered-a-domain-icann-lookup-rdap', title: 'How to look up who registered a domain: ICANN Lookup and RDAP' },
+    ],
+  },
+  {
     id: 'tool-image-metadata',
     slug: 'image-metadata-viewer',
     name: 'Image Metadata (EXIF) Viewer',
@@ -293,7 +329,7 @@ export const TOOLS: ToolDef[] = [
       {
         heading: 'Good to know',
         paragraphs: [
-          'The comparison is word by word and ignores no formatting, so spacing changes can show as edits. Very long texts, beyond roughly 4,000 words per side, are not compared in the browser to keep the page responsive. Nothing is sent to a server.',
+          'The comparison is word by word and keeps spacing and punctuation, so small formatting changes can show as edits. Very long texts, beyond roughly 4,000 words per side, are not compared in the browser to keep the page responsive. Nothing is sent to a server.',
         ],
       },
     ],
@@ -342,6 +378,11 @@ export const TOOLS: ToolDef[] = [
 
 /** Short question-and-answer blocks (shown on the page, in crawler HTML and as FAQPage data). */
 export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
+  'tool-qr-reader': [
+    { q: 'How do I scan a QR code from a picture or screenshot?', a: 'Choose the image in the reader above, or paste a copied screenshot. The code is decoded in your browser and the content is shown as text.' },
+    { q: 'Can I see where a QR code goes without opening it?', a: 'Yes. The reader shows the web address and website name and does not open the link.' },
+    { q: 'Does this tell me if a QR code is safe?', a: 'No. It shows what is inside and points out a few warning signs. A link without any note can still be a scam.' },
+  ],
   'tool-image-metadata': [
     { q: 'How do I check the EXIF data of a photo?', a: 'Choose the JPEG file in the viewer above. It reads the metadata in your browser and lists the camera, date taken, software and GPS position if they are stored in the file.' },
     { q: 'Why does my photo show no metadata?', a: 'Screenshots, PNG and WebP files, and pictures sent through messaging apps or social networks usually have their metadata removed. An empty result does not show that a photo is fake.' },
@@ -397,7 +438,7 @@ export const TOOLS_HUB = {
   id: 'tools',
   title: 'Free Online Tools for Checking Images, Links and Text',
   description:
-    'Free browser tools: EXIF viewer, reverse image search, password checker, word counter, domain age lookup, Wayback links and text compare. No sign-up.',
+    'Free browser tools: QR code reader, EXIF viewer, reverse image search, password checker, word counter, domain age, Wayback links and text compare.',
 };
 
 export function toolById(id: string): ToolDef | undefined {
