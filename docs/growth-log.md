@@ -213,3 +213,28 @@ Waiting for Ali
 - FactSpace Tool Box email draft: send from FactInfoLive's own address or drop it (connected Gmail is NeonlyTech).
 - Confirm the admin account survives a restart.
 - When AdSense approves, turn on the Google consent message.
+
+## 2026-12-31 (evening run)
+
+### Numbers
+- Search Console: same window as the morning (1-28 Dec): about 303 impressions, 1 click.
+- QR code guide, published this morning, is already indexed (crawled 31 Dec). Home, /tools and the older tool pages inspected are indexed.
+- Still not indexed (8): breaking-news checklist, football xG (crawled 16 Nov, skipped); AI text detectors, prompt injection, Fact Check Explorer, preprints, AI troubleshooting (discovered); chatbot hallucination (unknown).
+- Audit (50 of 89 URLs): no issues apart from the page limit. OpenSEO credits 0 (no Lighthouse, no keyword research there).
+
+### Changed (PR #54, live, verified)
+- New tool /tools/qr-code-reader: reads a QR picture in the browser (jsqr, lazy-loaded), shows the link without opening it, with warning notes. Demand: the 30 Dec volumes (QR code scam 74,000 a month) and it supports the new QR guide, which now links to it.
+- www.factinfolive.com now 301-redirects to factinfolive.com (both served 200 before).
+- Domain age tool accepts ?d=domain to pre-fill the box. One wording fix on Text Compare.
+- IndexNow: 5 URLs. No new article (one was published this morning).
+- Backlinks: checked CSUN and Detroit Mercy library verification guides; no contact email shown, no draft.
+
+### Next
+- Re-inspect the 8 unindexed URLs and the QR reader. If breaking-news and xG stay skipped, rework them.
+- Separate share pictures for tool pages (they all use the same home image).
+
+### Waiting for Ali
+- Search Console "Request indexing": /tools/qr-code-reader first, then the 8 URLs above.
+- FactSpace Tool Box email draft: send from FactInfoLive's own address or drop it.
+- Optional: list the site/tools on https://alternativeto.net (needs a free sign-up by Ali).
+- Confirm the admin account survives a restart. When AdSense approves, turn on the Google consent message.
