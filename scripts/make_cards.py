@@ -320,8 +320,20 @@ def s_feeds():
     return out + badge(500, 260, 72, '#1d4ed8', 'link') + chip(415, 380, 'Sources', ic='list-checks')
 
 
+def s_qr():
+    cells = ''
+    for r in range(9):
+        for c in range(9):
+            if (r * 7 + c * 5 + r * c) % 3 == 0 and not ((r < 3 and c < 3) or (r < 3 and c > 5) or (r > 5 and c < 3)):
+                cells += R(186 + c * 24, 126 + r * 24, 21, 21, '#0f172a', 4)
+    eyes = ''.join(R(x, y, 69, 69, '#0f172a', 12) + R(x + 11, y + 11, 47, 47, '#fff', 8) + R(x + 23, y + 23, 23, 23, '#0f172a', 4) for x, y in [(186, 126), (330, 126), (186, 270)])
+    return phone(120, 30, 340, 460, cells + eyes + R(176, 372, 228, 54, '#fee2e2', 27) + T(290, 406, 'Check the address', 18, '#991b1b', 800, 'middle')) + \
+        badge(470, 120, 60, '#f59e0b', 'triangle-alert') + badge(105, 350, 54, '#2563eb', 'search') + chip(30, 60, 'Unexpected? Do not scan', '#be123c', ic='x')
+
+
 # slug: (theme, kicker, headline, scene)
 CARDS = {
+    'qr-code-scams-how-to-check-a-qr-code-before-you-scan': ('alert', 'SCAM ALERT', 'QR code scams: check before you scan', s_qr),
     'how-to-reverse-image-search-on-iphone': ('verify', 'IPHONE GUIDE', 'Reverse image search on iPhone', s_iphone),
     'how-to-reverse-image-search-check-if-photo-is-real': ('verify', 'PHOTO CHECK', 'Where did that photo really come from?', s_reverse),
     'do-we-use-only-10-percent-of-our-brain-myth-fact-check': ('alert', 'FACT CHECK', 'Do we use only 10% of our brain?', s_brain),

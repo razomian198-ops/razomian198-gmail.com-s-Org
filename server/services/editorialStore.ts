@@ -438,6 +438,7 @@ import { BATCH_4_ARTICLES } from './seedArticlesBatch4.ts';
 import { BATCH_5_ARTICLES } from './seedArticlesBatch5.ts';
 import { BATCH_6_ARTICLES } from './seedArticlesBatch6.ts';
 import { BATCH_7_ARTICLES } from './seedArticlesBatch7.ts';
+import { BATCH_8_ARTICLES } from './seedArticlesBatch8.ts';
 import { REVISED_GUIDES } from './seedRevisedGuides.ts';
 
 // Seeds in this list are authoritative: edits here also update copies already saved on disk.
@@ -459,7 +460,7 @@ const SEED_SYNC_IDS = new Set<string>([
   'art-b1-reverse-image-search', 'art-b4-ten-percent-brain', 'art-b5-icann-lookup-guide', 'art-b6-mfa-guide',
   'art-explainer-1', 'art-blog-1', 'art-summary-1', 'art-sports-1', 'art-research-1', 'art-factcheck-1',
   'art-guide-llm-comparison', 'art-opinion-1', 'art-guide-1', 'art-guide-osint',
-  'art-guide-football-analytics', 'art-guide-ai-hallucinations',
+  'art-guide-football-analytics', 'art-guide-ai-hallucinations', 'art-b1-mcp-explained',
 ]);
 
 // Search titles that were too long. Only the old wording is replaced, so admin edits are kept.
@@ -468,6 +469,27 @@ const SEO_TITLE_FIXES: Record<string, string> = {
   'How to Use the Wayback Machine to See Old Versions of a Web Page': 'Wayback Machine: How to See Old Versions of a Web Page',
   'What Are Passkeys? How They Work and Their Limits (Sourced Explainer)': 'What Are Passkeys? How They Work and Their Limits',
   "Why Do AI Chatbots Hallucinate? What OpenAI's 2025 Paper Says": 'Why Do AI Chatbots Hallucinate? What OpenAI Found',
+  'How to Reverse Image Search: Check If a Photo Is Real or Reused': 'Reverse Image Search: Is a Photo Real or Reused?',
+  'How to Tell If a Fact-Checker Is Trustworthy (IFCN Code of Principles)': 'Is a Fact-Checker Trustworthy? Check the IFCN Code',
+  'Lateral Reading: How Fact-Checkers Judge a Website (Stanford Study)': 'Lateral Reading: How Fact-Checkers Judge a Website',
+  'How to Check if an Image Is AI-Generated: SynthID & Content Credentials': 'How to Check if an Image Is AI-Generated',
+  'How to Use Google Fact Check Explorer: Step-by-Step Guide and Limits': 'Google Fact Check Explorer: How to Use It',
+};
+
+// Source links that stopped working. Only the dead line is replaced, so admin edits are kept.
+const DEAD_SOURCE_FIXES: [string, string][] = [
+  ['Malwarebytes, "How to tell if an image is AI-generated": https://www.malwarebytes.com/blog/news/how-to-tell-if-an-image-is-ai-generated\n', ''],
+  ['Malwarebytes, SynthID coverage update (2026): https://www.malwarebytes.com/?p=433207', 'Malwarebytes, "How to tell if an image is AI-generated" (2026): https://www.malwarebytes.com/blog/ai/2026/07/how-to-tell-if-an-image-is-ai-generated'],
+];
+
+// Search descriptions that were longer than the 158 characters a page can show.
+const SEO_DESC_FIXES: Record<string, string> = {
+  'lateral-reading-how-fact-checkers-check-a-website': 'Lateral reading means opening new tabs to check who is behind a site. What a Stanford study found about fact-checkers, with steps and sources.',
+  'what-is-prompt-injection-ai-security-explained': 'What prompt injection is, how direct and indirect attacks differ, and what OWASP and the UK NCSC say about defending against it. With sources.',
+  'do-ai-text-detectors-work-what-openai-and-researchers-say': 'OpenAI withdrew its AI text classifier over low accuracy, and researchers found detectors can misjudge non-native English writing. With sources.',
+  'how-to-use-google-fact-check-explorer-to-check-a-claim': 'How to search published fact checks with Google Fact Check Explorer, who gets listed and what an empty result does and does not mean.',
+  'why-do-ai-chatbots-hallucinate-what-openai-research-says': 'OpenAI\'s 2025 research argues that training and testing reward guessing over admitting uncertainty. A sourced summary with its limits.',
+  'what-are-passkeys-how-they-work-and-their-limits': 'What a passkey is, how it signs you in without a password, why it resists phishing and the limits the FIDO Alliance and Malwarebytes mention.',
 };
 
 const SEED_ARTICLES: EditorialArticle[] = [
@@ -478,6 +500,7 @@ const SEED_ARTICLES: EditorialArticle[] = [
   ...BATCH_5_ARTICLES,
   ...BATCH_6_ARTICLES,
   ...BATCH_7_ARTICLES,
+  ...BATCH_8_ARTICLES,
   ...REVISED_GUIDES,
   // 1. Deep Explainer: Ocean Heat Content
   {
@@ -915,6 +938,9 @@ export class EditorialStore {
 
         // Re-file articles that were put in the wrong department
         for (const art of this.articles) {
+          for (const [dead, live] of DEAD_SOURCE_FIXES) {
+            if (art.content?.includes(dead)) art.content = art.content.replace(dead, live);
+          }
           const fixed = ARTICLE_CATEGORY_FIXES[art.slug];
           if (fixed && art.category !== fixed) art.category = fixed;
           const fixedType = ARTICLE_TYPE_FIXES[art.slug];
@@ -941,6 +967,11 @@ export class EditorialStore {
           if (shorter) {
             art.seoMetadata = { ...art.seoMetadata!, seoTitle: shorter };
             art.updatedAt = '2026-12-30T07:00:00.000Z';
+          }
+          const desc = SEO_DESC_FIXES[art.slug];
+          if (desc && art.seoMetadata && (art.seoMetadata.metaDescription || '').length > 158) {
+            art.seoMetadata = { ...art.seoMetadata, metaDescription: desc };
+            art.updatedAt = '2026-12-31T06:00:00.000Z';
           }
           const fixedCat = ARTICLE_CATEGORY_FIXES[art.slug];
           if (fixedCat && art.category !== fixedCat) art.category = fixedCat;

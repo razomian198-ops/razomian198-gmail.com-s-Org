@@ -27,6 +27,14 @@ The Model Context Protocol, usually shortened to MCP, is an open standard for co
 ### The problem it solves
 Before a shared standard, every connection between an AI model and an outside system needed its own custom code. If you have several AI apps and several tools, the number of one-off connections multiplies. Anthropic's announcement describes MCP as a single protocol that replaces these fragmented integrations, so developers build against one standard instead of a separate connector for each data source.
 
+### What is an MCP server?
+An MCP server is a program that provides context to an AI application: the data it may read and the actions it may take. The project's architecture overview names three parts:
+- MCP host: the AI application, such as Claude Desktop or Visual Studio Code
+- MCP client: the part inside the host that keeps one connection to one server
+- MCP server: the program that offers the data or actions
+
+A server can run locally, on the same computer as the AI app, or remotely, on a company's own platform. The word "server" describes its job, not where it runs.
+
 ### How it works, in simple terms
 MCP uses a client-server design. An MCP server exposes some data or abilities, for example access to a folder, a database or a messaging app. An MCP client is the AI application that connects to those servers. Because both sides follow the same rules, a server built once can work with any compatible client.
 
@@ -47,18 +55,19 @@ MCP is a way to connect things, not a guarantee of safety or accuracy. A connect
 ### Sources
 Anthropic, "Introducing the Model Context Protocol" (25 Nov 2024): https://www.anthropic.com/news/model-context-protocol
 Wikipedia, "Model Context Protocol": https://en.wikipedia.org/wiki/Model_Context_Protocol
-Model Context Protocol official site: https://modelcontextprotocol.io`,
+Model Context Protocol official site: https://modelcontextprotocol.io
+Model Context Protocol, "Architecture overview": https://modelcontextprotocol.io/docs/learn/architecture`,
     author,
     category: 'technology',
     tags: ['MCP', 'Model Context Protocol', 'AI tools', 'Anthropic', 'AI explained'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-31T06:00:00.000Z',
     readingTimeMinutes: 4,
     isAiAssisted: true,
     seoMetadata: {
-      seoTitle: 'What Is the Model Context Protocol (MCP)? Plain-Language Explainer',
-      metaDescription: 'MCP is an open standard, introduced by Anthropic in November 2024, for connecting AI assistants to data and tools. Here is how it works, in simple terms, with sources.',
+      seoTitle: 'What Is an MCP Server? Model Context Protocol Explained',
+      metaDescription: 'What an MCP server is, how hosts, clients and servers fit together, and what to check before you connect one to an AI app. With sources.',
       focusKeyword: 'what is MCP model context protocol',
       schemaType: 'TechArticle',
     },
