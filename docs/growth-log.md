@@ -238,3 +238,10 @@ Waiting for Ali
 - FactSpace Tool Box email draft: send from FactInfoLive's own address or drop it.
 - Optional: list the site/tools on https://alternativeto.net (needs a free sign-up by Ali).
 - Confirm the admin account survives a restart. When AdSense approves, turn on the Google consent message.
+
+## 2026-12-31 (indexing requests, done from Ali's browser)
+- "Request indexing" confirmed for 4: /tools/qr-code-reader, football xG, AI text detectors, chatbot hallucination.
+- Quota exceeded on the 5th. Still to request (next day): prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
+- Breaking-news checklist was not re-requested (already requested on 30 Dec; still "Crawled - currently not indexed").
+- Resubmitted https://factinfolive.com/sitemap.xml in Search Console (accepted).
+- Do not list already-requested URLs again under "Waiting for Ali".
