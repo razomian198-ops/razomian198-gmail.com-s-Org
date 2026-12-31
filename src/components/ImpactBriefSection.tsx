@@ -417,7 +417,7 @@ export const ImpactBriefSection: React.FC<ImpactBriefSectionProps> = ({
                 Select Your Editorial Focus Areas
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Choose the beats you care about. We prioritize verified reporting and official updates matching these categories.
+                Choose the beats you care about. Your brief will show items matching these categories.
               </p>
             </div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 self-start">

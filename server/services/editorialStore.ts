@@ -162,7 +162,7 @@ const DEFAULT_MONETIZATION: MonetizationSettings = {
   patronage: {
     enabled: true,
     headline: 'Support FactInfoLive Independent Intelligence',
-    description: 'Help us maintain 100% reader-funded, unbiased verification without corporate influence, paywalls, or sensationalist clickbait.',
+    description: 'Support helps cover the running costs of FactInfoLive guides and free tools.',
     goalMonthlyEuro: 1500,
     currentMonthlyEuro: 0,
     stripePaymentLink: '', // Configured via Admin Dashboard -> Revenue

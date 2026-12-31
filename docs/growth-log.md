@@ -192,3 +192,24 @@ Directories checked: FactSpace Tool Box, email draft prepared for Ali to send (n
 ### Waiting for Ali
 - "Request indexing" on 31 Dec or later: AI text detectors, chatbot hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting, football xG.
 - FactSpace Tool Box email draft (from the earlier run): send or drop.
+
+## 2026-12-31 (morning run)
+
+Numbers
+- Search Console, 1-28 Dec: about 303 impressions, 1 click (previous run, 30 Nov-27 Dec: 260 impressions, 1 click).
+- Impressions are mostly weak positions (50-90). "mfa required" ~4.5, "exif data reader online" ~26.
+- Site audit (50 of 88 URLs): only two long titles, both fixed. Lighthouse not run (0 OpenSEO credits).
+
+Changed
+- PR #52: new article /article/qr-code-scams-how-to-check-a-qr-code-before-you-scan (with cover picture); expanded xG and MCP guides; two dead source links fixed; clipped titles/descriptions shortened; 20 URLs sent to IndexNow.
+- Follow-up PR: removed unsupported claims from newsletter, search, brief and supporter text.
+
+Next
+- Re-inspect the unindexed URLs. Consider an "is this website legit" checklist after the QR guide is indexed.
+- Evening run: tools and backlinks.
+
+Waiting for Ali
+- Search Console "Request indexing" (about 10 a day): QR guide, xG guide, breaking-news checklist, AI text detectors, chatbot hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
+- FactSpace Tool Box email draft: send from FactInfoLive's own address or drop it (connected Gmail is NeonlyTech).
+- Confirm the admin account survives a restart.
+- When AdSense approves, turn on the Google consent message.
