@@ -26,7 +26,7 @@ export const TOOLS: ToolDef[] = [
     short: 'See the camera, date and GPS data stored inside a photo. Runs in your browser.',
     title: 'Free EXIF Viewer: Check Photo Date, Camera and GPS Online',
     description:
-      'Free online EXIF viewer: see the camera, date taken, GPS location and editing software stored in a JPEG photo. Private: the file is read in your browser, not uploaded.',
+      'Free online EXIF viewer: see the camera, date taken, GPS location and editing software stored in a JPEG photo. Read in your browser, not uploaded.',
     sections: [
       {
         heading: 'What this tool shows',
@@ -134,7 +134,7 @@ export const TOOLS: ToolDef[] = [
     short: 'Estimate how guessable a password is and generate a strong passphrase. Private, nothing is sent.',
     title: 'Password Strength Checker and Generator (Private, Free)',
     description:
-      'Check how guessable a password is, see what weakens it and generate a random password or passphrase. Everything runs in your browser; nothing is sent anywhere.',
+      'Check how guessable a password is, see what weakens it and generate a random password or passphrase. Runs in your browser; nothing is sent anywhere.',
     sections: [
       {
         heading: 'How the estimate works',
@@ -231,6 +231,7 @@ export const TOOLS: ToolDef[] = [
       { slug: 'how-to-look-up-who-registered-a-domain-icann-lookup-rdap', title: 'How to look up who registered a domain: ICANN Lookup and RDAP' },
       { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
       { slug: 'lateral-reading-how-fact-checkers-check-a-website', title: 'Lateral reading: how fact-checkers check a website' },
+      { slug: 'qr-code-scams-how-to-check-a-qr-code-before-you-scan', title: 'QR code scams: how to check a code before you scan' },
     ],
   },
   {
@@ -240,7 +241,7 @@ export const TOOLS: ToolDef[] = [
     short: 'Find old versions of any web page, check the earliest copy or save a copy now.',
     title: 'Wayback Machine Link Generator: See Old Web Pages',
     description:
-      'Paste a web address to get Internet Archive links: all saved copies, the earliest copy, a copy from a chosen year and Save Page Now. Also checks the closest copy.',
+      'Paste a web address to get Internet Archive links: all saved copies, the earliest copy, a copy from a chosen year and Save Page Now.',
     sections: [
       {
         heading: 'Why archived copies matter',
@@ -308,7 +309,7 @@ export const TOOLS: ToolDef[] = [
     short: 'Not a detector. A checklist of verifiable warning signs in text that may be machine-written.',
     title: 'AI Text Red Flags: A Checklist, Not an AI Detector',
     description:
-      'AI text detectors are unreliable. Use this checklist of verifiable red flags instead: made-up sources, leftover chatbot phrases, unchecked facts and missing authorship.',
+      'AI text detectors are unreliable. Check verifiable red flags instead: made-up sources, leftover chatbot phrases, unchecked facts and missing authorship.',
     sections: [
       {
         heading: 'Why this is a checklist and not a detector',
@@ -390,13 +391,13 @@ export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
 };
 
 /** Date the tool pages last changed (used as sitemap lastmod). */
-export const TOOLS_UPDATED = '2026-12-30';
+export const TOOLS_UPDATED = '2026-12-31';
 
 export const TOOLS_HUB = {
   id: 'tools',
   title: 'Free Online Tools for Checking Images, Links and Text',
   description:
-    'Free browser-based tools from FactInfoLive: image metadata viewer, reverse image search helper, headline checklist, password checker, word counter, domain lookup, Wayback links, text compare and an AI-text red-flags checklist. No sign-up, nothing uploaded.',
+    'Free browser tools: EXIF viewer, reverse image search, password checker, word counter, domain age lookup, Wayback links and text compare. No sign-up.',
 };
 
 export function toolById(id: string): ToolDef | undefined {

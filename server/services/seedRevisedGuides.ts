@@ -160,15 +160,34 @@ US Food and Drug Administration, "Surrogate Endpoint Resources": https://fda.gov
     id: 'art-guide-football-analytics',
     slug: 'understanding-football-analytics-xg-guide',
     type: 'sports-analysis',
-    title: 'What Are xG, PPDA and Field Tilt in Football?',
-    subtitle: 'Three common football statistics in plain English, with the definitions used by the data companies that publish them.',
+    title: 'What Is xG in Football? Expected Goals, PPDA and Field Tilt',
+    updatedAt: '2026-12-31T06:00:00.000Z',
+    subtitle: 'What expected goals means, how it is calculated and what it cannot tell you, plus PPDA and field tilt, using the definitions of the data companies.',
     content: `### Short answer
-xG rates how likely a shot is to be scored. PPDA shows how many passes a team lets its opponent make before trying to win the ball. Field tilt shows which team had more of the play near the other goal.
+xG (expected goals) rates how likely a shot is to be scored, on a scale from 0 to 1. PPDA shows how many passes a team lets its opponent make before trying to win the ball. Field tilt shows which team had more of the play near the other goal.
 
-### Expected goals (xG)
-Opta says xG measures the quality of a chance by calculating the likelihood that it will be scored, using information on similar shots in the past. Each shot gets a value between 0 and 1.
+### What is xG in football?
+Opta says xG measures the quality of a chance by calculating the likelihood that it will be scored, using information on similar shots in the past. Zero means a shot that cannot be scored and one means a shot a player would be expected to score every time.
+Opta gives this example: a chance inside the box worth 0.1 xG would, on average, be scored once in every ten such shots.
 
-Providers do not use identical values. Opta's explainer gives a penalty an xG of 0.79, while a Stats Perform page gives 0.76. Compare numbers from one provider at a time.
+### How is xG calculated?
+Opta says its model is trained on nearly one million past shots and looks at more than 20 factors. The main ones it lists are:
+- distance and angle to the goal
+- where the goalkeeper is and how clear the shooter's view of goal is
+- pressure from defenders
+- the type of shot, such as a header or a volley
+- the pattern of play, such as open play, a fast break or a free kick
+- the action before the shot, such as a through ball or a cross
+Penalties get one fixed value. Opta's women's competitions are measured with a separate model trained on women's matches.
+Providers do not use identical values: Opta's explainer gives a penalty 0.79 xG, while a Stats Perform article gives 0.76. Compare numbers from one source at a time.
+
+### What a match xG total does not tell you
+A team with a higher xG total in one match did not necessarily deserve to win. Opta says xG measures chance quality, not the expected result. A player who has scored more than his xG is also not due to score less to even things out: the goals already scored stay scored.
+
+### xG, xA and xGOT
+- xG: the chance before the shot is taken.
+- xA (expected assists): Opta's measure of how likely a completed pass is to become a goal assist.
+- xGOT (expected goals on target): a measure that also uses where in the goal an on-target shot was heading, so a shot into the top corner counts for more than one down the middle. Stats Perform calls xG a pre-shot model and xGOT a post-shot model.
 
 ### PPDA (passes per defensive action)
 In Opta's definition, PPDA is the number of opposition passes allowed outside the pressing team's own defensive third, divided by the pressing team's defensive actions in the same area. The defensive actions are fouls, tackles, interceptions, challenges and blocked passes. A lower number means fewer passes were allowed for each action, which points to more active pressing.
@@ -179,17 +198,26 @@ Field tilt compares the two teams' share of passes and touches near the opponent
 ### How to use them together
 A team can have a lot of the ball and still create little. Look at possession, field tilt and xG side by side, and remember that one match is a small sample.
 
+### Common questions
+What does 0.5 xG mean?
+On average, shots like that are scored about half the time.
+Is a higher xG always better?
+It means better chances were created, not that the team scored or won.
+Is a lower PPDA better?
+It points to more active pressing. It does not say whether the pressing worked.
+
 ### Sources
 Opta Analyst, "What is expected goals (xG)?": https://theanalyst.com/articles/what-is-expected-goals-xg
 Opta Analyst, "Opta football stats definitions": https://theanalyst.com/articles/opta-football-stats-definitions
-Stats Perform, "Expected Goals (xG)": https://www.statsperform.com/resource/expected-goals-xg/
+Stats Perform, "Expected Goals (xG): The Football Metric Changing Analysis": https://www.statsperform.com/insights/expected-goals-xg-the-football-metric-changing-analysis-betting-and-fan-engagement/
+Stats Perform, "Introducing Expected Goals on Target (xGOT)": https://www.statsperform.com/insights/introducing-expected-goals-on-target-xgot/
 Driblab, "Field Tilt: percentage of passes and touches in the final third": https://www.driblab.com/blog/field-tilt-percentage-of-passes-and-touches-in-the-final-third`,
     category: 'sports',
     tags: ['Football', 'xG', 'PPDA', 'Field Tilt', 'Sports Analytics'],
-    readingTimeMinutes: 2,
+    readingTimeMinutes: 3,
     seoMetadata: {
-      seoTitle: 'What Are xG, PPDA and Field Tilt in Football?',
-      metaDescription: 'xG, PPDA and field tilt explained in plain English, using definitions from Opta, Stats Perform and Driblab.',
+      seoTitle: 'What Is xG in Football? Expected Goals Explained',
+      metaDescription: 'What xG means in football, how expected goals is calculated and what it cannot tell you, plus PPDA and field tilt. With Opta and Stats Perform sources.',
       focusKeyword: 'what is xg in football',
       schemaType: 'BlogPosting',
     },

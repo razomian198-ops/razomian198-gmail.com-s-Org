@@ -88,8 +88,7 @@ Images made with open-source models often carry no watermark at all, according t
 ### Sources
 Digital Camera World, on Gemini and SynthID: https://www.digitalcameraworld.com/tech/artificial-intelligence/googles-ai-will-now-both-create-fake-images-and-help-detect-them-as-gemini-gains-the-ability-to-detect-some-ai-generated-images
 Popular Science, "How to really spot AI-generated images, with Google's help": https://www.popsci.com/technology/how-to-spot-ai-generated-images/
-Malwarebytes, "How to tell if an image is AI-generated": https://www.malwarebytes.com/blog/news/how-to-tell-if-an-image-is-ai-generated
-Malwarebytes, SynthID coverage update (2026): https://www.malwarebytes.com/?p=433207
+Malwarebytes, "How to tell if an image is AI-generated" (2026): https://www.malwarebytes.com/blog/ai/2026/07/how-to-tell-if-an-image-is-ai-generated
 Memx, "How to Spot an AI-Generated Image in 2026": https://memx.app/blog/how-to-spot-ai-generated-image/
 Alejandro Rioja, "How to Tell If an Image Is AI-Generated: 6 Checks": https://alejandrorioja.com/how-to-tell-if-an-image-is-ai-generated/
 Macmyths, on Content Credentials as provenance, not proof: https://macmyths.com/how-to-check-whether-images-on-a-website-are-ai-generated/`,
