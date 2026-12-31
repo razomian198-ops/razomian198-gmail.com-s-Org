@@ -472,7 +472,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             <div className="py-10 text-center text-slate-400 text-xs space-y-3">
               <Search className="w-8 h-8 text-blue-500/60 mx-auto" />
               <p className="text-slate-600 dark:text-slate-300 font-medium">
-                Search across verified global news wires, AI tools, step-by-step guides, sports telemetry, and FactTrail timelines.
+                Search news, AI tools, step-by-step guides, sports coverage and FactTrail timelines.
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-2 text-[11px]">
                 <button

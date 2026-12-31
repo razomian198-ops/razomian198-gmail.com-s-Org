@@ -67,7 +67,7 @@ export const SupporterModal: React.FC<SupporterModalProps> = ({
       name: 'Reader Supporter',
       monthly: 3,
       oneTime: 5,
-      description: 'Keeps our open-source crawlers & fact-checking engines operating 24/7.',
+      description: 'A small contribution towards hosting and running costs.',
     },
     {
       id: 'sustaining',
@@ -75,14 +75,14 @@ export const SupporterModal: React.FC<SupporterModalProps> = ({
       monthly: 9,
       oneTime: 25,
       popular: true,
-      description: 'Sponsors peer-reviewed scientific deep-dives and exoplanet dossier analyses.',
+      description: 'Helps pay for the time spent on new guides and explainers.',
     },
     {
       id: 'patron',
       name: 'Founding Patron',
       monthly: 25,
       oneTime: 100,
-      description: 'Funds investigative cross-border reporting and dedicated server telemetry.',
+      description: 'Helps build and maintain the free browser tools.',
     },
   ];
 
@@ -151,7 +151,7 @@ export const SupporterModal: React.FC<SupporterModalProps> = ({
     currentMonthlyEuro: 0,
     headline: 'Support FactInfoLive Independent Intelligence',
     description:
-      'Help us maintain 100% reader-funded, unbiased verification without corporate influence, paywalls, or sensationalist clickbait.',
+      'Support helps cover the running costs of FactInfoLive guides and free tools.',
     stripePaymentLink: '',
     kofiUrl: '',
     buyMeACoffeeUrl: '',
@@ -286,7 +286,9 @@ export const SupporterModal: React.FC<SupporterModalProps> = ({
               {/* Mission Statement & Progress */}
               <div className="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40 space-y-3">
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
-                  {patronage.description}
+                  {patronage.description?.includes('100% reader-funded')
+                    ? 'Support helps cover the running costs of FactInfoLive guides and free tools.'
+                    : patronage.description}
                 </p>
 
                 {/* Progress bar */}

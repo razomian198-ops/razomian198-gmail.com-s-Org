@@ -29,7 +29,7 @@ export const NewsletterBanner: React.FC<NewsletterBannerProps> = ({ currentLangu
       });
       const data = await res.json();
       if (data.success) {
-        setSuccessMsg(data.message || 'Thank you for subscribing to verified research intelligence.');
+        setSuccessMsg(data.message || 'Thank you for subscribing.');
         setEmail('');
       } else {
         setErrorMsg(data.message || 'Subscription failed. Please check your email.');
@@ -48,7 +48,7 @@ export const NewsletterBanner: React.FC<NewsletterBannerProps> = ({ currentLangu
       <div className="relative z-10 max-w-2xl">
         <div className="flex items-center gap-2.5 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
           <Mail className="w-4 h-4" />
-          <span>Research Intelligence Wire</span>
+          <span>Email updates</span>
         </div>
         <h3 className="text-xl sm:text-2xl font-bold font-editorial text-white mb-2">
           {t.newsletterTitle}
@@ -70,7 +70,7 @@ export const NewsletterBanner: React.FC<NewsletterBannerProps> = ({ currentLangu
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your academic or corporate email..."
+                placeholder="Enter your email address..."
                 className="flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder:text-slate-500 focus:border-blue-500 outline-none transition-colors"
               />
               <button
