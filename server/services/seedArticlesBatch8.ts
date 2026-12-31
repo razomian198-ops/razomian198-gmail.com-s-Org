@@ -51,6 +51,8 @@ The NCSC gives three reasons: the code hides the link from a reader who has lear
 - Keep your phone's software up to date (FTC).
 
 ### A free check for the website
+If the code is in a picture or screenshot, our QR code reader shows the address inside without opening it: https://factinfolive.com/tools/qr-code-reader
+
 If you are unsure about a web address, you can look up when its domain was registered with our free tool: https://factinfolive.com/tools/domain-age-lookup
 A recently registered domain does not prove a scam, and an old one does not prove a site is safe.
 
@@ -72,7 +74,7 @@ UK National Cyber Security Centre, "QR Codes - what's the real risk?" (8 Februar
     tags: ['QR code scam', 'Quishing', 'Phishing', 'Online safety', 'How-to'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: PUBLISHED,
+    updatedAt: '2026-12-31T19:00:00.000Z',
     readingTimeMinutes: 3,
     isAiAssisted: true,
     seoMetadata: {

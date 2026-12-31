@@ -460,7 +460,7 @@ const SEED_SYNC_IDS = new Set<string>([
   'art-b1-reverse-image-search', 'art-b4-ten-percent-brain', 'art-b5-icann-lookup-guide', 'art-b6-mfa-guide',
   'art-explainer-1', 'art-blog-1', 'art-summary-1', 'art-sports-1', 'art-research-1', 'art-factcheck-1',
   'art-guide-llm-comparison', 'art-opinion-1', 'art-guide-1', 'art-guide-osint',
-  'art-guide-football-analytics', 'art-guide-ai-hallucinations', 'art-b1-mcp-explained',
+  'art-guide-football-analytics', 'art-guide-ai-hallucinations', 'art-b1-mcp-explained', 'art-b8-qr-code-scams',
 ]);
 
 // Search titles that were too long. Only the old wording is replaced, so admin edits are kept.
