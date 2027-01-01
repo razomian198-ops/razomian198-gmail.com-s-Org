@@ -56,6 +56,17 @@ const EditorialPolicyView = lazy(() => import('./components/EditorialPolicyView.
 const CategoryView = lazy(() => import('./components/CategoryView.tsx').then((m) => ({ default: m.CategoryView })));
 const AllTopicsModal = lazy(() => import('./components/AllTopicsModal.tsx').then((m) => ({ default: m.AllTopicsModal })));
 const EditorialSectionView = lazy(() => import('./components/EditorialSectionView.tsx').then((m) => ({ default: m.EditorialSectionView })));
+/** Article data written into the page by the server (see server.ts); used only for the address it belongs to. */
+function readInitialArticle(): EditorialArticle | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const data = JSON.parse(document.getElementById('initial-article')?.textContent || 'null');
+    return data && data.slug === articleSlugFromPath(window.location.pathname) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 const BlogDetailView = lazy(() => import('./components/BlogDetailView.tsx').then((m) => ({ default: m.BlogDetailView })));
 const StructuredSummaryModal = lazy(() => import('./components/StructuredSummaryModal.tsx').then((m) => ({ default: m.StructuredSummaryModal })));
 const EditorialAdminModal = lazy(() => import('./components/EditorialAdminModal.tsx').then((m) => ({ default: m.EditorialAdminModal })));
@@ -111,8 +122,11 @@ export default function App() {
     }
     return null;
   });
-  const [activeBlogArticle, setActiveBlogArticle] = useState<EditorialArticle | null>(null);
-  const [loadingBlogArticle, setLoadingBlogArticle] = useState(false);
+  // The server puts the article's data in the page, so a first visit (and a search crawler) needs no extra request.
+  const [activeBlogArticle, setActiveBlogArticle] = useState<EditorialArticle | null>(readInitialArticle);
+  // Starts as loading on an article address, so "not found" is never shown before the answer is known.
+  const [loadingBlogArticle, setLoadingBlogArticle] = useState(() => selectedBlogSlug !== null && !activeBlogArticle);
+  const [blogArticleError, setBlogArticleError] = useState(false);
   const [selectedSummaryStory, setSelectedSummaryStory] = useState<NewsItem | null>(null);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
 
@@ -360,11 +374,21 @@ export default function App() {
       setActiveBlogArticle(null);
       return;
     }
+    setBlogArticleError(false);
+    if (activeBlogArticle?.slug === selectedBlogSlug) {
+      setLoadingBlogArticle(false);
+      return;
+    }
 
     setLoadingBlogArticle(true);
     safeFetchJson<EditorialArticle>(`/api/editorial/articles/${selectedBlogSlug}`)
       .then((res) => {
-        if (!res.ok || !res.data) throw new Error('Not found');
+        if (!res.ok || !res.data) {
+          // Only a real 404 means the article is missing; anything else is a loading problem
+          if (res.status !== 404) setBlogArticleError(true);
+          setActiveBlogArticle(null);
+          throw new Error('Not loaded');
+        }
         return res.data;
       })
       .then((data: EditorialArticle) => {
@@ -480,7 +504,11 @@ export default function App() {
             <BlogDetailView
               currentLanguage={currentLanguage}
               article={activeBlogArticle}
-              onBack={() => setSelectedBlogSlug(null)}
+              onBack={() => {
+                // The address follows the screen, so a reload or shared link does not reopen the article
+                window.history.pushState({}, '', pathForCategoryId(activeCategory));
+                setSelectedBlogSlug(null);
+              }}
               onOpenArticleBySlug={(slug) => {
                 window.history.pushState({}, '', `/article/${slug}`);
                 setSelectedBlogSlug(slug);
@@ -489,7 +517,9 @@ export default function App() {
             />
           ) : (
             <div className="text-center py-20 text-slate-500">
-              Article not found or pending editorial review.
+              {blogArticleError
+                ? 'This article could not be loaded. Please reload the page.'
+                : 'Article not found or pending editorial review.'}
             </div>
           )
         ) : selectedTrailId ? (

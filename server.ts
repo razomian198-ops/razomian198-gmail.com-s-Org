@@ -2002,6 +2002,15 @@ ${publishedArticles
           }\n  </head>`
         );
 
+      // The app shows this straight away instead of asking the API again
+      if (pageArticle) {
+        const data = JSON.stringify({
+          ...pageArticle,
+          related: relatedLinks(pageArticle, editorialStore.getArticles({ status: 'published', limit: 200 }).items),
+        }).replace(/</g, '\\u003c');
+        html = html.replace('</body>', () => `<script type="application/json" id="initial-article">${data}</script>\n  </body>`);
+      }
+
       res.setHeader('Cache-Control', 'no-cache');
       res.status(status).type('html').send(html);
     });
