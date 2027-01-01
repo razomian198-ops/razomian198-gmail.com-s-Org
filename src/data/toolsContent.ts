@@ -433,7 +433,7 @@ export const TOOL_FAQS: Record<string, { q: string; a: string }[]> = {
 };
 
 /** Date the tool pages last changed (used as sitemap lastmod). */
-export const TOOLS_UPDATED = '2026-12-31';
+export const TOOLS_UPDATED = '2027-01-01';
 
 export const TOOLS_HUB = {
   id: 'tools',

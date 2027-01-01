@@ -129,7 +129,9 @@ export function parseExif(buf: ArrayBuffer): { tags: Exif; gps?: { lat: number; 
     const lat = str(gpsT[1]).toUpperCase() === 'S' ? -la : la;
     const lon = str(gpsT[3]).toUpperCase() === 'W' ? -lo : lo;
     const alt = num(gpsT[6]);
-    gps = { lat, lon, alt: alt !== undefined ? `${alt.toFixed(0)} m` : undefined };
+    // GPSAltitudeRef 1 means the height is below sea level
+    const below = num(gpsT[5]) === 1 ? -1 : 1;
+    gps = { lat, lon, alt: alt !== undefined ? `${(alt * below).toFixed(0)} m` : undefined };
   }
   return { tags, gps, hasC2pa, hasExif: true };
 }
@@ -710,7 +712,7 @@ const WaybackTool: React.FC = () => {
     <div className="space-y-4">
       <div className={card}>
         <label htmlFor="wb" className="block text-sm font-semibold mb-2 text-slate-900 dark:text-white">Web address</label>
-        <input id="wb" className={input} placeholder="https://example.com/page" value={url} onChange={(e) => setUrl(e.target.value)} />
+        <input id="wb" className={input} placeholder="https://example.com/page" value={url} onChange={(e) => { setUrl(e.target.value); setClosest(''); }} />
         <label htmlFor="wby" className="block text-sm font-semibold mt-3 mb-2 text-slate-900 dark:text-white">Year to look near</label>
         <input id="wby" className={`${input} max-w-[8rem]`} value={year} onChange={(e) => setYear(e.target.value)} inputMode="numeric" />
         {!full && url.trim() !== '' && <p className="text-xs text-red-600 mt-2">Enter a full address starting with http:// or https://</p>}
@@ -790,7 +792,7 @@ const CompareTool: React.FC = () => {
       {tooBig && <p className="text-sm text-red-600">One of the texts is longer than about 4,000 words. Please compare a shorter section.</p>}
       {ops.length > 0 && (
         <div className={card} aria-live="polite">
-          <p className="text-sm font-semibold mb-2 text-slate-900 dark:text-white">{added} words added · {removed} words removed</p>
+          <p className="text-sm font-semibold mb-2 text-slate-900 dark:text-white">{added} {added === 1 ? 'word' : 'words'} added · {removed} {removed === 1 ? 'word' : 'words'} removed</p>
           <p className="text-sm leading-relaxed whitespace-pre-wrap break-words text-slate-800 dark:text-slate-200">
             {ops.map((o, i) =>
               o.t === 'same' ? <span key={i}>{o.w}</span> : o.t === 'add' ? <ins key={i} className="bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 no-underline">{o.w}</ins> : <del key={i} className="bg-red-200 dark:bg-red-900 text-red-900 dark:text-red-100">{o.w}</del>
