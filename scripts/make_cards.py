@@ -339,8 +339,87 @@ def s_legit():
     return window(40, 70, 520, 400, 'unknown-shop.example', body) + badge(525, 75, 52, '#f59e0b', 'shield-question-mark')
 
 
+# ---------- one scene per free tool (saved as tool-<slug>.png) ----------
+def s_t_qr():
+    cells = ''.join(R(205 + c * 24, 170 + r * 24, 21, 21, '#0f172a', 4) for r in range(7) for c in range(7)
+                    if (r * 5 + c * 3 + r * c) % 3 == 0 and not ((r < 3 and c < 3) or (r < 3 and c > 3) or (r > 3 and c < 3)))
+    eyes = ''.join(R(x, y, 69, 69, '#0f172a', 12) + R(x + 11, y + 11, 47, 47, '#fff', 8) + R(x + 23, y + 23, 23, 23, '#0f172a', 4) for x, y in [(205, 170), (301, 170), (205, 266)])
+    frame = ''.join(P(d, '#2563eb', 9) for d in ['M180 180 V145 H215', 'M355 145 H390 V180', 'M180 325 V360 H215', 'M355 360 H390 V325'])
+    link = R(70, 400, 430, 62, '#fff', 18) + icon('link', 92, 417, 28, '#2563eb', 2.4) + T(134, 438, 'See the link before opening', 20)
+    return window(40, 70, 520, 360, 'QR picture', cells + eyes + frame) + shadow(link) + badge(510, 110, 54, '#f59e0b', 'scan-line')
+
+
+def s_t_exif():
+    rows_ = ''.join(row(210, 170 + i * 78, 350, ic, c, t) for i, (ic, c, t) in enumerate([('camera', '#2563eb', 'Camera model'), ('calendar-days', '#d97706', 'Date taken'), ('map-pin', '#dc2626', 'GPS location')]))
+    return photo(20, 40, 300, 230, 20, '#93c5fd', -6) + rows_ + magnifier(140, 380, 62) + chip(290, 430, 'Stays in your browser', '#166534', ic='shield-check')
+
+
+def s_t_reverse():
+    engines = ''.join(row(300, 60 + i * 84, 260, ic, c, t) for i, (ic, c, t) in enumerate([('scan-search', '#2563eb', 'Google Lens'), ('search', '#0f766e', 'TinEye'), ('globe', '#7c3aed', 'Bing'), ('compass', '#dc2626', 'Yandex')]))
+    return photo(20, 110, 240, 260, 20, '#fdba74', -5) + engines + P('M240 240 Q280 240 295 200', '#fff', 5, extra='stroke-dasharray="8 10"') + magnifier(190, 380, 66)
+
+
+def s_t_headline():
+    head = shadow(R(40, 40, 510, 96, '#fff', 18)) + R(62, 68, 44, 40, '#dc2626', 8) + icon('newspaper', 70, 74, 28) + lines(126, 70, [370, 250], 28, '#94a3b8', 12)
+    return head + ''.join(row(70, 165 + i * 80, 450, ic, c, t, m) for i, (ic, c, t, m) in enumerate([('user', '#2563eb', 'Named author?', 'check'), ('external-link', '#7c3aed', 'Linked sources?', 'check'), ('calendar-days', '#d97706', 'Recent date?', 'check'), ('flame', '#be123c', 'Calm wording?', 'x')]))
+
+
+def s_t_password():
+    field = shadow(R(40, 110, 520, 96, '#fff', 22)) + icon('lock-keyhole', 66, 141, 34, '#0f766e', 2.4) + ''.join(C(140 + i * 30, 158, 9, '#0f172a') for i in range(11)) + icon('eye-off', 500, 143, 30, '#64748b')
+    meter = ''.join(R(40 + i * 132, 232, 122, 18, c, 9) for i, c in enumerate(['#f87171', '#fbbf24', '#a3e635', '#22c55e']))
+    return field + meter + row(60, 290, 470, 'shield-check', '#0f766e', 'Checked on your device', 'check') + row(60, 374, 470, 'key-round', '#2563eb', 'Make a new passphrase') + badge(500, 60, 50, '#f59e0b', 'sparkles')
+
+
+def s_t_words():
+    doc = shadow(R(50, 40, 320, 430, '#fff', 20)) + lines(80, 85, [250, 230, 260, 200, 240, 255, 180, 245, 220, 150], 36)
+    stats = ''
+    for i, (k, v, c) in enumerate([('Words', '428', '#2563eb'), ('Characters', '2,391', '#7c3aed'), ('Reading time', '2 min', '#0f766e')]):
+        y = 80 + i * 128
+        stats += shadow(R(310, y, 250, 108, '#fff', 20)) + R(310, y + 24, 8, 60, c, 4) + T(340, y + 52, v, 38, c, 800) + T(340, y + 84, k, 19, '#64748b', 500)
+    return doc + stats
+
+
+def s_t_domain():
+    body = R(70, 150, 460, 56, '#f1f5f9', 14) + icon('globe', 88, 165, 26, '#2563eb') + T(126, 186, 'example.com', 22) + R(420, 158, 100, 40, '#2563eb', 10) + T(470, 184, 'Check', 17, '#fff', 700, 'middle')
+    for i, (ic, k, c) in enumerate([('calendar-plus', 'Registered', '#2563eb'), ('hourglass', 'Age in years', '#7c3aed'), ('calendar-x', 'Expires', '#d97706')]):
+        y = 232 + i * 70
+        body += R(70, y, 460, 56, '#f8fafc', 14) + icon(ic, 90, y + 14, 28, c, 2.4) + T(134, y + 35, k, 19) + R(360, y + 23, 150, 11, '#cbd5e1', 5)
+    return window(40, 70, 520, 400, 'domain age', body) + badge(525, 75, 52, '#f59e0b', 'clock')
+
+
+def s_t_wayback():
+    out = ''
+    for i, (x, yr, op) in enumerate([(20, '2012', '.6'), (80, '2019', '.8'), (140, '2026', '1')]):
+        out += f'<g opacity="{op}">' + window(x, 40 + i * 62, 410, 230, 'saved ' + yr, lines(x + 24, 115 + i * 62, [330, 360, 280, 340], 26)) + '</g>'
+    return out + badge(505, 130, 64, '#f59e0b', 'history') + shadow(R(40, 402, 500, 66, '#fff', 20) + icon('link', 62, 421, 28, '#2563eb', 2.4) + T(104, 443, 'web.archive.org/web/*/your-page', 20))
+
+
+def s_t_compare():
+    out = ''
+    for x, col, bg, sign in [(20, '#dc2626', '#fee2e2', 'minus'), (305, '#16a34a', '#dcfce7', 'plus')]:
+        out += shadow(R(x, 60, 270, 390, '#fff', 20)) + lines(x + 28, 100, [200, 215, 180], 30) + R(x + 16, 196, 238, 56, bg, 10) + icon(sign, x + 28, 212, 24, col, 3) + lines(x + 64, 214, [150, 110], 16, col, 7) + lines(x + 28, 286, [210, 185, 215, 150], 34)
+    return out + badge(298, 60, 46, '#f59e0b', 'arrow-left-right')
+
+
+def s_t_redflags():
+    head = shadow(R(60, 30, 470, 450, '#fff', 22)) + T(96, 86, 'Warning signs', 27, '#0f172a', 800)
+    items = ''.join(R(90, 115 + i * 70, 410, 56, '#f1f5f9', 14) + icon('flag', 106, 129 + i * 70, 28, '#d97706', 2.4) + T(150, 150 + i * 70, t, 19) for i, t in enumerate(['Vague, general claims', 'Repeated phrases', 'Sources that do not exist', 'No real examples']))
+    return head + items + chip(130, 420, 'A checklist, not a detector', '#6d28d9', ic='info') + badge(505, 60, 52, '#7c3aed', 'scan-text')
+
+
 # slug: (theme, kicker, headline, scene)
 CARDS = {
+    'tool-tools': ('verify', 'FREE ONLINE TOOLS', 'Check before you share', s_t_headline),
+    'tool-qr-code-reader': ('security', 'FREE TOOL', 'Read a QR code from a picture', s_t_qr),
+    'tool-image-metadata-viewer': ('verify', 'FREE TOOL', 'Photo EXIF viewer', s_t_exif),
+    'tool-reverse-image-search': ('verify', 'FREE TOOL', 'Reverse image search', s_t_reverse),
+    'tool-headline-checklist': ('alert', 'FREE CHECKLIST', 'Is this news story real?', s_t_headline),
+    'tool-password-strength-checker': ('security', 'FREE TOOL', 'Password strength checker', s_t_password),
+    'tool-word-counter': ('amber', 'FREE TOOL', 'Word and character counter', s_t_words),
+    'tool-domain-age-lookup': ('verify', 'FREE TOOL', 'How old is that website?', s_t_domain),
+    'tool-wayback-machine-link-generator': ('amber', 'FREE TOOL', 'See old versions of a page', s_t_wayback),
+    'tool-text-compare': ('science', 'FREE TOOL', 'Compare two texts', s_t_compare),
+    'tool-ai-generated-text-red-flags': ('ai', 'FREE CHECKLIST', 'AI text red flags', s_t_redflags),
     'how-to-check-if-a-website-is-legit': ('verify', 'BEFORE YOU BUY', 'Is this website legit?', s_legit),
     'qr-code-scams-how-to-check-a-qr-code-before-you-scan': ('alert', 'SCAM ALERT', 'QR code scams: check before you scan', s_qr),
     'how-to-reverse-image-search-on-iphone': ('verify', 'IPHONE GUIDE', 'Reverse image search on iPhone', s_iphone),

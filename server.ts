@@ -1930,11 +1930,14 @@ ${publishedArticles
       const d = escapeAttr(description);
       const canonicalUrl = `${baseUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
       // og:image needs an absolute URL; /og-preview.png was never shipped, so use a real image
-      // Articles get their own branded card (generated per slug); everything else keeps the default image
+      // Articles get their own branded card (generated per slug); other pages keep the default image
       const defaultOg = `${baseUrl}/images/hero_editorial_world_1792529244145.jpg`;
-      const cardFile = pageArticle ? path.resolve(__dirname, 'dist', 'images', 'og', `${pageArticle.slug}.png`) : '';
-      const ogImage = cardFile && /^[a-z0-9-]+$/.test(pageArticle!.slug) && fs.existsSync(cardFile)
-        ? `${baseUrl}/images/og/${pageArticle!.slug}.png?v=2`
+      // Tool pages and the tools hub have their own cards too, saved as tool-<slug>.png
+      const tool = route ? toolById(route.id) : undefined;
+      const toolCard = tool ? `tool-${tool.slug}` : route?.id === 'tools' ? 'tool-tools' : '';
+      const cardName = pageArticle ? pageArticle.slug : toolCard;
+      const ogImage = /^[a-z0-9-]+$/.test(cardName) && fs.existsSync(path.resolve(__dirname, 'dist', 'images', 'og', `${cardName}.png`))
+        ? `${baseUrl}/images/og/${cardName}.png?v=2`
         : defaultOg;
 
       // Real content and structured data for crawlers (skipped for 404/admin pages)
