@@ -245,3 +245,26 @@ Waiting for Ali
 - Breaking-news checklist was not re-requested (already requested on 30 Dec; still "Crawled - currently not indexed").
 - Resubmitted https://factinfolive.com/sitemap.xml in Search Console (accepted).
 - Do not list already-requested URLs again under "Waiting for Ali".
+
+## 2027-01-01 (morning run)
+
+### Numbers
+- Search Console, 2-29 Dec: 358 impressions, 1 click (previous run, 1-28 Dec: about 303 and 1). Last days: 45-56 impressions a day.
+- Newly indexed since last run: football xG, AI text detectors. QR reader and QR guide are indexed.
+- Audit (50 of 90 URLs): only the page limit. All 10 tool URLs return 200. Lighthouse failed on all 20 samples and OpenSEO credits are 0, so no speed data.
+- Not indexed: breaking-news checklist (crawled 16 Nov, skipped), preprints and AI troubleshooting (discovered), prompt injection and Fact Check Explorer (unknown), chatbot hallucination (Soft 404, crawled 31 Dec).
+
+### Changed (live)
+- PR #57: article data is now inside the first HTML, and "Article not found" no longer flashes before loading. This was the likely cause of the soft 404. Back button updates the address. Tested locally with the API blocked.
+- PR #58: new guide /article/how-to-check-if-a-website-is-legit (FTC, NCSC, Google, ICANN sources), cover picture, links from three guides and the domain age tool.
+- IndexNow: 7 URLs. Verified live: article, sitemap, cover picture, robots.txt, llms-full.txt.
+
+### Next
+- Re-inspect the hallucination article after Google re-crawls it. If breaking-news stays skipped, rework it.
+- Evening: backlinks and tools; separate share pictures for tool pages.
+- No new article until 2 Jan at the earliest.
+
+### Waiting for Ali
+- Search Console "Request indexing": how-to-check-if-a-website-is-legit, hallucination (again, because of the fix), prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
+- FactSpace Tool Box email draft: send from FactInfoLive's own address or drop it.
+- Optional: list the tools on https://alternativeto.net (free sign-up by Ali). Confirm the admin account survives a restart. After AdSense approval, turn on the consent message.
