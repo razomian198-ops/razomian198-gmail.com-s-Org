@@ -84,4 +84,75 @@ UK National Cyber Security Centre, "QR Codes - what's the real risk?" (8 Februar
       schemaType: 'BlogPosting',
     },
   },
+  {
+    id: 'art-b8-website-legit',
+    slug: 'how-to-check-if-a-website-is-legit',
+    type: 'guide',
+    title: 'Is This Website Legit? How to Check Before You Buy',
+    subtitle: 'A short set of checks for an online shop you do not know, based on US FTC and UK NCSC shopping advice and free public lookup tools.',
+    content: `### Short answer
+No single sign proves a website is genuine. Before you pay a shop you do not know, search its name with the word "scam" or "complaint", check how it wants to be paid, and use a payment method that lets you dispute the charge. A padlock or https in the address is not enough.
+
+### 1. Reach the shop yourself
+The UK National Cyber Security Centre (NCSC) says criminals use emails, text messages, social media posts and online adverts to send people to fake shops. It advises typing the official address into your browser, or searching for the organisation yourself and taking care to choose the correct site, instead of following a link you were sent.
+
+### 2. Search for other people's experiences
+The US Federal Trade Commission (FTC) suggests searching for the company or product name plus the words "complaint" or "scam". It also advises reading reviews from several sources and not relying on star ratings alone, because some reviews are fake or misleading.
+
+### 3. Do not trust the padlock on its own
+The FTC says the "s" in https means the connection is encrypted, but it does not mean the site is legitimate. Scammers know how to encrypt their sites too.
+
+### 4. Look at how it wants to be paid
+The FTC says never to buy from an online seller that insists you can only pay with gift cards, a wire transfer, a payment app or cryptocurrency. The NCSC says never to pay by direct bank transfer.
+
+### 5. Read the delivery and refund information
+The FTC advises finding out whether you can return the item for a full refund, who pays return shipping, how many days you have and whether there is a restocking fee. It also warns that expensive brand-name items offered at bargain prices could be counterfeit or stolen.
+
+### 6. Check the address with free tools
+- Google Safe Browsing site status shows whether Google currently finds a site dangerous to visit: https://transparencyreport.google.com/safe-browsing/search
+- ICANN Lookup shows the current registration data for a domain name: https://lookup.icann.org/en
+- Our domain age tool shows when a domain was registered: https://factinfolive.com/tools/domain-age-lookup
+
+These checks have limits. In our view, a site that is not flagged as dangerous can still be a dishonest shop, and an old domain does not prove a site is safe. Treat a very new domain as a reason to look harder, not as proof of a scam.
+
+### How to pay more safely
+- The FTC says paying by credit card gives the best protection if there is a scam or another problem.
+- The NCSC says UK credit card purchases of a single item costing more than £100 and up to £30,000 may have extra protection under Section 75 of the Consumer Credit Act. Debit cards offer less, though a chargeback claim might be possible.
+- The NCSC suggests paying through a service such as Apple Pay, Google Pay or PayPal to avoid giving your card details to the shop. Check the service's terms to see what purchase protection it gives.
+- Check out as a guest if you can, and give only the details the purchase needs (NCSC).
+
+### If you already paid
+- Contact your bank or card company straight away, using its official website, app or phone number.
+- With a credit card in the US, the FTC says you can dispute a charge for goods that never arrived. Call at once and send a letter that reaches the card company within 60 days of the day it mailed the first bill showing the error.
+- Keep the order details, messages and statements.
+- Report it: in the US at ReportFraud.ftc.gov. In England, Wales and Northern Ireland use Report Fraud, and in Scotland contact Police Scotland. The NCSC also takes reports of suspicious websites.
+
+### Related reading
+How to spot a phishing email: https://factinfolive.com/article/how-to-spot-a-phishing-email-and-what-to-do-ftc-advice
+QR code scams: https://factinfolive.com/article/qr-code-scams-how-to-check-a-qr-code-before-you-scan
+Who registered a domain: https://factinfolive.com/article/how-to-look-up-who-registered-a-domain-icann-lookup-rdap
+
+### Limits of this guide
+The sources are US and UK pages, so your rights and reporting routes may differ elsewhere. We did not test any shop or lookup tool for this article. This is general information, not legal or financial advice.
+
+### Sources
+FTC, "Online Shopping" (May 2023): https://consumer.ftc.gov/articles/online-shopping
+UK National Cyber Security Centre, "Shopping and paying safely online" (reviewed November 2026): https://www.ncsc.gov.uk/sites/default/files/2026-11/Shopping-and-paying-safely-online.pdf
+Google Transparency Report, "Safe Browsing site status": https://transparencyreport.google.com/safe-browsing/search
+ICANN, "Registration data lookup tool": https://lookup.icann.org/en`,
+    author,
+    category: 'technology',
+    tags: ['Is this website legit', 'Online shopping scam', 'Fake website', 'Online safety', 'How-to'],
+    status: 'published',
+    publishedAt: '2027-01-01T06:00:00.000Z',
+    updatedAt: '2027-01-01T06:00:00.000Z',
+    readingTimeMinutes: 3,
+    isAiAssisted: true,
+    seoMetadata: {
+      seoTitle: 'Is This Website Legit? How to Check Before You Buy',
+      metaDescription: 'How to check if a website is legit before you buy: search the shop, check payment and refund terms, use free lookup tools. Based on FTC and NCSC advice.',
+      focusKeyword: 'is this website legit',
+      schemaType: 'BlogPosting',
+    },
+  },
 ];

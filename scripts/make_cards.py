@@ -331,8 +331,17 @@ def s_qr():
         badge(470, 120, 60, '#f59e0b', 'triangle-alert') + badge(105, 350, 54, '#2563eb', 'search') + chip(30, 60, 'Unexpected? Do not scan', '#be123c', ic='x')
 
 
+def s_legit():
+    body = R(70, 140, 190, 170, '#e0f2fe', 14) + icon('shopping-bag', 118, 176, 94, '#0369a1', 1.6) + lines(70, 332, [190, 140]) + R(70, 384, 190, 42, '#2563eb', 12) + T(165, 411, 'Buy now', 17, '#fff', 700, 'middle')
+    for i, (ok, k) in enumerate([(True, 'Searched the name'), (True, 'Refund terms'), (False, 'Bank transfer only'), (False, 'Price too low')]):
+        y = 150 + i * 66
+        body += R(284, y, 252, 52, '#f1f5f9', 14) + C(312, y + 26, 15, '#16a34a' if ok else '#dc2626') + icon('check' if ok else 'x', 302, y + 16, 20, '#fff', 3) + T(338, y + 32, k, 17)
+    return window(40, 70, 520, 400, 'unknown-shop.example', body) + badge(525, 75, 52, '#f59e0b', 'shield-question-mark')
+
+
 # slug: (theme, kicker, headline, scene)
 CARDS = {
+    'how-to-check-if-a-website-is-legit': ('verify', 'BEFORE YOU BUY', 'Is this website legit?', s_legit),
     'qr-code-scams-how-to-check-a-qr-code-before-you-scan': ('alert', 'SCAM ALERT', 'QR code scams: check before you scan', s_qr),
     'how-to-reverse-image-search-on-iphone': ('verify', 'IPHONE GUIDE', 'Reverse image search on iPhone', s_iphone),
     'how-to-reverse-image-search-check-if-photo-is-real': ('verify', 'PHOTO CHECK', 'Where did that photo really come from?', s_reverse),
