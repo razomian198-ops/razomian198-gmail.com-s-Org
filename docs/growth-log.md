@@ -291,3 +291,7 @@ Waiting for Ali
 - Search Console "Request indexing": how-to-check-if-a-website-is-legit, hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
 - Send the two outreach emails and fill the osinttools.me form.
 - Earlier, still open: FactSpace Tool Box draft (send or drop), alternativeto.net listing, admin-account restart check, consent message after AdSense approval.
+
+## 2027-01-01 (indexing requests, done from Ali's browser)
+- "Request indexing" confirmed for the last 4: prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
+- All URLs from the 31 Dec list are now requested. Do not list them again; re-inspect in about a week.
