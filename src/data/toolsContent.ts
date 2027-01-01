@@ -264,6 +264,7 @@ export const TOOLS: ToolDef[] = [
       },
     ],
     related: [
+      { slug: 'how-to-check-if-a-website-is-legit', title: 'Is this website legit? How to check before you buy' },
       { slug: 'how-to-look-up-who-registered-a-domain-icann-lookup-rdap', title: 'How to look up who registered a domain: ICANN Lookup and RDAP' },
       { slug: 'how-to-use-the-wayback-machine-see-old-versions-of-a-web-page', title: 'How to use the Wayback Machine to see old versions of a web page' },
       { slug: 'lateral-reading-how-fact-checkers-check-a-website', title: 'Lateral reading: how fact-checkers check a website' },
