@@ -268,3 +268,26 @@ Waiting for Ali
 - Search Console "Request indexing": how-to-check-if-a-website-is-legit, hallucination (again, because of the fix), prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
 - FactSpace Tool Box email draft: send from FactInfoLive's own address or drop it.
 - Optional: list the tools on https://alternativeto.net (free sign-up by Ali). Confirm the admin account survives a restart. After AdSense approval, turn on the consent message.
+
+## 2027-01-01 (evening run)
+
+### Numbers
+- Search Console, 2-29 Dec: same window as the morning (358 impressions, 1 click).
+- Indexed: home, /tools, tool pages checked, QR reader, football xG, AI text detectors.
+- Not indexed: legit-website guide (unknown), breaking-news checklist (crawled 16 Nov, skipped), chatbot hallucination (soft 404 from a crawl before PR #57), prompt injection, Fact Check Explorer, preprints, AI troubleshooting (discovered).
+- Audit (50 pages): only the page limit. OpenSEO credits 0.
+
+### Changed (PR #60, live, verified)
+- Own share picture for /tools and all 10 tool pages.
+- Fixes: EXIF altitude below sea level, stale Wayback result, "1 words" wording.
+- IndexNow: 11 tool URLs. No new article (one today).
+- Backlinks: found tool-suggestion routes at dedigger.com, sleuthnewswire.com, osinttools.me. Texts sent to Ali as a file; no Gmail draft.
+
+### Next
+- Re-inspect the unindexed URLs. If breaking-news stays skipped, rework it.
+- Do not research the three backlink targets again.
+
+### Waiting for Ali
+- Search Console "Request indexing": how-to-check-if-a-website-is-legit, hallucination, prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
+- Send the two outreach emails and fill the osinttools.me form.
+- Earlier, still open: FactSpace Tool Box draft (send or drop), alternativeto.net listing, admin-account restart check, consent message after AdSense approval.
