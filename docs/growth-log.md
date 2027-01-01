@@ -295,3 +295,10 @@ Waiting for Ali
 ## 2027-01-01 (indexing requests, done from Ali's browser)
 - "Request indexing" confirmed for the last 4: prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
 - All URLs from the 31 Dec list are now requested. Do not list them again; re-inspect in about a week.
+
+## 2027-01-01 evening (indexing list — CHECK THIS before writing "Waiting for Ali")
+Already requested in Search Console; do NOT list these for Ali again:
+- 30 Dec: MCP, IFCN fact-checker, breaking-news checklist, Wayback, phishing, AI image check, lateral reading.
+- 31 Dec: /tools/qr-code-reader, football xG, AI text detectors, chatbot hallucination.
+- 1 Jan: prompt injection, Fact Check Explorer, preprints, AI troubleshooting, how-to-check-if-a-website-is-legit.
+Only list a URL again if a re-inspection (a week or more later) shows it still not indexed and the page has changed.
