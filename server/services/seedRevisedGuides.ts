@@ -17,12 +17,23 @@ export const REVISED_GUIDES: EditorialArticle[] = [
   {
     ...base,
     id: 'art-guide-osint',
+    updatedAt: '2027-01-02T07:00:00.000Z',
     slug: 'how-to-verify-breaking-news-online-checklist',
     type: 'guide',
     title: 'How to Verify Breaking News Before You Share It',
-    subtitle: 'A short checklist based on the SIFT method and the Verification Handbook, for claims, photos and videos that are spreading fast.',
+    subtitle: 'Why early reports are often wrong, which words to watch for, and a short checklist for claims, photos and videos that are spreading fast.',
     content: `### Short answer
 Before you share a breaking claim, stop, find out who is behind it, look for better coverage, and trace the claim, photo or video back to where it came from. If you cannot do that yet, wait.
+
+### Why early reports are often wrong
+The News Literacy Project explains that after a big event there is often a gap between what people want to know and what has been verified, and unconfirmed claims rush in to fill it. It warns that bad actors use these moments to spread falsehoods, and that early details may turn out to be wrong.
+WNYC's On the Media made a "Breaking News Consumer's Handbook" in 2013. Its advice includes:
+- Expect news outlets to get some things wrong right after an event.
+- Be careful with anonymous sources.
+- Be careful with a story whose only source is another news outlet.
+- Read the wording. "We are receiving reports" means something is not confirmed yet.
+- Prefer outlets close to the event, and compare more than one.
+- Do not repost by reflex. If you share it, you are passing the claim on too.
 
 ### The four SIFT moves
 Mike Caulfield's SIFT method has four moves:
@@ -50,6 +61,14 @@ The handbook's video chapter, by Malachy Browne, warns that videos are often cop
 - For an official statement, can you find it on the organisation's own website, not only in a screenshot?
 If several answers are missing, treat the claim as unconfirmed.
 
+### Common questions
+How can I tell if breaking news is real?
+Check whether an independent, established newsroom or an official body reports the same thing, and trace the claim, photo or video to where it first appeared. One search is often a good start.
+Should I wait before sharing?
+If you cannot confirm it, yes. Verification takes time, and the News Literacy Project advises following developments over time rather than relying on the first account.
+Can a tool verify a photo or video for me?
+Not with certainty. Tools can help you find earlier copies or read file details, but you still have to check the source, date and place.
+
 ### Free tools on this site
 - Reverse image search helper: https://factinfolive.com/tools/reverse-image-search
 - Image metadata viewer: https://factinfolive.com/tools/image-metadata-viewer
@@ -59,15 +78,17 @@ If several answers are missing, treat the claim as unconfirmed.
 The handbook is an older publication, so some tools and platform features it mentions may have changed. This guide was not tested by FactInfoLive on a live news event.
 
 ### Sources
+The News Literacy Project, "Breaking news checklist": https://newslit.org/tips-tools/breaking-news-checklist/
+WNYC On the Media, "The Breaking News Consumer's Handbook" (2013): https://wnyc.org/story/breaking-news-consumers-handbook-pdf/
 Mike Caulfield, "SIFT (The Four Moves)": https://hapgood.us/2019/06/19/sift-the-four-moves/
 Verification Handbook, "Verifying User-Generated Content": https://datajournalism.com/read/handbook/verification-1/verifying-user-generated-content
 Verification Handbook, "Verifying Video": https://datajournalism.com/read/handbook/verification-1/verifying-video`,
     category: 'fact-checks',
     tags: ['Fact-Checking', 'Verification', 'Breaking News', 'Media Literacy'],
-    readingTimeMinutes: 3,
+    readingTimeMinutes: 4,
     seoMetadata: {
       seoTitle: 'How to Verify Breaking News Before You Share It',
-      metaDescription: 'How to check a breaking news claim, photo or video: the SIFT method, four verification questions and a 5-step checklist, with sources.',
+      metaDescription: 'Why early reports are often wrong and how to check a breaking news claim, photo or video: SIFT, key questions and a 5-step checklist, with sources.',
       focusKeyword: 'how to verify breaking news',
       schemaType: 'BlogPosting',
     },
