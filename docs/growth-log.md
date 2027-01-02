@@ -302,3 +302,25 @@ Already requested in Search Console; do NOT list these for Ali again:
 - 31 Dec: /tools/qr-code-reader, football xG, AI text detectors, chatbot hallucination.
 - 1 Jan: prompt injection, Fact Check Explorer, preprints, AI troubleshooting, how-to-check-if-a-website-is-legit.
 Only list a URL again if a re-inspection (a week or more later) shows it still not indexed and the page has changed.
+
+## 2027-01-02 (morning run)
+
+### Numbers
+- Search Console, 3-30 Dec: 412 impressions, 1 click (previous run, 2-29 Dec: 358 and 1). 56 impressions on each of the last two days.
+- Newly indexed: legit-website guide, prompt injection, Fact Check Explorer, preprints, AI troubleshooting.
+- Still not indexed: breaking-news checklist (last crawl 16 Nov), chatbot hallucination (soft 404 from the 31 Dec crawl, before PR #57).
+- Audit (50 of 91 URLs): only the page limit. Lighthouse failed on all samples again; OpenSEO credits 0. llms.txt/llms-full.txt not checked live this run.
+
+### Changed (PR #64, live, verified by audit)
+- Breaking-news checklist: why early reports are wrong, Common questions, two new sources (News Literacy Project, On the Media).
+- ICANN lookup guide: short answer with lookup.icann.org, result fields, Common questions, new title and description.
+- IndexNow: both articles and sitemap. No new article: improving existing pages was the better use; OpenSEO keyword research has no credits.
+
+### Next
+- Re-inspect breaking-news and hallucination around 7 Jan.
+- ICANN queries sit near position 83; check after Google re-crawls.
+- Evening run: tools and backlinks.
+
+### Waiting for Ali
+- No new "Request indexing" needed today.
+- Still open from before: two outreach emails and the osinttools.me form, FactSpace draft (send or drop).
