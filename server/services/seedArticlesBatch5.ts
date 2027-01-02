@@ -84,9 +84,12 @@ Internet Archive Help Center, "Save Pages in the Wayback Machine": https://help.
     id: 'art-b5-icann-lookup-guide',
     slug: 'how-to-look-up-who-registered-a-domain-icann-lookup-rdap',
     type: 'guide',
-    title: 'How to Look Up Who Registered a Domain: ICANN Lookup, RDAP and WHOIS',
+    title: 'ICANN WHOIS Lookup: How to See Who Registered a Domain',
     subtitle: 'What the free ICANN Lookup tool does, how RDAP relates to WHOIS, and why a blank or redacted result is not proof of anything.',
-    content: `### Why people look up a domain
+    content: `### Short answer
+Go to https://lookup.icann.org/, type the domain name (for example example.com) and read the result. It is ICANN's free lookup tool. It uses RDAP, the successor to WHOIS, and personal details are often redacted.
+
+### Why people look up a domain
 When a website makes a surprising claim, or asks for money or personal details, people often want to know who is behind it. Public domain registration data is one clue. It is only one clue among many, and as this guide explains, it is often limited.
 
 ### What ICANN Lookup is
@@ -96,18 +99,28 @@ ICANN, the organisation that coordinates the domain name system, offers a free l
 ICANN describes WHOIS as a service that asks and answers the question of who is responsible for a domain name. RDAP was developed by the Internet Engineering Task Force as an eventual replacement for the WHOIS protocol, according to ICANN's announcement. ICANN's page says RDAP delivers registration data like WHOIS, but changes and standardises how data is accessed and how answers are formatted. The page also says the WHOIS protocol lacks many design features, such as internationalisation and strong security.
 
 ### How to run a lookup
-1. Open ICANN's lookup tool from the ICANN website (the registration data page links to it).
+1. Open ICANN's lookup tool at https://lookup.icann.org/.
 2. Type the domain name, for example example.com, into the search box.
 3. Read the result. ICANN says the tool retrieves current publicly available registration data and makes the raw data from the registrar and registry operator available too.
 4. If the RDAP lookup fails, ICANN says users are prompted to optionally try a WHOIS lookup.
 
 ### What you may and may not see
-The two ICANN pages we read do not list which fields appear in a result, so we cannot tell you from them exactly what you will see. Run a lookup on a domain you know and read the output yourself.
+Bellingcat's investigation toolkit says a result can show the domain status, the dates it was created, updated and expires, and the names and contact details of the registrant or registrar. It also notes that ICANN does not provide past ownership history or screenshots of the website.
 
 What ICANN does say is a limit: results containing personal data linked to the domain may be redacted for privacy, and there may be differences in what is redacted across registrars and registry operators. So a result with no named owner is common and does not mean the site is hiding something illegal. Equally, a named owner does not mean a site is trustworthy.
 
 ### Checking when a domain was registered or expires
 Registration records can carry creation and expiry dates. Our free domain age and expiry checker reads them from public RDAP data when the registry provides them: https://factinfolive.com/tools/domain-age-lookup
+
+### Common questions
+Is ICANN Lookup the same as WHOIS?
+It answers the same question, who registered a domain, but it uses RDAP as its main protocol. ICANN says that if the RDAP lookup fails you can choose to try WHOIS.
+Is it free?
+Yes. ICANN describes it as a free public service.
+Why is the owner's name missing?
+Personal data may be redacted for privacy, and registrars and registry operators differ in what they hide.
+Can I see who owned a domain before?
+Not with this tool. Bellingcat notes it gives no historical ownership information.
 
 ### Reporting a problem
 ICANN's announcement says users can report potentially inaccurate registration data through its WHOIS complaint forms.
@@ -119,17 +132,18 @@ ICANN's announcement says users can report potentially inaccurate registration d
 - Different top-level domains and registrars may behave differently. ICANN's page is focused on generic top-level domains (such as .com), and we did not verify how country-code domains behave.
 
 ### Uncertainty and what we did not check
-We read ICANN's 2019 announcement and its registration data services page. The registration data page does not show a clear date in its text, and it says WHOIS obligations phase out on 28 January 2025, so details of the tool may have changed since. We did not test the tool for this article. We also did not read ICANN's pages on privacy and proxy services, so we make no claims about them.
+We read ICANN's 2019 announcement, its registration data services page and Bellingcat's toolkit entry. The registration data page does not show a clear date in its text, and it says WHOIS obligations phase out on 28 January 2025, so details of the tool may have changed since. We did not test the tool for this article. We also did not read ICANN's pages on privacy and proxy services, so we make no claims about them.
 
 ### Sources
 ICANN, "Updated Lookup Tool for Domain Name Registration Data Now Available" (29 July 2019): https://www.icann.org/en/blogs/details/updated-lookup-tool-for-domain-name-registration-data-now-available-29-7-2019-en
+Bellingcat Online Investigation Toolkit, "ICANN Lookup": https://bellingcat.gitbook.io/toolkit/more/all-tools/icann-lookup
 ICANN, "WHOIS and Registration Data Directory Services": https://www.icann.org/resources/pages/whois-rdds-2023-11-02-en`,
     author,
     category: 'fact-checks',
     tags: ['ICANN', 'RDAP', 'WHOIS', 'Media literacy', 'How-to'],
     status: 'published',
     publishedAt: PUBLISHED,
-    updatedAt: '2026-12-28T09:00:00.000Z',
+    updatedAt: '2027-01-02T07:00:00.000Z',
     readingTimeMinutes: 4,
     isAiAssisted: true,
     guideTemplate: {
@@ -139,8 +153,8 @@ ICANN, "WHOIS and Registration Data Directory Services": https://www.icann.org/r
       prerequisites: ['A web browser', 'The domain name you want to check'],
     },
     seoMetadata: {
-      seoTitle: 'ICANN Lookup: Who Registered a Domain? (RDAP, WHOIS)',
-      metaDescription: 'Use the free ICANN Lookup tool to see public domain registration data. Learn how RDAP differs from WHOIS and why redacted results prove nothing, with sources.',
+      seoTitle: 'ICANN WHOIS Lookup: See Who Registered a Domain',
+      metaDescription: 'Use the free ICANN Lookup at lookup.icann.org to see who registered a domain, what the result shows, how RDAP differs from WHOIS and why data is hidden.',
       focusKeyword: 'how to look up who owns a domain',
       schemaType: 'BlogPosting',
     },
